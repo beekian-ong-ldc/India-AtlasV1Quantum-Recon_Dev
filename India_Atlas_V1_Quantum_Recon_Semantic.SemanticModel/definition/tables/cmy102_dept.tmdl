@@ -1,0 +1,167 @@
+table cmy102_dept
+	lineageTag: 65707ec0-6c66-4de1-bd91-29964ebf716e
+
+	column Company
+		dataType: string
+		lineageTag: 979c9d3a-9585-4418-8372-1dc6279eb252
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmy102_dept
+		dataType: string
+		lineageTag: 8e5f9738-9813-4a24-8a1a-b4dc1d251617
+		summarizeBy: none
+		sourceColumn: cmy102_dept
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmy102_descr
+		dataType: string
+		lineageTag: 95953b91-7790-4f13-83e8-0a9d499e2732
+		summarizeBy: none
+		sourceColumn: cmy102_descr
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmy102_ctry
+		dataType: string
+		lineageTag: a38968a2-0855-43fe-b278-598cbb4f4407
+		summarizeBy: none
+		sourceColumn: cmy102_ctry
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmy102_category
+		dataType: string
+		lineageTag: 43143d45-3682-4812-a272-3b5e73c4683c
+		summarizeBy: none
+		sourceColumn: cmy102_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmy102_altcode
+		dataType: string
+		lineageTag: 2e4e453c-5dea-4e03-ab67-7f47a2fa6d03
+		summarizeBy: none
+		sourceColumn: cmy102_altcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmy102_deptfield4
+		dataType: string
+		lineageTag: 389a6678-04fc-48ce-b44a-c895a686c633
+		summarizeBy: none
+		sourceColumn: cmy102_deptfield4
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sbox
+		dataType: string
+		lineageTag: 4f22e8e3-4d73-4528-a189-8d8b3ff726fa
+		summarizeBy: none
+		sourceColumn: Sbox
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Profit/Risk Center'
+		dataType: string
+		lineageTag: 0ad0339f-d125-48a8-b16c-e70ea77b7e92
+		summarizeBy: none
+		sourceColumn: Profit/Risk Center
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cmy102_dept = m
+		mode: import
+		source = ```
+				let
+				
+				    SqlSource =
+				        Sql.Database(
+				            "CSM1PATGSQL001\ATG11_DBPRD", 
+				            "itas"
+				        ),
+				
+				    CompanySqlStatement = "
+				        SELECT 
+				            TABLE_SCHEMA,
+				            TABLE_NAME,
+				            LEFT(TABLE_NAME, CHARINDEX('_', TABLE_NAME) - 1) AS Company
+				        FROM INFORMATION_SCHEMA.TABLES
+				        WHERE 
+				            TABLE_NAME LIKE '%_cmy102'
+				                ",
+				
+				    CompanySource =
+				        Value.NativeQuery(
+				            SqlSource,
+				            CompanySqlStatement,
+				            null,
+				            [
+				                EnableFolding = true
+				            ]
+				        ),
+				    FilteredRows = Table.SelectRows(CompanySource, each ([Company] = "i6" or [Company] = "ig" or [Company] = "ir" or [Company] = "is" or [Company] = "j3" or [Company] = "pg")),
+				    fn_query=
+				    (pTableName as text) as table =>
+				    let
+				            SqlSource =
+				        Sql.Database(
+				            "CSM1PATGSQL001\ATG11_DBPRD", 
+				            "itas"
+				        ),
+				            allfut_SqlStatement =
+				            "
+				            SELECT
+				                cmy102_dept,
+				                cmy102_descr,
+				                cmy102_ctry,
+				                cmy102_category,
+				                --cmy102_inactive,
+				                cmy102_altcode,
+				                cmy102_deptfield4
+				            FROM
+				                ITASApplication." & pTableName & "
+				            WHERE
+				
+				                cmy102_altcode <> ''
+				            ",
+				        allfut_Source =
+				            Value.NativeQuery(
+				                SqlSource,
+				                allfut_SqlStatement,
+				                null,
+				                [
+				                    EnableFolding = true
+				                ]
+				            )
+				    in
+				        allfut_Source,
+				    AddData =
+				        Table.AddColumn(
+				        FilteredRows,
+				        "Data",
+				        each fn_query([TABLE_NAME])
+				        ),
+				    #"Removed Other Columns" = Table.SelectColumns(AddData,{"Company", "Data"}),
+				    #"Expanded Data" = Table.ExpandTableColumn(#"Removed Other Columns", "Data", {"cmy102_dept", "cmy102_descr", "cmy102_ctry", "cmy102_category", "cmy102_altcode", "cmy102_deptfield4"}, {"cmy102_dept", "cmy102_descr", "cmy102_ctry", "cmy102_category", "cmy102_altcode", "cmy102_deptfield4"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Data",{{"Company", type text}, {"cmy102_dept", type text}, {"cmy102_descr", type text}, {"cmy102_ctry", type text}, {"cmy102_category", type text}, {"cmy102_altcode", type text}, {"cmy102_deptfield4", type text}}),
+				  #"Trimmed text" = Table.TransformColumns(#"Changed Type", {{"cmy102_dept", each Text.Trim(_), type nullable text}, {"cmy102_descr", each Text.Trim(_), type nullable text}, {"cmy102_ctry", each Text.Trim(_), type nullable text}, {"cmy102_category", each Text.Trim(_), type nullable text}, {"cmy102_altcode", each Text.Trim(_), type nullable text}, {"cmy102_deptfield4", each Text.Trim(_), type nullable text}}),
+				  #"Added Custom Column" = Table.AddColumn(#"Trimmed text", "Sbox", each let splitcmy102descr = Splitter.SplitTextByDelimiter(" ", QuoteStyle.None)([cmy102_descr]), splitsplitcmy102descr0 = Splitter.SplitTextByDelimiter("-", QuoteStyle.None)(splitcmy102descr{0}?) in splitsplitcmy102descr0{0}?, type text),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Added Custom Column", "Sbox", Splitter.SplitTextByEachDelimiter({":"}, QuoteStyle.Csv, false), {"Sbox"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Split Column by Delimiter","3","03",Replacer.ReplaceValue,{"cmy102_category"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","2","02",Replacer.ReplaceValue,{"cmy102_category"}),
+				  #"Merged queries" = Table.NestedJoin(#"Replaced Value1", {"Company", "cmy102_category"}, varCmy50, {"Company", "cmy50_category"}, "varCmy50", JoinKind.Inner),
+				  #"Expanded cmy50_sbox" = Table.ExpandTableColumn(#"Merged queries", "varCmy50", {"Profit/Risk Center"}, {"Profit/Risk Center"}),
+				  #"Replaced value" = Table.ReplaceValue(#"Expanded cmy50_sbox", "NOT", "S137801", Replacer.ReplaceText, {"cmy102_altcode"}),
+				    #"Filtered rows" = Table.SelectRows(#"Replaced value", each ([cmy102_dept] <> "127" and [cmy102_dept] <> "BTB" and [cmy102_dept] <> "YEP"))
+				in
+				    #"Filtered rows"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

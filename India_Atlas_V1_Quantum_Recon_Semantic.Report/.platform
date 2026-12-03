@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "India_Atlas_V1_Quantum_Recon_Semantic"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "84bd947e-2030-48c8-a817-b31bb9051e2f"
+  }
+}

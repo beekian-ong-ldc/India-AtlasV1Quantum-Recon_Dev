@@ -1,0 +1,138 @@
+table 'Maturity Date Table'
+	lineageTag: 87d5718c-aa5f-4764-a32f-3704431933ad
+	dataCategory: Time
+
+	column 'Maturity Date'
+		isKey
+		formatString: mm/dd/yyyy
+		lineageTag: 9be9079f-9f76-4a48-8a2b-7b85553d54f0
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Year
+		formatString: 0
+		lineageTag: d8d86021-3f7c-4694-b126-93022bd4e22a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		formatString: 0
+		lineageTag: 4fec8210-e97b-4b72-a975-ea7a8ea11d31
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = User
+
+	column Day
+		formatString: 0
+		lineageTag: 39512023-f6f2-4137-8f31-31c4b904827c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day]
+
+		annotation SummarizationSetBy = User
+
+	column Quarter
+		lineageTag: 8fe43b06-7ad5-4998-9679-04071bcfec0d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		lineageTag: faf05d13-9a7d-418a-934d-b4d2acf4cc29
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthName]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeek
+		formatString: 0
+		lineageTag: fcec5e0b-4ac5-41b6-b5e9-4e1d70522ed1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DayOfWeek]
+
+		annotation SummarizationSetBy = User
+
+	column DayName
+		lineageTag: febff079-d2e0-4d0b-b6e8-b865fc54b9d4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DayName]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		lineageTag: 5203604f-8a92-4420-9226-fe2263d073c5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DateKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Maturity DateKey (from Atlas)' = ```
+			
+			CALCULATE (
+			    MAX('Maturity Date Table'[DateKey]),
+			    TREATAS (
+			        VALUES('Quantum PNL'[Deal No]),
+			        'Atlas V1'[DealNumber]
+			    )
+			)
+			
+			```
+		lineageTag: b681a958-5899-44f9-9b36-d59e8881f6a4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Maturity Date Table' = calculated
+		mode: import
+		source = ```
+				
+				VAR MinDate =
+				    MINX(
+				        UNION(
+				            SELECTCOLUMNS('Quantum PNL', "Date", 'Quantum PNL'[Maturity Date  N]),
+				            SELECTCOLUMNS('Atlas V1', "Date", 'Atlas V1'[Maturity Date])
+				        ),
+				        [Date]
+				    )
+				VAR MaxDate =
+				    MAXX(
+				        UNION(
+				            SELECTCOLUMNS('Quantum PNL', "Date", 'Quantum PNL'[Maturity Date  N]),
+				            SELECTCOLUMNS('Atlas V1', "Date", 'Atlas V1'[Maturity Date])
+				        ),
+				        [Date]
+				    )
+				RETURN
+				    ADDCOLUMNS(
+				        CALENDAR(MinDate, MaxDate),
+				        "Year", YEAR([Date]),
+				        "Month", MONTH([Date]),
+				        "Day", DAY([Date]),
+				        "Quarter", "Q" & FORMAT(QUARTER([Date]), "0"),
+				        "MonthName", FORMAT([Date], "MMMM"),
+				        "DayOfWeek", WEEKDAY([Date]),
+				        "DayName", FORMAT([Date], "dddd"),
+				        "DateKey", FORMAT([Date], "YYYYMMDD")
+				    )
+				
+				```
+
+	annotation PBI_Id = 52c60fa3d9284087b64322343c1b4810
+

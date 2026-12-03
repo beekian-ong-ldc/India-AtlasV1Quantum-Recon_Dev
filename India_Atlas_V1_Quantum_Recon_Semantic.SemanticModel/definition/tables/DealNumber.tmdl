@@ -1,0 +1,33 @@
+table DealNumber
+	lineageTag: 427b8204-e177-4097-8707-813c43586177
+
+	column 'Deal No'
+		lineageTag: 604d8ec5-f648-4f24-8164-e280bc454bb8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Deal No]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DealNumber = calculated
+		mode: import
+		source = ```
+				
+				DISTINCT (
+				    
+				        UNION (
+				            SELECTCOLUMNS(
+				                'Quantum PNL',
+				                "Deal No", 'Quantum PNL'[Deal No]
+				            ),
+				            SELECTCOLUMNS(
+				                'Atlas V1',
+				                "Deal No", 'Atlas V1'[Deal No.]
+				            )
+				        
+				    ))
+				
+				```
+
+	annotation PBI_Id = f0b250527b1140f2bd50504b6d678d9f
+

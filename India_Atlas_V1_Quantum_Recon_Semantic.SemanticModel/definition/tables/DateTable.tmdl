@@ -1,0 +1,143 @@
+table DateTable
+	lineageTag: 5c5a6529-b743-463a-981c-4d4a71557c48
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a2851b2c-9f3c-47e2-859b-233d48d0da0b
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: d0efac11-8953-4c3a-b464-23bb3666b69a
+			defaultHierarchy: LocalDateTable_dd517a75-6573-4850-8b7d-b5751ee11fad.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Day Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: ffdfb9ad-26fc-4066-9246-70cd83cede56
+		summarizeBy: sum
+		sourceColumn: Day Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Name'
+		dataType: string
+		lineageTag: dc211fed-fcc5-41a3-8a88-bb54d93b7ba7
+		summarizeBy: none
+		sourceColumn: Day Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d29c78f-34d7-43d4-b046-6f83668a3c53
+		summarizeBy: sum
+		sourceColumn: Month Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 932da3c4-fff0-4346-924a-2d4d7ca0a1b9
+		summarizeBy: none
+		sourceColumn: Month Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: bea872d1-6ba2-4a6f-a014-582421bfd7a4
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DateTable = m
+		mode: import
+		source =
+				let
+				    // Get the current year
+				    CurrentYear = Date.Year(Today),
+				
+				    // Start from January 1 of the previous calendar year
+				    StartDate = #date(CurrentYear - 1, 1, 1),
+				
+				    // End on December 31, three calendar years after the current year
+				    EndDate = #date(CurrentYear + 3, 12, 31),
+				
+				    // Calculate the total number of days required
+				    NumberOfDays = Duration.Days(EndDate - StartDate) + 1,
+				
+				    // Generate the list of dates
+				    DateList = List.Dates(
+				        StartDate,
+				        NumberOfDays,
+				        #duration(1, 0, 0, 0)
+				    ),
+				
+				    // Convert the list into a table
+				    DateTable = Table.FromList(
+				        DateList,
+				        Splitter.SplitByNothing(),
+				        {"Date"}
+				    ),
+				
+				    // Set Date column type
+				    #"Changed Type" = Table.TransformColumnTypes(
+				        DateTable,
+				        {{"Date", type date}}
+				    ),
+				
+				    // Add day number, e.g. 1, 2, 3 ... 31
+				    #"Added Day Number" = Table.AddColumn(
+				        #"Changed Type",
+				        "Day Number",
+				        each Date.Day([Date]),
+				        Int64.Type
+				    ),
+				
+				    // Add day name, e.g. Monday, Tuesday
+				    #"Added Day Name" = Table.AddColumn(
+				        #"Added Day Number",
+				        "Day Name",
+				        each Date.DayOfWeekName([Date]),
+				        type text
+				    ),
+				
+				    // Add month number, e.g. 1, 2, 3 ... 12
+				    #"Added Month Number" = Table.AddColumn(
+				        #"Added Day Name",
+				        "Month Number",
+				        each Date.Month([Date]),
+				        Int64.Type
+				    ),
+				
+				    // Add month name, e.g. January, February
+				    #"Added Month Name" = Table.AddColumn(
+				        #"Added Month Number",
+				        "Month Name",
+				        each Date.MonthName([Date]),
+				        type text
+				    ),
+				
+				    // Add year
+				    #"Added Year" = Table.AddColumn(
+				        #"Added Month Name",
+				        "Year",
+				        each Date.Year([Date]),
+				        Int64.Type
+				    )
+				
+				in
+				    #"Added Year"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,30 @@
+table Today
+	lineageTag: cfe47826-ddc7-427d-b75b-99bb40e59d21
+
+	column Today
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1aab9fbe-0297-4542-b32c-eb83a05430a3
+		summarizeBy: none
+		sourceColumn: Today
+
+		variation Variation
+			isDefault
+			relationship: c9bcd680-4aa2-490d-a3c3-32695fa4888e
+			defaultHierarchy: LocalDateTable_258ad31b-326b-4ca2-9da0-7ad478822361.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Today = m
+		mode: import
+		source =
+				let
+				    // Get today's date
+				    Today = Date.From(DateTime.LocalNow())
+				in
+				  Today
+
+	annotation PBI_ResultType = Date
+

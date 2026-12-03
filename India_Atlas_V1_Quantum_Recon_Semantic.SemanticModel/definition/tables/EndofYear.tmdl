@@ -1,0 +1,25 @@
+table EndofYear
+	lineageTag: ccafa823-070b-4102-afad-8ef72b77f47a
+
+	column EndofYear
+		dataType: double
+		lineageTag: 54468baf-1274-4886-85cc-1015894058bc
+		summarizeBy: sum
+		sourceColumn: EndofYear
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition EndofYear = m
+		mode: import
+		queryGroup: Var
+		source =
+				let
+				    // Get the current year, subtract 1, then append 1231
+				    Result = (Date.Year(DateTime.LocalNow()) - 1) * 10000 + 1231
+				in
+				    Result
+
+	annotation PBI_ResultType = Number
+

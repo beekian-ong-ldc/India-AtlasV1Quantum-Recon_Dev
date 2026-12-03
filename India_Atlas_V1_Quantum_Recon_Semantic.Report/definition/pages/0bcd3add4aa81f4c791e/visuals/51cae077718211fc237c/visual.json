@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "51cae077718211fc237c",
+  "position": {
+    "x": 237.19676549865227,
+    "y": 141.455525606469,
+    "z": 0,
+    "height": 280.5797101449275,
+    "width": 444.05797101449275,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "QuantumFile"
+                    }
+                  },
+                  "Property": "Counterparty"
+                }
+              },
+              "queryRef": "QuantumFile.Counterparty",
+              "nativeQueryRef": "Counterparty"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "55a89d3b4bc06f774d3d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "QuantumFile"
+              }
+            },
+            "Property": "Counterparty"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

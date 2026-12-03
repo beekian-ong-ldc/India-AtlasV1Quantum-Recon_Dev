@@ -1,0 +1,42 @@
+table Quantummaturity
+	lineageTag: 84f458b4-7b9a-498e-acfa-f55131b0a379
+
+	column MaturityDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1370203d-5040-4ab6-abcc-3c02c72710ec
+		summarizeBy: none
+		sourceColumn: MaturityDate
+
+		variation Variation
+			isDefault
+			relationship: b5c6851b-bfb5-4a86-bdb5-b776f91a95b6
+			defaultHierarchy: LocalDateTable_242d6a1f-11da-47c3-885f-b7f6eca7d307.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Quantummaturity = m
+		mode: import
+		source =
+				let
+				    Source = SharePoint.Files("https://ldcom365.sharepoint.com/sites/BI-SSEABI", [ApiVersion = 15]),
+				    #"Filtered Rows" = Table.SelectRows(Source, each Text.Contains(Text.Upper([Name]), "QUANTUM_PNL")),
+				    Custom1 = Table.SelectRows(#"Filtered Rows", each [Attributes]?[Hidden]? <> true),
+				    #"Invoked Custom Function" = Table.AddColumn(Custom1, "Transform File", each #"Transform File"([Content])),
+				    Custom2 = Table.RenameColumns(#"Invoked Custom Function", {"Name", "Source.Name"}),
+				    #"Removed Other Columns" = Table.SelectColumns(Custom2,{"Source.Name", "Transform File"}),
+				    #"Expanded Transform File" = Table.ExpandTableColumn(#"Removed Other Columns", "Transform File", {"Single line", "Deal No", "SBOX", "Region", "Entity", "Instrument", "Counterparty", "Counterparty type", "BuySell", "Currency Pair", "FV1&FV2", "Today MTM", "D-1 MTM", "Y-1 MTM", "PnL", "Y-1 PnL", "DTD PnL (USD)", "MTD PnL (USD)", "YTD PnL (USD)", "PastCash YTD", "YTD MTM", "Futures Contract and sec ID", "Deal_Date", "MATURITY_Date", "Delivery Month", "Number of Lots", "Security ID", "CallPut", "PutCallCCY", "Strike Rate", "Realized PnL at maturity in USD", "Open Lot", "FixedFloating", "CCY1 and 2", "contract_rate", "Fix Rate", "FX_Factor_Maturity", "FX_Fwd_Factor", "Discount Factor", "Currency", "NDF Fixing Date", "Profit/Risk Center", "D1_ Security ID ISIN", "P1_Coupon Accrual", "P2_Coupon Accrual", "Current Maturity Date"}, {"Single line", "Deal No", "SBOX", "Region", "Entity", "Instrument", "Counterparty", "Counterparty type", "BuySell", "Currency Pair", "FV1&FV2", "Today MTM", "D-1 MTM", "Y-1 MTM", "PnL", "Y-1 PnL", "DTD PnL (USD)", "MTD PnL (USD)", "YTD PnL (USD)", "PastCash YTD", "YTD MTM", "Futures Contract and sec ID", "Deal_Date", "MATURITY_Date", "Delivery Month", "Number of Lots", "Security ID", "CallPut", "PutCallCCY", "Strike Rate", "Realized PnL at maturity in USD", "Open Lot", "FixedFloating", "CCY1 and 2", "contract_rate", "Fix Rate", "FX_Factor_Maturity", "FX_Fwd_Factor", "Discount Factor", "Currency", "NDF Fixing Date", "Profit/Risk Center", "D1_ Security ID ISIN", "P1_Coupon Accrual", "P2_Coupon Accrual", "Current Maturity Date"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Transform File",{{"Deal No", Int64.Type}, {"Region", type text}, {"Entity", type text}, {"Instrument", type text}, {"Counterparty", type text}, {"Counterparty type", type text}, {"BuySell", type text}, {"FV1&FV2", type number}, {"Today MTM", type number}, {"D-1 MTM", type number}, {"Y-1 MTM", type number}, {"PnL", type number}, {"Y-1 PnL", type number}, {"DTD PnL (USD)", type number}, {"MTD PnL (USD)", type number}, {"YTD PnL (USD)", type number}, {"PastCash YTD", type number}, {"YTD MTM", type number}, {"Futures Contract and sec ID", type text}, {"Deal_Date", type date}, {"MATURITY_Date", type date}, {"Delivery Month", type text}, {"Number of Lots", type number}, {"Security ID", type text}, {"CallPut", type text}, {"PutCallCCY", type text}, {"Strike Rate", Int64.Type}, {"Realized PnL at maturity in USD", type number}, {"Open Lot", Int64.Type}, {"FixedFloating", type text}, {"CCY1 and 2", type text}, {"contract_rate", type number}, {"Fix Rate", type number}, {"FX_Factor_Maturity", type number}, {"FX_Fwd_Factor", type number}, {"Discount Factor", type number}, {"Currency", type text}, {"NDF Fixing Date", type date}, {"Profit/Risk Center", type text}, {"D1_ Security ID ISIN", type text}, {"P1_Coupon Accrual", type number}, {"P2_Coupon Accrual", type number}, {"Current Maturity Date", type date}}),
+				    #"Filtered Rows1" = Table.SelectRows(#"Changed Type", each true),
+				    #"Filtered Rows2" = Table.SelectRows(#"Filtered Rows1", each Text.StartsWith([Counterparty], "SG02-PALM")),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Filtered Rows2",{"MATURITY_Date"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns1",{{"MATURITY_Date", "MaturityDate"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

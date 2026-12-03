@@ -1,0 +1,48 @@
+table Maturityyear
+	lineageTag: 1aa17881-30d1-4430-a29c-924291340f17
+
+	column MaturityDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a4364e73-1e5b-4049-b5f4-d333d3f30bff
+		summarizeBy: none
+		sourceColumn: MaturityDate
+
+		variation Variation
+			isDefault
+			relationship: 05db8bf8-91ac-4aa7-9109-e010d515428a
+			defaultHierarchy: LocalDateTable_dcab1e25-bfc3-4a37-97df-811a719dacb8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Maturityyear
+		dataType: int64
+		formatString: 0
+		lineageTag: bb7676c2-60ab-40f5-beb3-ab5d6710e03d
+		summarizeBy: sum
+		sourceColumn: Maturityyear
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Maturityyear = m
+		mode: import
+		source =
+				let
+				    StartDate = #date(2023, 1, 1),
+				    EndDate = #date(2030, 12, 31),
+				    NumberOfDays = Duration.Days(EndDate - StartDate) + 1,
+				    DateList = List.Dates(StartDate, NumberOfDays, #duration(1, 0, 0, 0)),
+				    DateTable = Table.FromList(DateList, Splitter.SplitByNothing(), {"Date"}),
+				    #"Duplicated Column" = Table.DuplicateColumn(DateTable, "Date", "Date - Copy"),
+				    #"Extracted Year" = Table.TransformColumns(#"Duplicated Column",{{"Date - Copy", Date.Year, Int64.Type}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Extracted Year",{{"Date", type date}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Date", "MaturityDate"}, {"Date - Copy", "Maturityyear"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

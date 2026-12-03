@@ -1,0 +1,893 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "6b4685bdbc690fddb132",
+  "position": {
+    "x": 8.7537993920972657,
+    "y": 109.90881458966565,
+    "z": 0,
+    "height": 600.12158054711244,
+    "width": 1255.6838905775076,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Quantum PNL"
+                    }
+                  },
+                  "Property": "Department Code"
+                }
+              },
+              "queryRef": "Quantum PNL.Department Code1",
+              "nativeQueryRef": "Department Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Quantum PNL"
+                    }
+                  },
+                  "Property": "Deal No"
+                }
+              },
+              "queryRef": "Quantum PNL.Deal No",
+              "nativeQueryRef": "Quantum Deal Number",
+              "displayName": "Quantum Deal Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Quantum PNL"
+                    }
+                  },
+                  "Property": "Currency New"
+                }
+              },
+              "queryRef": "Quantum PNL.Currency New",
+              "nativeQueryRef": "Deal Currency1",
+              "displayName": "Deal Currency"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Quantum PNL"
+                    }
+                  },
+                  "Property": "MATURITY_Date"
+                }
+              },
+              "queryRef": "Quantum PNL.MATURITY_Date",
+              "nativeQueryRef": "Maturity Date",
+              "displayName": "Maturity Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Quantum PNL"
+                    }
+                  },
+                  "Property": "Maturity Year"
+                }
+              },
+              "queryRef": "Quantum PNL.Maturity Year",
+              "nativeQueryRef": "Maturity Year"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Quantum PNL"
+                    }
+                  },
+                  "Property": "Deal_Date"
+                }
+              },
+              "queryRef": "Quantum PNL.Deal_Date",
+              "nativeQueryRef": "Deal Date",
+              "displayName": "Deal Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Quantum PNL"
+                    }
+                  },
+                  "Property": "Instrument"
+                }
+              },
+              "queryRef": "Quantum PNL.Instrument",
+              "nativeQueryRef": "Instrument"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Quantum PNL"
+                    }
+                  },
+                  "Property": "contract_rate"
+                }
+              },
+              "queryRef": "Sum(Quantum PNL.contract_rate)",
+              "nativeQueryRef": "Quantum Rate",
+              "displayName": "Quantum Rate"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Quantum PNL"
+                        }
+                      },
+                      "Property": "Display Deal amount"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Quantum PNL.Display Deal amount)",
+              "nativeQueryRef": "Quantum Deal Amount",
+              "displayName": "Quantum Deal Amount"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Quantum PNL"
+                        }
+                      },
+                      "Property": "Quantum Settle Amount"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Quantum PNL.Quantum Settle Amount)",
+              "nativeQueryRef": "Quantum Settle Amount",
+              "displayName": "Quantum Settle Amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Quantum PNL"
+                    }
+                  },
+                  "Property": "FV1&FV2"
+                }
+              },
+              "queryRef": "Sum(Quantum PNL.FV1&FV2)",
+              "nativeQueryRef": "FV1&FV2"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Quantum PNL"
+                    }
+                  },
+                  "Property": "Currency"
+                }
+              },
+              "queryRef": "Quantum PNL.Currency",
+              "nativeQueryRef": "Original Currency",
+              "displayName": "Original Currency"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Quantum PNL"
+                    }
+                  },
+                  "Property": "CurrencyLabel"
+                }
+              },
+              "queryRef": "Quantum PNL.CurrencyLabel",
+              "nativeQueryRef": "CurrencyLabel"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#17191E'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#000000'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "129.34667223586368D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Quantum PNL.Currency New"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "179.0080075229224D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Quantum PNL.Deal No"
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Quantum PNL.Deal No"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Quantum Non Deliverable Forward Records'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "divider": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "spacing": [
+        {
+          "properties": {
+            "customizeSpacing": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "spaceBelowTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.5
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Status-CLOSE'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'wf_standard-font, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 9,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6ea7f98a984c7c4a4249",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Quantum PNL"
+              }
+            },
+            "Property": "Currency New"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "426ac3cc29c22f172c59",
+        "ordinal": 1,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Report Date Table v1"
+              }
+            },
+            "Property": "Dynamic Status Quantum"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "r",
+              "Entity": "Report Date Table v1",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 0,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "r"
+                        }
+                      },
+                      "Property": "Dynamic Status Quantum"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "0L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isLockedInViewMode": true
+      },
+      {
+        "name": "982969431194143e4b81",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Quantum PNL"
+              }
+            },
+            "Property": "Instrument"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "462d51ee268bc2c34047",
+        "ordinal": 3,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Quantum PNL"
+              }
+            },
+            "Property": "Show Record Quantum"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "q",
+              "Entity": "Quantum PNL",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 0,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "q"
+                        }
+                      },
+                      "Property": "Show Record Quantum"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "1L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "b9a7391683518844a46d",
+        "ordinal": 4,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Quantum PNL"
+              }
+            },
+            "Property": "Instrument"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "q",
+              "Entity": "Quantum PNL",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "q"
+                          }
+                        },
+                        "Property": "Instrument"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Non Deliverable Forward'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isLockedInViewMode": true
+      },
+      {
+        "name": "c260fff17b1bc35a2ed4",
+        "ordinal": 5,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Quantum PNL"
+              }
+            },
+            "Property": "MATURITY_Date"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "5445275bb600a1f96b10",
+        "ordinal": 6,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Quantum PNL"
+              }
+            },
+            "Property": "Quantum Deal Amount - Copy"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "f7ccc1e6225b4c605cb7",
+        "ordinal": 7,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Quantum PNL"
+              }
+            },
+            "Property": "Deal No"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f471ec91f3ff257cc782",
+        "ordinal": 8,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Quantum PNL"
+              }
+            },
+            "Property": "Quantum Settle Amount - Copy"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "151aef626ab789c5000e",
+        "ordinal": 9,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Quantum PNL"
+              }
+            },
+            "Property": "Deal_Date"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "fd3d9ff053d2e5545150",
+        "ordinal": 10,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Quantum PNL"
+              }
+            },
+            "Property": "contract_rate"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "fe9ea77f9005482ca39e",
+        "ordinal": 11,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Quantum PNL"
+                  }
+                },
+                "Property": "Quantum Settle Amount"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f3ff9e4dc4aed02d07dd",
+        "ordinal": 12,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Quantum PNL"
+                  }
+                },
+                "Property": "Quantum Deal Amount"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "0bee1669aa8d70020042",
+        "ordinal": 13,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Quantum PNL"
+              }
+            },
+            "Property": "Maturity Year"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "dd1ce298a1b92130b883",
+        "ordinal": 14,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Quantum PNL"
+                  }
+                },
+                "Property": "Display Deal amount"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e023bd1ed80e06bab48a",
+        "ordinal": 15,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Quantum PNL"
+              }
+            },
+            "Property": "FV1&FV2"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f0ab85898148365a2da5",
+        "ordinal": 16,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Quantum PNL"
+              }
+            },
+            "Property": "CurrencyLabel"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "108f7c517019c876a956",
+        "ordinal": 17,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Quantum PNL"
+              }
+            },
+            "Property": "Currency"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f33c07c97d5a36dc482d",
+        "ordinal": 18,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Quantum PNL"
+              }
+            },
+            "Property": "Department Code"
+          }
+        },
+        "type": "Categorical"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

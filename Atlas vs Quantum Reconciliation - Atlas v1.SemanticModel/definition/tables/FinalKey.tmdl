@@ -1,0 +1,26 @@
+table FinalKey
+	lineageTag: 4c0b6e8a-e00a-40f8-993a-c602b1552775
+
+	column FinalKey
+		lineageTag: 2c0aa145-6b54-451d-854d-c0a2af451083
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FinalKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FinalKey = calculated
+		mode: import
+		source = ```
+				
+				DISTINCT (
+				    UNION (
+				        SELECTCOLUMNS('Atlas V1', "FinalKey", 'Atlas V1'[Final Key]),
+				        SELECTCOLUMNS('Quantum PNL', "FinalKey", 'Quantum PNL'[FinalKey])
+				    )
+				)
+				
+				```
+
+	annotation PBI_Id = db83f036bd58450b9e36dad9cfde265e
+

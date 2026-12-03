@@ -1,0 +1,56 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-MY
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Dim
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup Var
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup test
+
+	annotation PBI_QueryGroupOrder = 2
+
+annotation PBI_QueryOrder = ["allfut","chr20_client","cmy102_dept","EndofYear","varCmy50","QuantumFile","DateTable","Today","developer_note"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_e32524c4-9c7d-4888-93f9-1b1c0964467d
+ref table DealNumber
+ref table 'Maturity Date Table'
+ref table 'Deal Date Table'
+ref table 'Measure table'
+ref table FinalKey
+ref table 'Report Date Table v1'
+ref table Company
+ref table allfut
+ref table LocalDateTable_8f5b3961-1009-40f4-8c0f-28c3d9273137
+ref table LocalDateTable_74c0019a-6257-4a11-a1f9-3f49c068d02d
+ref table LocalDateTable_ee571690-8c11-41d4-a840-2fbaec201572
+ref table LocalDateTable_0d3df999-99b5-436e-906a-656550de89ca
+ref table LocalDateTable_203e2b86-bbea-45a3-9ef5-6c14d0244559
+ref table LocalDateTable_423fc826-1cbd-4019-b0c5-f93a79423bbb
+ref table chr20_client
+ref table EndofYear
+ref table QuantumFile
+ref table LocalDateTable_81743ea7-856e-4128-ac1b-2472a3762499
+ref table LocalDateTable_860de402-bd51-4bef-90b1-ad2386be9e0a
+ref table LocalDateTable_10631fcf-1023-45b6-94a8-33ad9d39b205
+ref table LocalDateTable_69a16e3b-1b08-4f23-93b7-f22757d46c9e
+ref table cmy102_dept
+ref table DateTable
+ref table LocalDateTable_dd517a75-6573-4850-8b7d-b5751ee11fad
+ref table Today
+ref table LocalDateTable_258ad31b-326b-4ca2-9da0-7ad478822361
+
+ref cultureInfo en-US
+

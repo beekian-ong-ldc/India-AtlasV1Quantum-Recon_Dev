@@ -1,0 +1,366 @@
+table 'Atlas V1'
+	lineageTag: 0eaea1ce-4c5c-4310-aaff-6dbf6bae002a
+
+	measure 'Show Record' =
+			
+			var selectreportdate = SELECTEDVALUE('Report Date Table v1'[Date])
+			return IF (
+			    MAX('Atlas V1'[Trade Date])<=selectreportdate,
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: 15f78597-b8bc-4364-a2a1-eedbaf295fc7
+
+	column 'Maturity Datekey'
+		dataType: int64
+		lineageTag: 4fdd1536-c293-4c67-a93a-e06a5139dc7c
+		summarizeBy: none
+		sourceColumn: Maturity Datekey
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Deal Datekey'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7bc8d1cc-9271-4900-9887-f4c13704ee9f
+		summarizeBy: sum
+		sourceColumn: Deal Datekey
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dep Key Rel'
+		dataType: string
+		lineageTag: 1917d835-94fb-455f-b876-28413502a1e4
+		summarizeBy: none
+		sourceColumn: Dep Key Rel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Full Key'
+		dataType: string
+		lineageTag: 04dc470c-b4c5-4778-aee4-c6244ee5397a
+		summarizeBy: none
+		sourceColumn: Atlas Full Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Matched Quantum Full Key' = ```
+			
+			
+			    LOOKUPVALUE(
+			        'Quantum PNL'[Quantum Full Key],
+			        'Quantum PNL'[Quantum Full Key], 'Atlas V1'[Atlas Full Key]
+			    )
+			
+			```
+		lineageTag: cfe2e5cc-c1fc-4fb8-84d4-6a06447ae049
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Matched Flag' = ```
+			
+			IF (
+			    (
+			        NOT ISBLANK('Atlas V1'[Atlas Full Key]) &&
+			        NOT ISBLANK('Atlas V1'[Matched Quantum Full Key]) &&
+			        'Atlas V1'[Atlas Full Key] = 'Atlas V1'[Matched Quantum Full Key]
+			    ),
+			    1,
+			    0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 660f092e-3a39-4562-84c5-18a02bd8779b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Final Key' = ```
+			
+			SWITCH (
+			    TRUE(),
+			
+			    NOT ISBLANK('Atlas V1'[Atlas Full Key]) &&
+			    NOT ISBLANK('Atlas V1'[Matched Quantum Full Key]) &&
+			    'Atlas V1'[Atlas Full Key] = 'Atlas V1'[Matched Quantum Full Key],
+			    'Atlas V1'[Atlas Full Key],
+			
+			    'Atlas V1'[Atlas Full Key]
+			)
+			
+			```
+		lineageTag: b1130db2-cba2-4204-8b64-167956ca0afd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CR-Key
+		dataType: string
+		lineageTag: 1cb018bf-7148-47b4-8670-d03dff12f4c9
+		summarizeBy: none
+		sourceColumn: CR-Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Maturity Datekey - Dup'
+		dataType: string
+		lineageTag: 21649492-d908-4b9a-92bc-329e138d4126
+		summarizeBy: none
+		sourceColumn: Maturity Datekey - Dup
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Deal Amount'
+		dataType: int64
+		lineageTag: 67c4616d-98db-49be-91c5-13b894e63b08
+		summarizeBy: sum
+		sourceColumn: Atlas Deal Amount
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Contract/Maturity Date'
+		dataType: string
+		lineageTag: 961579b8-6462-49ba-b6d7-010f5d2b64d5
+		summarizeBy: none
+		sourceColumn: Contract/Maturity Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Maturity Year'
+		dataType: string
+		lineageTag: 6017ed57-aafa-43b3-8911-3edfa1622d90
+		summarizeBy: none
+		sourceColumn: Maturity Year
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dept
+		dataType: string
+		lineageTag: e389061b-e3b9-4e14-a194-36f60e3258a1
+		summarizeBy: none
+		sourceColumn: Dept
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Deal No.'
+		dataType: string
+		lineageTag: 674a726f-8eef-4595-8d6c-84d1852db0a2
+		summarizeBy: none
+		sourceColumn: Deal No.
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dealt Ccy'
+		dataType: string
+		lineageTag: 9b4dab76-3abf-4265-a7cc-c0bc3ff33369
+		summarizeBy: none
+		sourceColumn: Dealt Ccy
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Settle Ccy'
+		dataType: string
+		lineageTag: b3578059-c3f1-4c23-ba98-d2ba96544723
+		summarizeBy: none
+		sourceColumn: Settle Ccy
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trade Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5b4eb774-beb1-434b-a540-169a721ba108
+		summarizeBy: none
+		sourceColumn: Trade Date
+
+		variation Variation
+			isDefault
+			relationship: c0929a35-da50-4b9e-9c49-4b59c1b467f0
+			defaultHierarchy: LocalDateTable_065bb34c-0c98-425c-b4ee-47a782a06798.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Maturity Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c63a73c5-81fb-4a46-bc08-a91bc127c9cc
+		summarizeBy: none
+		sourceColumn: Maturity Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Dealt Amount'
+		dataType: double
+		lineageTag: 95f5138e-2482-46a2-8e3c-a2342bd82e5d
+		summarizeBy: sum
+		sourceColumn: Dealt Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Settle Amount'
+		dataType: double
+		lineageTag: 629ba70f-26f5-4a46-a26a-f23ee86b7ec1
+		summarizeBy: sum
+		sourceColumn: Settle Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Traded ROE'
+		dataType: double
+		lineageTag: 4fe65927-0050-44d7-bf2a-1dc21a5d7984
+		summarizeBy: sum
+		sourceColumn: Traded ROE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Broker
+		dataType: string
+		lineageTag: dd85f0a0-c2aa-4022-941d-7efd3b718847
+		summarizeBy: none
+		sourceColumn: Broker
+
+		annotation SummarizationSetBy = Automatic
+
+	column B/S
+		dataType: string
+		lineageTag: e5cbd3ac-25d9-48a3-912b-d7e4d7433a4f
+		summarizeBy: none
+		sourceColumn: B/S
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TradedROE - Copy'
+		dataType: string
+		lineageTag: c2ae6120-eabb-4a6e-81b9-e8ccd198b33b
+		summarizeBy: none
+		sourceColumn: TradedROE - Copy
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Deal Amount N - Copy'
+		dataType: string
+		lineageTag: 2353781b-d5b1-4273-8719-17a5bc7f4df6
+		summarizeBy: none
+		sourceColumn: Atlas Deal Amount N - Copy
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SettledAmount - Copy'
+		dataType: string
+		lineageTag: e40f4f92-17f3-4e69-b3c8-97da56eb26e2
+		summarizeBy: none
+		sourceColumn: SettledAmount - Copy
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DepartmentCode - Copy'
+		dataType: string
+		lineageTag: 81b3f5a8-7300-41e1-ba01-3988b2e8ed8c
+		summarizeBy: none
+		sourceColumn: DepartmentCode - Copy
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas settle amount'
+		dataType: double
+		lineageTag: 129c5952-10c9-4ae4-81bc-f046115505ef
+		summarizeBy: sum
+		sourceColumn: Atlas settle amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CompanyCode
+		dataType: string
+		lineageTag: 700a6d67-8205-4f82-b098-3fd7f8eedd70
+		summarizeBy: none
+		sourceColumn: CompanyCode
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Atlas V1' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("CSM1PATGSQL001\ATG11_DBPRD", "itas", [Query="#(lf)SELECT#(lf)    trs01_dept      AS ""Dept"",#(lf)    trs01_deal      AS ""Deal No."",#(lf)    trs01_ccy       AS ""Dealt Ccy"",#(lf)    trs01_othccy    AS ""Settle Ccy"",#(lf)    CAST(CAST(trs01_cdate AS CHAR(8)) AS DATE)    AS ""Trade Date"",#(lf)    CAST(CAST(trs01_mdate AS CHAR(8)) AS DATE)     AS ""Maturity Date"",#(lf)    #(lf)-- CASE for Dealt Amount sign#(lf)    CASE#(lf)        WHEN trs01_bs = 'S' THEN -1 * trs01_amount#(lf)        ELSE trs01_amount#(lf)    END             AS ""Dealt Amount"",#(lf)    trs01_othamt    AS ""Settle Amount"",#(lf)    trs01_roe       AS ""Traded ROE"",#(lf)    trs01_broker    AS ""Broker"",#(lf)    trs01_bs        AS ""B/S""#(lf)FROM#(lf)ITASApplication.ag_trs01  WHERE trs01_mdate >= 20250101;"]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Trade Date", type date}, {"Maturity Date", type date}}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Changed Type",null,0,Replacer.ReplaceValue,{"Traded ROE"}),
+				    #"Rounded Off" = Table.TransformColumns(#"Replaced Value3",{{"Traded ROE", each Number.Round(_, 5), type number}}),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Rounded Off", "Traded ROE", "TradedROE - Copy"),
+				    #"Duplicated Column6" = Table.DuplicateColumn(#"Duplicated Column1", "TradedROE - Copy", "TradedROE - Copy - Copy"),
+				    #"Rounded to 5 Decimals" = Table.TransformColumns(#"Duplicated Column6",{{"TradedROE - Copy", each Number.ToText(_, "0.00000"), type text}}),
+				    #"Split Column by Delimiter" = Table.SplitColumn(Table.TransformColumnTypes(#"Rounded to 5 Decimals", {{"TradedROE - Copy", type text}}, "en-US"), "TradedROE - Copy", Splitter.SplitTextByDelimiter(".", QuoteStyle.Csv), {"TradedROE - Copy.1", "TradedROE - Copy.2"}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Split Column by Delimiter",{{"TradedROE - Copy.1", Text.Trim, type text}, {"TradedROE - Copy.2", Text.Trim, type text}}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Trimmed Text",null,"0",Replacer.ReplaceValue,{"TradedROE - Copy.2"}),
+				    #"Added Custom7" = Table.AddColumn(#"Replaced Value5", "CR-Key", each [#"TradedROE - Copy.1"] & "/" & [#"TradedROE - Copy.2"]),
+				    #"Changed Type7" = Table.TransformColumnTypes(#"Added Custom7",{{"CR-Key", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type7",{"TradedROE - Copy.1", "TradedROE - Copy.2"}),
+				    #"Renamed Columns4" = Table.RenameColumns(#"Removed Columns",{{"TradedROE - Copy - Copy", "TradedROE - Copy"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns4",{{"Deal No.", type text}, {"TradedROE - Copy", type text}}),
+				    #"Added Custom1" = Table.AddColumn(#"Changed Type1", "Datekey", each Date.Year([Maturity Date]) * 10000 + Date.Month([Maturity Date]) * 100 + Date.Day([Maturity Date])),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom1",{{"Datekey", Int64.Type}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type2",null,0,Replacer.ReplaceValue,{"Datekey"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Replaced Value",{{"Datekey", "Maturity Datekey"}}),
+				    #"Added Custom2" = Table.AddColumn(#"Renamed Columns", "Deal Datekey", each Date.Year([Trade Date]) * 10000 + Date.Month([Trade Date]) * 100 + Date.Day([Trade Date])),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Added Custom2",{{"Deal Datekey", Int64.Type}}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Changed Type3",null,0,Replacer.ReplaceValue,{"Dealt Amount"}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Replaced Value2", "Dept", "DepartmentCode - Copy"),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Duplicated Column",{{"DepartmentCode - Copy", "Dep Key"}}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Renamed Columns1",null,"0",Replacer.ReplaceValue,{"Dep Key"}),
+				    #"Duplicated Column3" = Table.DuplicateColumn(#"Replaced Value1", "Dealt Amount", "Atlas Deal Amount N - Copy"),
+				    #"Added Custom6" = Table.AddColumn(#"Duplicated Column3", "Atlas Deal Amount", each Number.Round([Dealt Amount])),
+				    #"Changed Type9" = Table.TransformColumnTypes(#"Added Custom6",{{"Atlas Deal Amount", Int64.Type}}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Changed Type9",null,0,Replacer.ReplaceValue,{"Atlas Deal Amount"}),
+				    #"Added Custom5" = Table.AddColumn(#"Replaced Value4", "Atlas Full Key", each Text.From([Dep Key]) & "/" & Text.From([#"CR-Key"]) & "/" & Text.From([Maturity Datekey]) & "/" & Text.From([#"Atlas Deal Amount"])),
+				    #"Duplicated Column2" = Table.DuplicateColumn(#"Added Custom5", "Maturity Datekey", "Maturity Datekey - Copy"),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Duplicated Column2",{{"Maturity Datekey - Copy", "Maturity Datekey - Dup"}}),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Renamed Columns3",{{"Maturity Datekey - Dup", type text}}),
+				    #"Changed Type6" = Table.TransformColumnTypes(#"Changed Type4",{{"Atlas Full Key", type text}}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Changed Type6",{{"Dep Key", "Dep Key Rel"}}),
+				    #"Changed Type5" = Table.TransformColumnTypes(#"Renamed Columns2",{{"TradedROE - Copy", type text}}),
+				    #"Duplicated Column5" = Table.DuplicateColumn(#"Changed Type5", "Settle Amount", "SettledAmount - Copy"),
+				    #"Changed Type10" = Table.TransformColumnTypes(#"Duplicated Column5",{{"SettledAmount - Copy", type text}}),
+				    #"Added Custom3" = Table.AddColumn(#"Changed Type10", "Contract/Maturity Date", each if ([Trade Date] = null and [Maturity Date] = null) then -1
+				  else if ([Trade Date] = [Maturity Date]) then 1
+				  else 0),
+				    #"Changed Type11" = Table.TransformColumnTypes(#"Added Custom3",{{"Atlas Deal Amount N - Copy", type text}}),
+				    #"Duplicated Column7" = Table.DuplicateColumn(#"Changed Type11", "Dept", "DepartmentCode - Copy"),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Duplicated Column7",null,"0",Replacer.ReplaceValue,{"DepartmentCode - Copy"}),
+				    #"Duplicated Column8" = Table.DuplicateColumn(#"Replaced Value7", "Maturity Date", "MaturityDate - Copy"),
+				    #"Extracted Year" = Table.TransformColumns(#"Duplicated Column8",{{"MaturityDate - Copy", Date.Year, Int64.Type}}),
+				    #"Renamed Columns5" = Table.RenameColumns(#"Extracted Year",{{"MaturityDate - Copy", "Maturity Year"}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Renamed Columns5", "Atlas settle amount", each if [#"B/S"] = "S" then -1*[Settle Amount] else [Settle Amount]),
+				    #"Changed Type8" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Atlas settle amount", type number}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type8", "CompanyCode", each "AG"),
+				    #"Appended Query1" = Table.Combine({#"Added Custom", #"Atlas AD", #"Atlas AP",#"Atlas A3"})
+				in
+				    #"Appended Query1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

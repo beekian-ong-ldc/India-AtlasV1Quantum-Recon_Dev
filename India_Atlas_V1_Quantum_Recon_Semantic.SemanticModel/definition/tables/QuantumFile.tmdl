@@ -1,0 +1,786 @@
+table QuantumFile
+	lineageTag: 02593e80-1200-4076-a18f-0bd795ca15cb
+
+	column 'Single line'
+		dataType: string
+		lineageTag: b6926314-8d1c-4d05-add5-bf0aa8ad854b
+		summarizeBy: none
+		sourceColumn: Single line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Deal No'
+		dataType: int64
+		formatString: 0
+		lineageTag: efd53735-1fb8-442d-afab-fd9663514ac8
+		summarizeBy: sum
+		sourceColumn: Deal No
+
+		annotation SummarizationSetBy = Automatic
+
+	column SBOX
+		dataType: string
+		lineageTag: 11d0eb23-213b-499f-8bdb-83e0216bd4a6
+		summarizeBy: none
+		sourceColumn: SBOX
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: b89dcd5d-b17c-4813-a48b-58e1bf7bc971
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Entity
+		dataType: string
+		lineageTag: a6bb8f9c-ede0-48f4-bcf1-0215845cf5f3
+		summarizeBy: none
+		sourceColumn: Entity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Instrument
+		dataType: string
+		lineageTag: 6a003896-a033-436a-b910-bb866ccf7e0b
+		summarizeBy: none
+		sourceColumn: Instrument
+
+		annotation SummarizationSetBy = Automatic
+
+	column Counterparty
+		dataType: string
+		lineageTag: 2a0558bc-642d-48e4-9635-7e740c60cb5b
+		summarizeBy: none
+		sourceColumn: Counterparty
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Counterparty type'
+		dataType: string
+		lineageTag: 8f9a1c72-90fa-4c38-ae6f-beba957baa86
+		summarizeBy: none
+		sourceColumn: Counterparty type
+
+		annotation SummarizationSetBy = Automatic
+
+	column BuySell
+		dataType: string
+		lineageTag: 0c31567c-2452-4d1d-9284-62490165062d
+		summarizeBy: none
+		sourceColumn: BuySell
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Currency Pair'
+		dataType: string
+		lineageTag: fe14e4d9-7423-4318-b883-84286026f046
+		summarizeBy: none
+		sourceColumn: Currency Pair
+
+		annotation SummarizationSetBy = Automatic
+
+	column FV1&FV2
+		dataType: double
+		lineageTag: e9354990-20bb-4eb5-a511-374f4eed53f3
+		summarizeBy: sum
+		sourceColumn: FV1&FV2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Today MTM'
+		dataType: double
+		lineageTag: 20318024-0b35-4fbd-8acd-996a42009912
+		summarizeBy: sum
+		sourceColumn: Today MTM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'D-1 MTM'
+		dataType: double
+		lineageTag: 91691f03-16db-4d8b-a3a4-7551a0acf633
+		summarizeBy: sum
+		sourceColumn: D-1 MTM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Y-1 MTM'
+		dataType: int64
+		formatString: 0
+		lineageTag: 48725ab2-d58f-4469-81c5-3722b592429b
+		summarizeBy: sum
+		sourceColumn: Y-1 MTM
+
+		annotation SummarizationSetBy = Automatic
+
+	column PnL
+		dataType: double
+		lineageTag: 6463cb84-8921-40a3-9260-de86bff4a75c
+		summarizeBy: sum
+		sourceColumn: PnL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Y-1 PnL'
+		dataType: int64
+		formatString: 0
+		lineageTag: 79ec0c11-2dfd-4f60-81ba-95f0e1eaf382
+		summarizeBy: sum
+		sourceColumn: Y-1 PnL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DTD PnL (USD)'
+		dataType: double
+		lineageTag: dd40e6c1-1761-4ca9-adba-687f557a4eb0
+		summarizeBy: sum
+		sourceColumn: DTD PnL (USD)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'MTD PnL (USD)'
+		dataType: double
+		lineageTag: 254b0e79-7407-453e-8a60-f66cd6061509
+		summarizeBy: sum
+		sourceColumn: MTD PnL (USD)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'YTD PnL (USD)'
+		dataType: double
+		lineageTag: 6d0e0fc7-d6bc-4bd3-ab97-b47594e17970
+		summarizeBy: sum
+		sourceColumn: YTD PnL (USD)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PastCash YTD'
+		dataType: double
+		lineageTag: e2c94f53-0eb7-4a77-ac69-a6d0291407d9
+		summarizeBy: sum
+		sourceColumn: PastCash YTD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'YTD MTM'
+		dataType: double
+		lineageTag: ee095139-112f-4206-8b1e-9415d0551bd8
+		summarizeBy: sum
+		sourceColumn: YTD MTM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Deal_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 41e01a05-63b5-4122-bdc0-7df26b8de2c6
+		summarizeBy: none
+		sourceColumn: Deal_Date
+
+		variation Variation
+			isDefault
+			relationship: a1e92524-3fa9-45a9-bd57-2fdd982848d3
+			defaultHierarchy: LocalDateTable_81743ea7-856e-4128-ac1b-2472a3762499.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MATURITY_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3bcf2f90-9cb5-4c78-8748-ee2d7347ac27
+		summarizeBy: none
+		sourceColumn: MATURITY_Date
+
+		variation Variation
+			isDefault
+			relationship: 73a8625f-4a87-4b21-aa1f-44cdf5c9cbf8
+			defaultHierarchy: LocalDateTable_860de402-bd51-4bef-90b1-ad2386be9e0a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Realized PnL at maturity in USD'
+		dataType: double
+		lineageTag: fadca44f-1449-469b-b715-e7324063554e
+		summarizeBy: sum
+		sourceColumn: Realized PnL at maturity in USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'CCY1 and 2'
+		dataType: string
+		lineageTag: 83c35e98-3d25-40b4-878a-3758469456e2
+		summarizeBy: none
+		sourceColumn: CCY1 and 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_rate
+		dataType: double
+		lineageTag: 140ec7ee-f76f-463c-90b9-026300d860d6
+		summarizeBy: sum
+		sourceColumn: contract_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Fix Rate'
+		dataType: double
+		lineageTag: 7fa37604-2974-4adb-821d-fac48c0230cc
+		summarizeBy: sum
+		sourceColumn: Fix Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FX_Factor_Maturity
+		dataType: double
+		lineageTag: f5108138-2834-4605-a5d7-02034f51f7be
+		summarizeBy: sum
+		sourceColumn: FX_Factor_Maturity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FX_Fwd_Factor
+		dataType: double
+		lineageTag: 9b73009d-fd98-4391-8c8d-2e161a9f7c96
+		summarizeBy: sum
+		sourceColumn: FX_Fwd_Factor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount Factor'
+		dataType: double
+		lineageTag: b263555b-bdd4-42e7-a7de-cd6da73a2458
+		summarizeBy: sum
+		sourceColumn: Discount Factor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Currency
+		dataType: string
+		lineageTag: 84f8477c-2306-4e54-bdf5-781ba5449951
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NDF Fixing Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0eeded83-b8ed-4e42-8348-1a0f00ef1c17
+		summarizeBy: none
+		sourceColumn: NDF Fixing Date
+
+		variation Variation
+			isDefault
+			relationship: c6f0a9bf-950c-433c-a31d-e01eb15b3609
+			defaultHierarchy: LocalDateTable_10631fcf-1023-45b6-94a8-33ad9d39b205.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Current Maturity Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f7a37749-f5c6-458f-802c-47e02896908b
+		summarizeBy: none
+		sourceColumn: Current Maturity Date
+
+		variation Variation
+			isDefault
+			relationship: 57c66631-fb78-40c2-b693-4c2c62b7f5ad
+			defaultHierarchy: LocalDateTable_69a16e3b-1b08-4f23-93b7-f22757d46c9e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Counterparty_Qcode
+		dataType: string
+		lineageTag: 6e3b9d26-363d-48b6-8c5c-b4dee2f69e20
+		summarizeBy: none
+		sourceColumn: Counterparty_Qcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Counterparty_Remaining
+		dataType: string
+		lineageTag: 5feb6b4e-d50c-4538-b2b3-9fb8bc6d0233
+		summarizeBy: none
+		sourceColumn: Counterparty_Remaining
+
+		annotation SummarizationSetBy = Automatic
+
+	column Atlas_Altcode
+		dataType: string
+		lineageTag: fc903e98-bcd9-4792-a170-4368bc480ddd
+		summarizeBy: none
+		sourceColumn: Atlas_Altcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Profit Risk Center'
+		dataType: string
+		lineageTag: bacb430a-a0c8-451a-a252-510141bd6285
+		summarizeBy: none
+		sourceColumn: Profit Risk Center
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Compound key'
+		dataType: string
+		lineageTag: d7247340-9bea-4735-a5ec-f63dccbe2b30
+		summarizeBy: none
+		sourceColumn: Compound key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition QuantumFile = m
+		mode: import
+		source =
+				let
+				    // ---------------------------------------------------------
+				    // Configuration
+				    // ---------------------------------------------------------
+				    SiteURL = "https://ldcom365.sharepoint.com/sites/BI-SSEABI",
+				
+				    // Confirmed SharePoint document library ID
+				    LibraryID = "cc235865-03bf-4995-a676-3ce3280e38f4",
+				
+				    // Metadata values used to locate the required file
+				    TargetPurpose = "DailyPnL",
+				    TargetRegionCountry = "India",
+				
+				    // ---------------------------------------------------------
+				    // Escape apostrophes for OData string literals.
+				    // Web.Contents handles URL encoding separately.
+				    // ---------------------------------------------------------
+				    EscapedPurpose =
+				        Text.Replace(
+				            TargetPurpose,
+				            "'",
+				            "''"
+				        ),
+				
+				    EscapedRegionCountry =
+				        Text.Replace(
+				            TargetRegionCountry,
+				            "'",
+				            "''"
+				        ),
+				
+				    // ---------------------------------------------------------
+				    // Query the confirmed document library by GUID.
+				    // SharePoint performs the metadata filtering server-side.
+				    // ---------------------------------------------------------
+				    Response =
+				        Web.Contents(
+				            SiteURL,
+				            [
+				                RelativePath =
+				                    "_api/web/lists(guid'" &
+				                    LibraryID &
+				                    "')/items",
+				
+				                Query = [
+				                    #"$select" =
+				                        "Id,FileLeafRef,FileRef,Purpose,RegionCountry",
+				
+				                    #"$filter" =
+				                        "Purpose eq '" &
+				                        EscapedPurpose &
+				                        "' and RegionCountry eq '" &
+				                        EscapedRegionCountry &
+				                        "'",
+				
+				                    // shortcut: filename order requires a consistent YYYYMMDD suffix, use a timestamp if naming changes.
+				                    #"$orderby" = "FileLeafRef desc",
+				                    #"$top" = "1"
+				                ],
+				
+				                Headers = [
+				                    Accept = "application/json;odata=nometadata"
+				                ]
+				            ]
+				        ),
+				
+				    // ---------------------------------------------------------
+				    // Parse the SharePoint JSON response.
+				    // ---------------------------------------------------------
+				    Json =
+				        Json.Document(Response),
+				
+				    // ---------------------------------------------------------
+				    // Convert the matching items into a table.
+				    // ---------------------------------------------------------
+				    Result =
+				        Table.FromRecords(Json[value]),
+				
+				    // ---------------------------------------------------------
+				    // Return a clear error if no matching file was found.
+				    // Otherwise, extract the first and only remaining row.
+				    // ---------------------------------------------------------
+				    SelectedFile =
+				        if Table.IsEmpty(Result) then
+				            error
+				                "No SharePoint file was found where Purpose = '" &
+				                TargetPurpose &
+				                "' and RegionCountry = '" &
+				                TargetRegionCountry &
+				                "'."
+				        else
+				            Result{0},
+				
+				    // ---------------------------------------------------------
+				    // Extract the selected filename and server-relative path.
+				    // ---------------------------------------------------------
+				    SelectedFileName =
+				        SelectedFile[FileLeafRef],
+				
+				    SelectedFileRef =
+				        SelectedFile[FileRef],
+				
+				    // ---------------------------------------------------------
+				    // Escape apostrophes in the file path for the SharePoint
+				    // REST function parameter.
+				    // ---------------------------------------------------------
+				    EscapedFileRef =
+				        Text.Replace(
+				            SelectedFileRef,
+				            "'",
+				            "''"
+				        ),
+				
+				    // ---------------------------------------------------------
+				    // Download only the selected file.
+				    // This avoids enumerating the whole library through
+				    // SharePoint.Files().
+				    // ---------------------------------------------------------
+				    FileBinary =
+				        Web.Contents(
+				            SiteURL,
+				            [
+				                RelativePath =
+				                    "_api/web/GetFileByServerRelativeUrl('" &
+				                    EscapedFileRef &
+				                    "')/$value"
+				            ]
+				        ),
+				
+				    // ---------------------------------------------------------
+				    // Open the downloaded file as an Excel workbook.
+				    //
+				    // null means Power Query won't automatically use the first
+				    // row as headers.
+				    //
+				    // true delays type inference until the required object is
+				    // selected.
+				    // ---------------------------------------------------------
+				    Workbook =
+				        Excel.Workbook(
+				            FileBinary,
+				            null,
+				            true
+				        ),
+				
+				    // ---------------------------------------------------------
+				    // Keep only Excel worksheets.
+				    // This excludes tables, named ranges, and defined names.
+				    // ---------------------------------------------------------
+				    SheetsOnly =
+				        Table.SelectRows(
+				            Workbook,
+				            each [Kind] = "Sheet"
+				        ),
+				
+				    // ---------------------------------------------------------
+				    // Return a clear error if the workbook has no worksheets.
+				    // Otherwise, return the Data table from the first sheet.
+				    // ---------------------------------------------------------
+				    SelectedSheet =
+				        if Table.IsEmpty(SheetsOnly) then
+				            error "No worksheet with Kind = 'Sheet' was found in the selected workbook."
+				        else
+				            SheetsOnly{0}[Data],
+				  #"Removed top rows" = Table.Skip(SelectedSheet, 3),
+				  #"Promoted headers" = Table.PromoteHeaders(#"Removed top rows", [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Single line", type text}, {"Deal No", Int64.Type}, {"SBOX", type text}, {"Region", type text}, {"Entity", type text}, {"Instrument", type text}, {"Counterparty", type text}, {"Counterparty type", type text}, {"BuySell", type text}, {"Currency Pair", type text}, {"FV1&FV2", type number}, {"Today MTM", type number}, {"D-1 MTM", type number}, {"Y-1 MTM", Int64.Type}, {"PnL", type number}, {"Y-1 PnL", Int64.Type}, {"DTD PnL (USD)", type number}, {"MTD PnL (USD)", type number}, {"YTD PnL (USD)", type number}, {"PastCash YTD", type number}, {"YTD MTM", type number}, {"Futures Contract and sec ID", type text}, {"Deal_Date", type date}, {"MATURITY_Date", type date}, {"Number of Lots", Int64.Type}, {"Security ID", type text}, {"CallPut", type text}, {"PutCallCCY", type text}, {"Strike Rate", Int64.Type}, {"Realized PnL at maturity in USD", type number}, {"Open Lot", Int64.Type}, {"FixedFloating", type text}, {"CCY1 and 2", type text}, {"contract_rate", type number}, {"Fix Rate", type number}, {"FX_Factor_Maturity", type number}, {"FX_Fwd_Factor", type number}, {"Discount Factor", type number}, {"Currency", type text}, {"NDF Fixing Date", type date}, {"Profit/Risk Center", type text}, {"D1_ Security ID ISIN", type text}, {"P1_Coupon Accrual", Int64.Type}, {"P2_Coupon Accrual", Int64.Type}, {"Current Maturity Date", type date}, {"UNWIND", type text}}, "en-US"),
+				    // ---------------------------------------------------------
+				    // Split and classify the Counterparty value
+				    //
+				    // Left side:
+				    // Split at the first space or dash.
+				    //
+				    // Right side:
+				    // Take the word after the rightmost space.
+				    // Keep it only if it ends with a digit.
+				    // ---------------------------------------------------------
+				    SplitCounterparty = (InputText as nullable text) as record =>
+				        let
+				            // Clean the Counterparty value
+				            CleanText =
+				                if InputText = null then
+				                    ""
+				                else
+				                    Text.Trim(InputText),
+				
+				            // -------------------------------------------------
+				            // LEFT SPLIT
+				            // Find the first space or dash
+				            // -------------------------------------------------
+				            FirstSpacePosition =
+				                Text.PositionOf(
+				                    CleanText,
+				                    " ",
+				                    Occurrence.First
+				                ),
+				
+				            FirstDashPosition =
+				                Text.PositionOf(
+				                    CleanText,
+				                    "-",
+				                    Occurrence.First
+				                ),
+				
+				            ValidLeftPositions =
+				                List.Select(
+				                    {
+				                        FirstSpacePosition,
+				                        FirstDashPosition
+				                    },
+				                    each _ >= 0
+				                ),
+				
+				            LeftDelimiterPosition =
+				                if List.IsEmpty(ValidLeftPositions) then
+				                    -1
+				                else
+				                    List.Min(ValidLeftPositions),
+				
+				            // First word before the first space or dash
+				            CounterpartyQcode =
+				                if CleanText = "" then
+				                    null
+				                else if LeftDelimiterPosition = -1 then
+				                    CleanText
+				                else
+				                    Text.Trim(
+				                        Text.Start(
+				                            CleanText,
+				                            LeftDelimiterPosition
+				                        )
+				                    ),
+				
+				            // Everything after the first space or dash
+				            TextAfterLeftSplit =
+				                if LeftDelimiterPosition = -1 then
+				                    null
+				                else
+				                    Text.Trim(
+				                        Text.Range(
+				                            CleanText,
+				                            LeftDelimiterPosition + 1
+				                        ),
+				                        {" ", "-"}
+				                    ),
+				
+				            // -------------------------------------------------
+				            // RIGHT SPLIT
+				            // Right-side delimiter is always a space
+				            // -------------------------------------------------
+				            RightSpacePosition =
+				                if TextAfterLeftSplit = null then
+				                    -1
+				                else
+				                    Text.PositionOf(
+				                        TextAfterLeftSplit,
+				                        " ",
+				                        Occurrence.Last
+				                    ),
+				
+				            // Word after the rightmost space
+				            RightWord =
+				                if TextAfterLeftSplit = null then
+				                    ""
+				                else if RightSpacePosition = -1 then
+				                    TextAfterLeftSplit
+				                else
+				                    Text.Trim(
+				                        Text.Range(
+				                            TextAfterLeftSplit,
+				                            RightSpacePosition + 1
+				                        )
+				                    ),
+				
+				            // Remaining description before the valid right word
+				            MiddleText =
+				                if TextAfterLeftSplit = null then
+				                    null
+				                else if RightSpacePosition = -1 then
+				                    null
+				                else
+				                    Text.Trim(
+				                        Text.Start(
+				                            TextAfterLeftSplit,
+				                            RightSpacePosition
+				                        ),
+				                        {" ", "-"}
+				                    ),
+				
+				            // Inspect the right word
+				            FirstCharacter =
+				                if RightWord = "" then
+				                    ""
+				                else
+				                    Text.Start(RightWord, 1),
+				
+				            LastCharacter =
+				                if RightWord = "" then
+				                    ""
+				                else
+				                    Text.End(RightWord, 1),
+				
+				            StartsWithAlphabet =
+				                List.Contains(
+				                    {"A".."Z"} & {"a".."z"},
+				                    FirstCharacter
+				                ),
+				
+				            StartsWithDigit =
+				                List.Contains(
+				                    {"0".."9"},
+				                    FirstCharacter
+				                ),
+				
+				            EndsWithDigit =
+				                List.Contains(
+				                    {"0".."9"},
+				                    LastCharacter
+				                ),
+				
+				            // Right word is valid only when it ends with a digit
+				            // and starts with a letter or digit
+				            ValidRightWord =
+				                EndsWithDigit
+				                    and (StartsWithAlphabet or StartsWithDigit),
+				
+				            // Keep the text between the left and right splits.
+				            // If the right word is invalid, do not remove it.
+				            CounterpartyRemaining =
+				                if TextAfterLeftSplit = null then
+				                    null
+				                else if ValidRightWord then
+				                    MiddleText
+				                else
+				                    TextAfterLeftSplit,
+				
+				            // Starts with a letter and ends with a digit
+				            AtlasAltcode =
+				                if ValidRightWord and StartsWithAlphabet then
+				                    RightWord
+				                else
+				                    null,
+				
+				            // Starts with a digit and ends with a digit
+				            AtlasProfitRiskCenter =
+				                if ValidRightWord and StartsWithDigit then
+				                    RightWord
+				                else
+				                    null
+				        in
+				            [
+				                Counterparty_Qcode= CounterpartyQcode,
+				                Counterparty_Remaining = CounterpartyRemaining,
+				                Atlas_Altcode = AtlasAltcode,
+				                Atlas_profitRisk_center = AtlasProfitRiskCenter
+				            ],
+				
+				    // Apply the function directly to Counterparty
+				    #"Parsed Counterparty" =
+				        Table.AddColumn(
+				            #"Changed column type",
+				            "CounterpartyResult",
+				            each SplitCounterparty([Counterparty]),
+				            type record
+				        ),
+				
+				    // Expand the result into the required output columns
+				    #"Expanded Counterparty Result" =
+				        Table.ExpandRecordColumn(
+				            #"Parsed Counterparty",
+				            "CounterpartyResult",
+				            {
+				                "Counterparty_Qcode",
+				                "Counterparty_Remaining",
+				                "Atlas_Altcode",
+				                "Atlas_profitRisk_center"
+				            },
+				            {
+				                "Counterparty_Qcode",
+				                "Counterparty_Remaining",
+				                "Atlas_Altcode",
+				                "Atlas_profitRisk_center"
+				            }
+				        ),
+				
+				    // Set output column types
+				    #"Changed Counterparty Column Types" =
+				        Table.TransformColumnTypes(
+				            #"Expanded Counterparty Result",
+				            {
+				                {"Counterparty_Qcode", type text},
+				                {"Counterparty_Remaining", type text},
+				                {"Atlas_Altcode", type text},
+				                {"Atlas_profitRisk_center", type text}
+				            },
+				            "en-US"
+				        ),
+				    #"Filtered rows 1" = Table.SelectRows(#"Changed Counterparty Column Types", each ([Entity] = "IN02-FINPF-HEDGE") and ([Counterparty] = "IN02-GRAINS" or [Counterparty] = "IN02-OILS" or [Counterparty] = "IN02-RICE" or [Counterparty] = "IN02-SUGAR" or [Counterparty] = "IN02-FFS")),
+				    //merge the embeded profit center in counterparty with the existing profit center. The two columns always have one empty
+				    #"Merged columns" = Table.CombineColumns(#"Filtered rows 1", {"Profit/Risk Center", "Atlas_profitRisk_center"}, Combiner.CombineTextByDelimiter("", QuoteStyle.None), "Profit Risk Center"),
+				    //remove rows without profit center code
+				    #"Filtered rows" = Table.SelectRows(#"Merged columns", each ([Profit Risk Center] <> "")),
+				  #"Removed columns" = Table.RemoveColumns(#"Filtered rows", {"Futures Contract and sec ID", "Delivery Month", "Security ID", "CallPut", "PutCallCCY", "FixedFloating", "D1_ Security ID ISIN", "UNWIND", "P2_Coupon Accrual", "P1_Coupon Accrual", "Number of Lots", "Strike Rate", "Open Lot"}),
+				  #"Added custom" = Table.TransformColumnTypes(Table.AddColumn(#"Removed columns", "Compound key", each Text.Combine({Text.From([Profit Risk Center]), Date.ToText([MATURITY_Date], "yyyyMMdd"), Number.ToText([#"FV1&FV2"], "0.000"), Number.ToText([contract_rate], "0.00000")}, "|")), {{"Compound key", type text}})
+				in
+				    #"Added custom"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

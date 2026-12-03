@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Atlas vs Quantum Reconciliation - Atlas v1"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "49a6bf88-9b65-455f-8d35-1d27aba5f5cf"
+  }
+}

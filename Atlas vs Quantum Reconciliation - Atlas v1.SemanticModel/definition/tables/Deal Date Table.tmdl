@@ -1,0 +1,118 @@
+table 'Deal Date Table'
+	lineageTag: a17fcfcb-5e90-4b0e-9c60-d7d17e1adcfb
+	dataCategory: Time
+
+	column 'Deal Date'
+		isKey
+		formatString: General Date
+		lineageTag: 3b764dee-44f6-4835-8582-bdab9db1f0dc
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: d46ea617-7aaf-47b0-b7d9-c34ce8b0df97
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		formatString: 0
+		lineageTag: 5adb1e4e-5000-4392-8394-341a5bf52a15
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = User
+
+	column Day
+		formatString: 0
+		lineageTag: f8234432-79e9-43fe-b941-a8096c51ee69
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day]
+
+		annotation SummarizationSetBy = User
+
+	column Quarter
+		lineageTag: 998a44da-3674-41cb-8149-ded6bca680d7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		lineageTag: 97b736e5-bb5e-4506-9fad-b917eb345938
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthName]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeek
+		formatString: 0
+		lineageTag: 43c59f97-c6d8-4b1a-b9aa-5257c1b757f5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DayOfWeek]
+
+		annotation SummarizationSetBy = User
+
+	column DayName
+		lineageTag: 1b0e407a-eea5-43f7-b7d3-256c0852e055
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DayName]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		lineageTag: fc6ae323-a710-4c57-bf4c-f51d2297dced
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DateKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Deal Date Table' = calculated
+		mode: import
+		source = ```
+				
+				VAR MinDate =
+				    MINX(
+				        UNION(
+				            SELECTCOLUMNS('Quantum PNL', "Date", 'Quantum PNL'[Deal_Date]),
+				            SELECTCOLUMNS('Atlas V1', "Date", 'Atlas V1'[Trade Date])
+				        ),
+				        [Date]
+				    )
+				VAR MaxDate =
+				    MAXX(
+				        UNION(
+				            SELECTCOLUMNS('Quantum PNL', "Date", 'Quantum PNL'[Deal_Date]),
+				            SELECTCOLUMNS('Atlas V1', "Date", 'Atlas V1'[Trade Date])
+				        ),
+				        [Date]
+				    )
+				RETURN
+				    ADDCOLUMNS(
+				        CALENDAR(MinDate, MaxDate),
+				        "Year", YEAR([Date]),
+				        "Month", MONTH([Date]),
+				        "Day", DAY([Date]),
+				        "Quarter", "Q" & FORMAT(QUARTER([Date]), "0"),
+				        "MonthName", FORMAT([Date], "MMMM"),
+				        "DayOfWeek", WEEKDAY([Date]),
+				        "DayName", FORMAT([Date], "dddd"),
+				        "DateKey", FORMAT([Date], "YYYYMMDD")
+				    )
+				
+				```
+
+	annotation PBI_Id = a57ab91ee1ce4395ae79dc0a708eb83e
+

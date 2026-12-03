@@ -1,0 +1,60 @@
+relationship 9a9f507e-29eb-4082-b11b-d0b12403bd08
+	joinOnDateBehavior: datePartOnly
+	fromColumn: allfut.'Trade Date'
+	toColumn: LocalDateTable_8f5b3961-1009-40f4-8c0f-28c3d9273137.Date
+
+relationship c82279b7-7c35-41e6-8237-c72f69a78c0c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: allfut.'Created on'
+	toColumn: LocalDateTable_74c0019a-6257-4a11-a1f9-3f49c068d02d.Date
+
+relationship a4edecfa-4a60-4811-a87a-43c988b9d69b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: allfut.'Prompt Month'
+	toColumn: LocalDateTable_ee571690-8c11-41d4-a840-2fbaec201572.Date
+
+relationship fddaf275-86e7-48b2-b5db-958a0054939f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: allfut.'Expiry Date'
+	toColumn: LocalDateTable_0d3df999-99b5-436e-906a-656550de89ca.Date
+
+relationship d0f56cf4-765a-487a-bfdb-a0ab7472b023
+	joinOnDateBehavior: datePartOnly
+	fromColumn: allfut.'Accounting Date'
+	toColumn: LocalDateTable_203e2b86-bbea-45a3-9ef5-6c14d0244559.Date
+
+relationship 6c87bb5a-d83c-42ba-9700-8b84529af85e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: allfut.fut02_confirmdate
+	toColumn: LocalDateTable_423fc826-1cbd-4019-b0c5-f93a79423bbb.Date
+
+relationship a1e92524-3fa9-45a9-bd57-2fdd982848d3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: QuantumFile.Deal_Date
+	toColumn: LocalDateTable_81743ea7-856e-4128-ac1b-2472a3762499.Date
+
+relationship 73a8625f-4a87-4b21-aa1f-44cdf5c9cbf8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: QuantumFile.MATURITY_Date
+	toColumn: LocalDateTable_860de402-bd51-4bef-90b1-ad2386be9e0a.Date
+
+relationship c6f0a9bf-950c-433c-a31d-e01eb15b3609
+	joinOnDateBehavior: datePartOnly
+	fromColumn: QuantumFile.'NDF Fixing Date'
+	toColumn: LocalDateTable_10631fcf-1023-45b6-94a8-33ad9d39b205.Date
+
+relationship 57c66631-fb78-40c2-b693-4c2c62b7f5ad
+	joinOnDateBehavior: datePartOnly
+	fromColumn: QuantumFile.'Current Maturity Date'
+	toColumn: LocalDateTable_69a16e3b-1b08-4f23-93b7-f22757d46c9e.Date
+
+relationship d0efac11-8953-4c3a-b464-23bb3666b69a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DateTable.Date
+	toColumn: LocalDateTable_dd517a75-6573-4850-8b7d-b5751ee11fad.Date
+
+relationship c9bcd680-4aa2-490d-a3c3-32695fa4888e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Today.Today
+	toColumn: LocalDateTable_258ad31b-326b-4ca2-9da0-7ad478822361.Date
+

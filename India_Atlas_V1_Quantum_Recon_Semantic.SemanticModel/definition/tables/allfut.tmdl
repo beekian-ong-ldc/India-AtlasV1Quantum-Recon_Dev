@@ -1,0 +1,648 @@
+table allfut
+	lineageTag: bde8fcb3-ae39-43ea-83eb-7e2db4bd7b5f
+
+	column Company
+		dataType: string
+		lineageTag: 1337aab1-2e1b-42cd-bcf5-c746cbbb849a
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trade Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5a8def96-d86a-42bd-aa34-e2269629d05e
+		summarizeBy: none
+		sourceColumn: Trade Date
+
+		variation Variation
+			isDefault
+			relationship: 9a9f507e-29eb-4082-b11b-d0b12403bd08
+			defaultHierarchy: LocalDateTable_8f5b3961-1009-40f4-8c0f-28c3d9273137.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Serial No.'
+		dataType: int64
+		formatString: 0
+		lineageTag: 079f578a-24c0-41fe-b0e3-4600e776515b
+		summarizeBy: sum
+		sourceColumn: Serial No.
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unique
+		dataType: int64
+		formatString: 0
+		lineageTag: 7afbe921-9860-4223-946c-ac349acc9079
+		summarizeBy: sum
+		sourceColumn: Unique
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created on'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0cec6cae-ad5e-42e0-86be-79795e28fed0
+		summarizeBy: none
+		sourceColumn: Created on
+
+		variation Variation
+			isDefault
+			relationship: c82279b7-7c35-41e6-8237-c72f69a78c0c
+			defaultHierarchy: LocalDateTable_74c0019a-6257-4a11-a1f9-3f49c068d02d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Created by'
+		dataType: string
+		lineageTag: 73be3884-2573-4e18-9bc2-807ad99fd91b
+		summarizeBy: none
+		sourceColumn: Created by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Amended by'
+		dataType: string
+		lineageTag: 172db891-95d0-40e0-84ac-2d124a8280fc
+		summarizeBy: none
+		sourceColumn: Amended by
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account
+		dataType: string
+		lineageTag: 1ab04ca1-ea48-46c5-b00f-38953ba7f6ab
+		summarizeBy: none
+		sourceColumn: Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column C/B
+		dataType: string
+		lineageTag: 9b442c28-dba1-4237-a55e-9546f840cc89
+		summarizeBy: none
+		sourceColumn: C/B
+
+		annotation SummarizationSetBy = Automatic
+
+	column Buy/Sell
+		dataType: string
+		lineageTag: 4b000ae8-eb1f-44a1-aaa0-5df1d7e9f6fd
+		summarizeBy: none
+		sourceColumn: Buy/Sell
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lots
+		dataType: double
+		lineageTag: 2ec1dfce-dc32-44fd-801b-50a297af4b35
+		summarizeBy: sum
+		sourceColumn: Lots
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Instrument
+		dataType: string
+		lineageTag: ab9e7bc8-44bc-4a28-b405-c9cd933e9b7b
+		summarizeBy: none
+		sourceColumn: Instrument
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prompt Month'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f32a3c28-e3b5-453d-8dfb-5e0311bba059
+		summarizeBy: none
+		sourceColumn: Prompt Month
+
+		variation Variation
+			isDefault
+			relationship: a4edecfa-4a60-4811-a87a-43c988b9d69b
+			defaultHierarchy: LocalDateTable_ee571690-8c11-41d4-a840-2fbaec201572.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Price
+		dataType: double
+		lineageTag: e434ba0f-b741-4f50-ab83-c6a95a5c579a
+		summarizeBy: sum
+		sourceColumn: Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Broker price'
+		dataType: double
+		lineageTag: 51c119b0-98d3-499c-bf70-cf9449a5dee0
+		summarizeBy: sum
+		sourceColumn: Broker price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Broker
+		dataType: string
+		lineageTag: 6901027d-7d93-467b-b863-60ae47c1d9d6
+		summarizeBy: none
+		sourceColumn: Broker
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dept
+		dataType: string
+		lineageTag: 740c3f23-5f38-4ac8-a89b-742d4d5bfb51
+		summarizeBy: none
+		sourceColumn: Dept
+
+		annotation SummarizationSetBy = Automatic
+
+	column Memo
+		dataType: string
+		lineageTag: 613f84ac-a9cd-4f70-a023-394ad55ff6bc
+		summarizeBy: none
+		sourceColumn: Memo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ccy
+		dataType: string
+		lineageTag: a377bd9b-192e-4420-9333-381a083bb848
+		summarizeBy: none
+		sourceColumn: Ccy
+
+		annotation SummarizationSetBy = Automatic
+
+	column ConValue
+		dataType: double
+		lineageTag: 1ad731a9-6955-478d-8245-ee934201dad0
+		summarizeBy: sum
+		sourceColumn: ConValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Comsn Ccy'
+		dataType: string
+		lineageTag: 85591a7b-6b77-489b-852b-0f3bced85124
+		summarizeBy: none
+		sourceColumn: Comsn Ccy
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commission
+		dataType: double
+		lineageTag: 3bed195a-dd00-4a59-9f09-f770dee2c672
+		summarizeBy: sum
+		sourceColumn: Commission
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Just Comsn'
+		dataType: double
+		lineageTag: 6dd728d7-e255-4a0c-a69a-3084082115c9
+		summarizeBy: sum
+		sourceColumn: Just Comsn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Comsn Type'
+		dataType: string
+		lineageTag: b58ac986-f3bc-4a4d-8f93-26c88f30b87d
+		summarizeBy: none
+		sourceColumn: Comsn Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Expiry Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8af733aa-7e81-4924-a045-0eaec8765fb9
+		summarizeBy: none
+		sourceColumn: Expiry Date
+
+		variation Variation
+			isDefault
+			relationship: fddaf275-86e7-48b2-b5db-958a0054939f
+			defaultHierarchy: LocalDateTable_0d3df999-99b5-436e-906a-656550de89ca.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Sett Date'
+		dataType: double
+		lineageTag: f336d880-0792-4f6b-9fd0-5446b0ee036c
+		summarizeBy: sum
+		sourceColumn: Sett Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Exchange
+		dataType: string
+		lineageTag: 5fd488b7-3c1c-45e8-9dcf-c7ccd081c57d
+		summarizeBy: none
+		sourceColumn: Exchange
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Accounting Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 647a2b92-0bd0-4de8-be72-5f30ed509c97
+		summarizeBy: none
+		sourceColumn: Accounting Date
+
+		variation Variation
+			isDefault
+			relationship: d0f56cf4-765a-487a-bfdb-a0ab7472b023
+			defaultHierarchy: LocalDateTable_203e2b86-bbea-45a3-9ef5-6c14d0244559.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Doc Reference'
+		dataType: string
+		lineageTag: bad737b7-4198-43a7-a032-6a10ef781ef9
+		summarizeBy: none
+		sourceColumn: Doc Reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Comsn DocRef'
+		dataType: string
+		lineageTag: 4768c6e6-eb8a-4222-a5cd-99a9c0db0d61
+		summarizeBy: none
+		sourceColumn: Comsn DocRef
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sgle Ccy'
+		dataType: string
+		lineageTag: b3a13a85-d3d5-4231-aebd-5747aad18905
+		summarizeBy: none
+		sourceColumn: Sgle Ccy
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sgle ROE'
+		dataType: double
+		lineageTag: ed12ca38-92d5-4446-9448-c86f9d22dc27
+		summarizeBy: sum
+		sourceColumn: Sgle ROE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sgle Ccy ROE type'
+		dataType: string
+		lineageTag: cabe71e8-abc0-4935-a508-7d03363ee129
+		summarizeBy: none
+		sourceColumn: Sgle Ccy ROE type
+
+		annotation SummarizationSetBy = Automatic
+
+	column fut02_2ndccyroe
+		dataType: double
+		lineageTag: 3a63f192-11ec-45a8-867f-356de1eb1495
+		summarizeBy: sum
+		sourceColumn: fut02_2ndccyroe
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fut02_2ndccyroetype
+		dataType: string
+		lineageTag: c4d1febb-783e-4980-bca6-2d3ef685c27f
+		summarizeBy: none
+		sourceColumn: fut02_2ndccyroetype
+
+		annotation SummarizationSetBy = Automatic
+
+	column fut02_confirmdate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 260ecf37-337e-4835-87e9-191dfe8516e6
+		summarizeBy: none
+		sourceColumn: fut02_confirmdate
+
+		variation Variation
+			isDefault
+			relationship: 6c87bb5a-d83c-42ba-9700-8b84529af85e
+			defaultHierarchy: LocalDateTable_423fc826-1cbd-4019-b0c5-f93a79423bbb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Profit/Risk Center'
+		dataType: string
+		lineageTag: 9868cbff-c8b6-4319-b318-1d5f32855ff1
+		summarizeBy: none
+		sourceColumn: Profit/Risk Center
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Compound Key'
+		dataType: string
+		lineageTag: 69414c17-2887-4ae1-8b1c-f39c7295a356
+		summarizeBy: none
+		sourceColumn: Compound Key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition allfut = m
+		mode: import
+		source = ```
+				let
+				    SqlSource =
+				        Sql.Database(
+				            "CSM1PATGSQL001\ATG11_DBPRD",
+				            "itas"
+				        ),
+				
+				    CompanySqlStatement =
+				        "
+				        SELECT
+				            TABLE_SCHEMA,
+				            TABLE_NAME,
+				            LEFT(TABLE_NAME, CHARINDEX('_', TABLE_NAME) - 1) AS Company
+				        FROM INFORMATION_SCHEMA.TABLES
+				        WHERE
+				            TABLE_SCHEMA = 'ITASApplication'
+				            AND TABLE_NAME LIKE '%[_]allfut'
+				        ",
+				
+				    CompanySource =
+				        Value.NativeQuery(
+				            SqlSource,
+				            CompanySqlStatement,
+				            null,
+				            [
+				                EnableFolding = true
+				            ]
+				        ),
+				
+				    FilteredRows =
+				        Table.SelectRows(
+				            CompanySource,
+				            each List.Contains(
+				                {"i6", "ig", "ir", "is", "j3"},
+				                [Company]
+				            )
+				        ),
+				
+				    fn_query =
+				        (pTableName as text) as table =>
+				        let
+				            // Escape closing brackets before using the table name
+				            // as a dynamic SQL Server identifier.
+				            SafeTableName =
+				                "[" & Text.Replace(pTableName, "]", "]]") & "]",
+				
+				            allfut_SqlStatement =
+				                "
+				                SELECT
+				                    fut02_trdat          AS [Trade Date],
+				                    fut02_serialno       AS [Serial No.],
+				                    fut02_unique         AS [Unique],
+				                    fut02_setdat         AS [Created on],
+				                    fut02_setinit        AS [Created by],
+				                    fut02_amdinit        AS [Amended by],
+				                    fut02_client         AS [Account],
+				                    fut02_clitype        AS [C/B],
+				                    fut02_bs             AS [Buy/Sell],
+				                    fut02_currlots       AS [Lots],
+				                    fut02_comod          AS [Instrument],
+				                    fut02_prompt         AS [Prompt Month],
+				                    fut02_price          AS [Price],
+				                    fut02_brokerprice    AS [Broker price],
+				                    fut02_broker         AS [Broker],
+				                    fut02_dept           AS [Dept],
+				                    fut02_memo           AS [Memo],
+				                    fut02_ccy            AS [Ccy],
+				                    fut02_conval         AS [ConValue],
+				                    fut02_comccy         AS [Comsn Ccy],
+				                    fut02_comsn          AS [Commission],
+				                    fut02_justcomsn      AS [Just Comsn],
+				                    fut02_comsntype      AS [Comsn Type],
+				                    fut02_declndate      AS [Expiry Date],
+				                    fut02_arcdate        AS [Sett Date],
+				                    fut02_exchange       AS [Exchange],
+				                    fut02_opendate       AS [Accounting Date],
+				                    fut02_docref         AS [Doc Reference],
+				                    fut02_comsndocref    AS [Comsn DocRef],
+				                    fut02_singleccy      AS [Sgle Ccy],
+				                    fut02_singleroe      AS [Sgle ROE],
+				                    fut02_singleroetype  AS [Sgle Ccy ROE type],
+				                    fut02_2ndccyroe,
+				                    fut02_2ndccyroetype,
+				                    fut02_confirmdate
+				                FROM ITASApplication." & SafeTableName & "
+				                /**
+				                WHERE 
+				                  fut02_arcdate = ''
+				                  AND
+				                  fut02_declndate > 20260901
+				                **/
+				                ",
+				                  //fut02_declndate > " & EndofYear &"
+				            allfut_Source =
+				                Value.NativeQuery(
+				                    SqlSource,
+				                    allfut_SqlStatement,
+				                    null,
+				                    [
+				                        EnableFolding = true
+				                    ]
+				                )
+				        in
+				            allfut_Source,
+				
+				    AddData =
+				        Table.AddColumn(
+				            FilteredRows,
+				            "Data",
+				            each fn_query([TABLE_NAME]),
+				            type table
+				        ),
+				
+				    #"Removed Other Columns" =
+				        Table.SelectColumns(
+				            AddData,
+				            {
+				                "Company",
+				                "Data"
+				            }
+				        ),
+				
+				    ColumnsToExpand =
+				        {
+				            "Trade Date",
+				            "Serial No.",
+				            "Unique",
+				            "Created on",
+				            "Created by",
+				            "Amended by",
+				            "Account",
+				            "C/B",
+				            "Buy/Sell",
+				            "Lots",
+				            "Instrument",
+				            "Prompt Month",
+				            "Price",
+				            "Broker price",
+				            "Broker",
+				            "Dept",
+				            "Memo",
+				            "Ccy",
+				            "ConValue",
+				            "Comsn Ccy",
+				            "Commission",
+				            "Just Comsn",
+				            "Comsn Type",
+				            "Expiry Date",
+				            "Sett Date",
+				            "Exchange",
+				            "Accounting Date",
+				            "Doc Reference",
+				            "Comsn DocRef",
+				            "Sgle Ccy",
+				            "Sgle ROE",
+				            "Sgle Ccy ROE type",
+				            "fut02_2ndccyroe",
+				            "fut02_2ndccyroetype",
+				            "fut02_confirmdate"
+				        },
+				
+				    #"Expanded Data" =
+				        Table.ExpandTableColumn(
+				            #"Removed Other Columns",
+				            "Data",
+				            ColumnsToExpand,
+				            ColumnsToExpand
+				        ),
+				
+				    // These names must match the SQL aliases after expansion.
+				    DateColumns =
+				        {
+				            "Trade Date",
+				            "Created on",
+				            "Expiry Date",
+				            "Accounting Date",
+				            "fut02_confirmdate"
+				        },
+				
+				    #"Converted Dates" =
+				        Table.TransformColumns(
+				            #"Expanded Data",
+				            List.Transform(
+				                DateColumns,
+				                (ColumnName as text) =>
+				                    {
+				                        ColumnName,
+				                        each
+				                            let
+				                                RawText =
+				                                    if _ = null then
+				                                        null
+				                                    else
+				                                        Text.Trim(Text.From(_)),
+				
+				                                DateText =
+				                                    if RawText = null then
+				                                        null
+				                                    else
+				                                        Text.PadStart(RawText, 8, "0"),
+				
+				                                ConvertedDate =
+				                                    if
+				                                        DateText = null
+				                                        or DateText = ""
+				                                        or DateText = "00000000"
+				                                    then
+				                                        null
+				                                    else
+				                                        try
+				                                            #date(
+				                                                Number.FromText(Text.Start(DateText, 4)),
+				                                                Number.FromText(Text.Middle(DateText, 4, 2)),
+				                                                Number.FromText(Text.End(DateText, 2))
+				                                            )
+				                                        otherwise
+				                                            null
+				                            in
+				                                ConvertedDate,
+				                        type nullable date
+				                    }
+				            ),
+				            null,
+				            MissingField.Ignore
+				        ),
+				
+				    #"Changed Type" =
+				        Table.TransformColumnTypes(#"Converted Dates", {{"Company", type text}, {"Serial No.", Int64.Type}, {"Unique", Int64.Type}, {"Created by", type text}, {"Amended by", type text}, {"Account", type text}, {"C/B", type text}, {"Buy/Sell", type text}, {"Lots", type number}, {"Instrument", type text}, {"Prompt Month", Int64.Type}, {"Price", type number}, {"Broker price", type number}, {"Broker", type text}, {"Dept", type text}, {"Memo", type text}, {"Ccy", type text}, {"ConValue", type number}, {"Comsn Ccy", type text}, {"Commission", type number}, {"Just Comsn", type number}, {"Comsn Type", type text}, {"Exchange", type text}, {"Doc Reference", type text}, {"Comsn DocRef", type text}, {"Sgle Ccy", type text}, {"Sgle ROE", type number}, {"Sgle Ccy ROE type", type text}, {"fut02_2ndccyroe", type number}, {"fut02_2ndccyroetype", type text}, {"Sett Date", type number}}),
+				  #"Converted Prompt Month" =
+				    Table.TransformColumns(
+				        #"Changed Type",
+				        {
+				            {
+				                "Prompt Month",
+				                each
+				                    let
+				                        PromptText = Text.From(_),
+				                        DateText = Text.Start(PromptText, 6) & "01"
+				                    in
+				                        try
+				                            #date(
+				                                Number.FromText(Text.Start(DateText, 4)),
+				                                Number.FromText(Text.Middle(DateText, 4, 2)),
+				                                Number.FromText(Text.End(DateText, 2))
+				                            )
+				                        otherwise
+				                            null,
+				                type date
+				            }
+				        }
+				    ),
+				  #"Merged queries" = Table.NestedJoin(#"Converted Prompt Month", {"Company", "Dept"}, cmy102_dept, {"Company", "cmy102_dept"}, "cmy102_dept", JoinKind.LeftOuter),
+				  #"Expanded cmy102_dept" = Table.ExpandTableColumn(#"Merged queries", "cmy102_dept", {"Profit/Risk Center"}, {"Profit/Risk Center"}),
+				  #"Added custom" = Table.AddColumn(#"Expanded cmy102_dept", "Compound Key", each Text.Combine(
+				    {
+				        Text.From([#"Profit/Risk Center"]),
+				        Date.ToText([Expiry Date], "yyyyMMdd"),
+				        Number.ToText([ConValue], "0.000"),
+				        Number.ToText([Price], "0.00000")
+				    },
+				    "|"
+				))
+				in
+				    #"Added custom"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

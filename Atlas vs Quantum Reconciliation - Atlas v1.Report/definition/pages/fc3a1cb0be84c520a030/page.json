@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "fc3a1cb0be84c520a030",
+  "displayName": "Quantum vs ATLAS Positions - Matched",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "pageBinding": {
+    "name": "542da0a239260d7d445e",
+    "type": "Default",
+    "parameters": []
+  },
+  "visualInteractions": [
+    {
+      "source": "c5cdca63de7a9e022a46",
+      "target": "3b6a5576817a50bdf1b6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3b6a5576817a50bdf1b6",
+      "target": "c5cdca63de7a9e022a46",
+      "type": "NoFilter"
+    }
+  ]
+}

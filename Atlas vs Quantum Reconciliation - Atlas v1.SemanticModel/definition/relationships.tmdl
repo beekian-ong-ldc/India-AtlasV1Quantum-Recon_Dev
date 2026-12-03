@@ -1,0 +1,72 @@
+relationship b20871c1-3883-45b3-8014-bccfa6024c82
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Quantum PNL'.Deal_Date
+	toColumn: LocalDateTable_3cf8e1ad-c0cd-48f7-bf0a-0d0b9cdd9763.Date
+
+relationship 1bd63cf1-1946-45e0-ae99-e4a8350bd36e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Quantum PNL'.'Current Maturity Date'
+	toColumn: LocalDateTable_390996b0-6ff6-4024-9f70-dc22fad6c6b4.Date
+
+relationship c4c47f34-d757-0aa7-fcd1-b0f3a1c2f102
+	fromColumn: 'Atlas V1'.'Matched Flag'
+	toColumn: Match/Unmatch.ID
+
+relationship e062f3ad-f2ef-ecba-759f-50339bbd61ce
+	fromColumn: 'Quantum PNL'.'Matched/Unmatched Flag'
+	toColumn: Match/Unmatch.ID
+
+relationship f81b1ec2-caf8-08fe-0ac9-87ca6bb85480
+	fromColumn: 'Atlas V1'.'Maturity Datekey'
+	toColumn: 'Maturity Date Table'.'Quantum Maturity DateKey (from Atlas)'
+
+relationship d9ba239e-2eaf-286b-ae90-4076369d4153
+	fromColumn: 'Quantum PNL'.FinalKey
+	toColumn: FinalKey.FinalKey
+
+relationship 41f14e0a-1385-4caa-6590-a3afd3d65874
+	fromColumn: 'Atlas V1'.'Final Key'
+	toColumn: FinalKey.FinalKey
+
+relationship 57652cc3-7afd-9d08-2580-455917218697
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Atlas V1'.'Atlas Full Key'
+	toColumn: 'Quantum PNL'.'Quantum Full Key'
+
+relationship b5c6851b-bfb5-4a86-bdb5-b776f91a95b6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Quantummaturity.MaturityDate
+	toColumn: LocalDateTable_242d6a1f-11da-47c3-885f-b7f6eca7d307.Date
+
+relationship 05db8bf8-91ac-4aa7-9109-e010d515428a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Maturityyear.MaturityDate
+	toColumn: LocalDateTable_dcab1e25-bfc3-4a37-97df-811a719dacb8.Date
+
+relationship bfea2133-6f16-8835-19be-67d20c7e252c
+	fromColumn: 'Quantum PNL'.MATURITY_Date
+	toColumn: Maturityyear.MaturityDate
+
+relationship c0929a35-da50-4b9e-9c49-4b59c1b467f0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Atlas V1'.'Trade Date'
+	toColumn: LocalDateTable_065bb34c-0c98-425c-b4ee-47a782a06798.Date
+
+relationship 3b9fc883-2d9c-1773-1499-4f8ae85b2454
+	fromColumn: 'Atlas V1'.'Maturity Date'
+	toColumn: Maturityyear.MaturityDate
+
+relationship ac371fb6-9087-4f59-9892-cb41f5377c24
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Quantum PNL'.'Maturity Date  N'
+	toColumn: LocalDateTable_c55c15d8-32bc-4855-9ea5-c8127f340554.Date
+
+relationship 5b38a611-3b08-d4d8-97cc-5acb3c54bd82
+	fromColumn: 'Quantum PNL'.'Department Code'
+	toColumn: Company.Department
+
+relationship be68bec5-18e3-02a0-e67b-fe5d2bcc2825
+	fromColumn: 'Atlas V1'.Dept
+	toColumn: Company.Department
+

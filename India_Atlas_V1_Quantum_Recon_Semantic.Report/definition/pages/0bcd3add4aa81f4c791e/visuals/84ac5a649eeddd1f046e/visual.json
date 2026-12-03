@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "84ac5a649eeddd1f046e",
+  "position": {
+    "x": 300.28985507246375,
+    "y": 518.26086956521738,
+    "z": 3,
+    "height": 201.73913043478262,
+    "width": 402.31884057971013
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allfut"
+                    }
+                  },
+                  "Property": "Dept"
+                }
+              },
+              "queryRef": "allfut.Dept",
+              "nativeQueryRef": "Dept"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3327f47c99f6b8f20e64",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "allfut"
+              }
+            },
+            "Property": "Dept"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-SG
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'Transform file'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform file\Transform File'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform file\Transform File\Transform File1'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation PBI_QueryOrder = ["Parameter1","Sample File","Transform File","Transform Sample File","Parameter2","Quantum PNL","Atlas V1","Sample File1","Transform Sample File1","Transform File1","Quantum Mapping","Match/Unmatch","Quantumdealamount","Quantummaturity","Maturityyear","Atlas A3","Atlas AD","Atlas AP"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_e32524c4-9c7d-4888-93f9-1b1c0964467d
+ref table 'Quantum PNL'
+ref table LocalDateTable_3cf8e1ad-c0cd-48f7-bf0a-0d0b9cdd9763
+ref table LocalDateTable_390996b0-6ff6-4024-9f70-dc22fad6c6b4
+ref table 'Atlas V1'
+ref table DealNumber
+ref table 'Maturity Date Table'
+ref table 'Deal Date Table'
+ref table 'Measure table'
+ref table FinalKey
+ref table Match/Unmatch
+ref table 'Report Date Table v1'
+ref table Quantummaturity
+ref table LocalDateTable_242d6a1f-11da-47c3-885f-b7f6eca7d307
+ref table Maturityyear
+ref table LocalDateTable_dcab1e25-bfc3-4a37-97df-811a719dacb8
+ref table LocalDateTable_065bb34c-0c98-425c-b4ee-47a782a06798
+ref table LocalDateTable_c55c15d8-32bc-4855-9ea5-c8127f340554
+ref table Company
+
+ref cultureInfo en-US
+

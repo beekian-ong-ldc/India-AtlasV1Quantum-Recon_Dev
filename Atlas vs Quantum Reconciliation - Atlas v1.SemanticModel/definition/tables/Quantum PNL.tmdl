@@ -1,0 +1,781 @@
+table 'Quantum PNL'
+	lineageTag: 4ff71de4-7050-4168-bd44-17b1ca1c192f
+
+	measure 'Show Rate' = ```
+			SELECTEDVALUE('Quantum PNL'[contract_rate])
+			
+			
+			```
+		lineageTag: 0b305b08-88bf-40f2-b66c-4d12fde4c4ca
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Show HalfRate' = ```
+			DIVIDE([Show Rate], 2, 0)
+			
+			```
+		lineageTag: e9098892-ff06-4e28-b958-570490130a4e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Show Contract Rates' = ```
+			
+			CONCATENATEX(
+			    VALUES('Quantum PNL'[contract_rate]),
+			    'Quantum PNL'[contract_rate],
+			    ", "
+			)
+			
+			```
+		lineageTag: 7b31e261-c25f-437c-a105-b6509ea137a9
+
+	measure 'contract rate/2 test' = DIVIDE(SUM('Quantum PNL'[contract_rate]),2)
+		lineageTag: e75426f8-0fcf-44ed-8618-224f18115e07
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Show Record Quantum' =
+			
+			var selectreportdate = SELECTEDVALUE('Report Date Table v1'[Date])
+			return IF (
+			    MAX('Quantum PNL'[Deal_Date])<=selectreportdate,
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: 968f7ea6-b0c4-4e13-9cdc-66c38c550e28
+
+	column 'Source.Name'
+		dataType: string
+		lineageTag: 3d27f975-a74e-4025-bd2d-567036016e15
+		summarizeBy: none
+		sourceColumn: Source.Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Deal No'
+		dataType: string
+		lineageTag: 5143a7a2-9123-482e-a6c0-3b0cdef7c804
+		summarizeBy: none
+		sourceColumn: Deal No
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column SBOX
+		dataType: string
+		lineageTag: 628d088a-db14-4efb-931c-319820a0b786
+		summarizeBy: none
+		sourceColumn: SBOX
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 506b157a-0a8b-419f-95bc-9691884b3a4b
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Entity
+		dataType: string
+		lineageTag: d922f068-18df-4be2-81db-6dbb40fc3f6b
+		summarizeBy: none
+		sourceColumn: Entity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Instrument
+		dataType: string
+		lineageTag: 364f2894-b6a3-4f67-b5f2-6dfb3e821e02
+		summarizeBy: none
+		sourceColumn: Instrument
+
+		annotation SummarizationSetBy = Automatic
+
+	column Counterparty
+		dataType: string
+		lineageTag: 896b58f5-9770-4b83-8956-1255509e82b2
+		summarizeBy: none
+		sourceColumn: Counterparty
+
+		annotation SummarizationSetBy = Automatic
+
+	column BuySell
+		dataType: string
+		lineageTag: d2a96ff7-a64f-4736-ab23-7e3d569b5ba6
+		summarizeBy: none
+		sourceColumn: BuySell
+
+		annotation SummarizationSetBy = Automatic
+
+	column FV1&FV2
+		dataType: double
+		lineageTag: 4181599d-d3ba-4629-a475-67a6872941c8
+		summarizeBy: sum
+		sourceColumn: FV1&FV2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Deal_Date
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		lineageTag: 746c3b91-5102-4670-90ef-c3d6246ad673
+		summarizeBy: none
+		sourceColumn: Deal_Date
+
+		variation Variation
+			isDefault
+			relationship: b20871c1-3883-45b3-8014-bccfa6024c82
+			defaultHierarchy: LocalDateTable_3cf8e1ad-c0cd-48f7-bf0a-0d0b9cdd9763.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column MATURITY_Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 27f40fd5-8707-4d8a-95d1-83e3c2438257
+		summarizeBy: none
+		sourceColumn: MATURITY_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'CCY1 and 2'
+		dataType: string
+		lineageTag: 0e845fdd-8e1d-4347-9500-823691bd9b2f
+		summarizeBy: none
+		sourceColumn: CCY1 and 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_rate
+		dataType: double
+		formatString: 0.00000
+		lineageTag: 06dd09a2-d2b4-4907-8db8-e96043c24d0e
+		summarizeBy: sum
+		sourceColumn: contract_rate
+
+		annotation SummarizationSetBy = User
+
+	column Currency
+		dataType: string
+		lineageTag: f49fc25d-7acf-4432-90db-8d8d19603b51
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Profit/Risk Center'
+		dataType: string
+		lineageTag: 1a9ccfb7-583b-4d5d-a285-d7865229959e
+		summarizeBy: none
+		sourceColumn: Profit/Risk Center
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Current Maturity Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 25e261b9-2bcd-4357-9d9d-07e9af242fd8
+		summarizeBy: none
+		sourceColumn: Current Maturity Date
+
+		variation Variation
+			isDefault
+			relationship: 1bd63cf1-1946-45e0-ae99-e4a8350bd36e
+			defaultHierarchy: LocalDateTable_390996b0-6ff6-4024-9f70-dc22fad6c6b4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Quantum Deal Amount'
+		dataType: double
+		lineageTag: b20829f6-6e5e-4f84-b55b-895314fc8bdd
+		summarizeBy: sum
+		sourceColumn: Quantum Deal Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Quantum Settle Amount'
+		dataType: double
+		lineageTag: b8be6b5e-b5f7-4465-b24a-fa81d66be932
+		summarizeBy: sum
+		sourceColumn: Quantum Settle Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Maturity Date  N'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a92a7d0b-e7fd-47e9-9981-caa69718f0ec
+		summarizeBy: none
+		sourceColumn: Maturity Date  N
+
+		variation Variation
+			isDefault
+			relationship: ac371fb6-9087-4f59-9892-cb41f5377c24
+			defaultHierarchy: LocalDateTable_c55c15d8-32bc-4855-9ea5-c8127f340554.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Deal Datekey'
+		dataType: int64
+		formatString: 0
+		lineageTag: a36b92c2-409c-4aa2-9ada-873fa7528693
+		summarizeBy: sum
+		sourceColumn: Deal Datekey
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoundedDealAmount
+		dataType: double
+		lineageTag: df179bcc-e4fa-43d5-a9ca-ad255219248b
+		summarizeBy: sum
+		sourceColumn: RoundedDealAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'MatchedAtlas Full Key' = ```
+			
+			
+			    LOOKUPVALUE(
+			        'Atlas V1'[Atlas Full Key],
+			        'Atlas V1'[Atlas Full Key], 'Quantum PNL'[Quantum Full Key]
+			    )
+			
+			```
+		lineageTag: 7bbcd616-6e2b-43fd-b267-4a21aef6a6a5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Full Key'
+		dataType: string
+		lineageTag: 0233f2dd-9f2d-4c5d-a594-3a6f3f8ee4ac
+		summarizeBy: none
+		sourceColumn: Quantum Full Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Matched/Unmatched Flag' = ```
+			
+			IF (
+			   
+			    (
+			       NOT ISBLANK('Quantum PNL'[Quantum Full Key]) &&
+			        NOT ISBLANK('Quantum PNL'[MatchedAtlas Full Key]) &&
+			        'Quantum PNL'[Quantum Full Key] = 'Quantum PNL'[MatchedAtlas Full Key]
+			    ),
+			    1,
+			    0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 9af7dc3a-b3b5-4c76-8255-2a5c640efa53
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinalKey = ```
+			
+			SWITCH (
+			    TRUE(),
+			
+			    NOT ISBLANK('Quantum PNL'[Quantum Full Key]) &&
+			    NOT ISBLANK('Quantum PNL'[MatchedAtlas Full Key]) &&
+			    'Quantum PNL'[Quantum Full Key] = 'Quantum PNL'[MatchedAtlas Full Key],
+			    'Quantum PNL'[Quantum Full Key],
+			
+			    NOT ISBLANK('Quantum PNL'[Quantum Full Key]), 'Quantum PNL'[Quantum Full Key],
+			    NOT ISBLANK('Quantum PNL'[MatchedAtlas Full Key]), 'Quantum PNL'[MatchedAtlas Full Key],
+			
+			    BLANK()
+			)
+			
+			```
+		lineageTag: cedb4112-40c7-4107-8ba4-dc0d98d76a5e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Profit Centre Join Key'
+		dataType: string
+		lineageTag: 75da3068-ba7a-4d21-8d57-dc2f25b41d27
+		summarizeBy: none
+		sourceColumn: Profit Centre Join Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Maturity date text' = ```
+			
+			IF(
+			    ISBLANK('Quantum PNL'[MATURITY_Date]),
+			    BLANK(), 
+			    FORMAT('Quantum PNL'[MATURITY_Date], "MM/DD/YYYY")
+			)
+			```
+		dataType: string
+		lineageTag: 131e06b2-716c-489d-bb95-9c7be22e3d69
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Key' = ```
+			
+			IF(
+			    ISBLANK('Quantum PNL'[MATURITY_Date]),
+			    BLANK(),
+			    YEAR('Quantum PNL'[MATURITY_Date]) * 10000 + 
+			    MONTH('Quantum PNL'[MATURITY_Date]) * 100 + 
+			    DAY('Quantum PNL'[MATURITY_Date])
+			)
+			```
+		dataType: int64
+		formatString: 0
+		lineageTag: e4d1a790-d842-415c-8f1f-96cf3b1df6ed
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = User
+
+	column 'Quantum short key test1' = ```
+			'Quantum PNL'[Department Code]  & "/" & 'Quantum PNL'[contract_rate]+'Quantum PNL'[Maturity Datekey] 
+			```
+		lineageTag: d714501e-1d57-4e3b-b2f6-2256dd2b9869
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CR-Key
+		dataType: string
+		lineageTag: a81666f8-4678-4a55-a18e-c946e73ee7d0
+		summarizeBy: none
+		sourceColumn: CR-Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Maturity Date Key Quantum'
+		dataType: string
+		lineageTag: cfa38c49-30fc-4d6e-8def-b5fd3b65c513
+		summarizeBy: none
+		sourceColumn: Maturity Date Key Quantum
+
+		annotation SummarizationSetBy = Automatic
+
+	column dealamount-2
+		dataType: double
+		lineageTag: ff4ec2b5-e1a3-48e6-a2ac-6d09044e0d20
+		summarizeBy: sum
+		sourceColumn: dealamount-2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CurrencyLabel
+		dataType: string
+		lineageTag: c0aac61e-e2eb-4970-a34b-c922e5062ee6
+		summarizeBy: none
+		sourceColumn: CurrencyLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Currency Pair'
+		dataType: string
+		lineageTag: fbc42c5c-bc21-4f72-a900-6454805cc71a
+		summarizeBy: none
+		sourceColumn: Currency Pair
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Maturity Datekey'
+		dataType: int64
+		formatString: 0
+		lineageTag: da497695-b219-4ce5-90aa-457746c8b176
+		summarizeBy: sum
+		sourceColumn: Maturity Datekey
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Code'
+		dataType: string
+		lineageTag: 0fbd60ec-5add-48c6-b460-15d3afe68583
+		summarizeBy: none
+		sourceColumn: Department Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Currency New'
+		dataType: string
+		lineageTag: e5506efd-cb33-42da-bf3d-e76ec22aa9e7
+		summarizeBy: none
+		sourceColumn: Currency New
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Currency New Rel'
+		dataType: string
+		lineageTag: a598b30b-c04f-4546-888c-2b4359d3014f
+		summarizeBy: none
+		sourceColumn: Currency New Rel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Maturity Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ca75071-670c-4844-9373-5e63041744dc
+		summarizeBy: sum
+		sourceColumn: Maturity Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Display Deal amount'
+		dataType: int64
+		formatString: 0
+		lineageTag: 08240874-a5e9-480d-89fc-d2ac5c6547cd
+		summarizeBy: sum
+		sourceColumn: Display Deal amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Company
+		dataType: string
+		lineageTag: b843b163-4786-4500-bda1-1fd31b725874
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Quantum PNL' = m
+		mode: import
+		source =
+				let
+				  // 1) Load files from SharePoint
+				  Source =
+				    SharePoint.Files("https://ldcom365.sharepoint.com/sites/BI-SSEABI", [ApiVersion = 15]),
+				
+				  // 2) Filter visible files containing "QUANTUM_PNL"
+				  Files_Visible_QuantumPNL =
+				    Table.SelectRows(
+				      Source,
+				      each Text.Contains(Text.Upper([Name]), "QUANTUM_PNL")
+				        and ([Attributes]?[Hidden]? <> true)
+				    ),
+				
+				  // 3) Apply transform function to each file
+				  Applied_File_Transform =
+				    Table.AddColumn(Files_Visible_QuantumPNL, "Transform File", each #"Transform File"([Content])),
+				  FileName_As_SourceName =
+				    Table.RenameColumns(Applied_File_Transform, {"Name", "Source.Name"}),
+				  Kept_Only_UsefulCols =
+				    Table.SelectColumns(FileName_As_SourceName, {"Source.Name", "Transform File"}),
+				
+				  // 4) Expand transformed tables
+				  Expanded_Data =
+				    Table.ExpandTableColumn(
+				      Kept_Only_UsefulCols,
+				      "Transform File",
+				      {
+				        "Single line", "Deal No", "SBOX", "Region", "Entity", "Instrument", "Counterparty",
+				        "Counterparty type", "BuySell", "Currency Pair", "FV1&FV2", "Today MTM", "D-1 MTM",
+				        "Y-1 MTM", "PnL", "Y-1 PnL", "DTD PnL (USD)", "MTD PnL (USD)", "YTD PnL (USD)",
+				        "PastCash YTD", "YTD MTM", "Futures Contract and sec ID", "Deal_Date", "MATURITY_Date",
+				        "Delivery Month", "Number of Lots", "Security ID", "CallPut", "PutCallCCY", "Strike Rate",
+				        "Realized PnL at maturity in USD", "Open Lot", "FixedFloating", "CCY1 and 2",
+				        "contract_rate", "Fix Rate", "FX_Factor_Maturity", "FX_Fwd_Factor", "Discount Factor",
+				        "Currency", "NDF Fixing Date", "Profit/Risk Center", "D1_ Security ID ISIN",
+				        "P1_Coupon Accrual", "P2_Coupon Accrual", "Current Maturity Date"
+				      }
+				    ),
+				
+				  // 5) Consolidated type conversion
+				  Typed =
+				    Table.TransformColumnTypes(
+				      Expanded_Data,
+				      {
+				        {"Deal No", Int64.Type}, {"Region", type text}, {"Entity", type text}, {"Instrument", type text},
+				        {"Counterparty", type text}, {"Counterparty type", type text}, {"BuySell", type text},
+				        {"Currency Pair", type text}, {"FV1&FV2", type number}, {"Today MTM", type number},
+				        {"D-1 MTM", type number}, {"Y-1 MTM", type number}, {"PnL", type number},
+				        {"Y-1 PnL", type number}, {"DTD PnL (USD)", type number}, {"MTD PnL (USD)", type number},
+				        {"YTD PnL (USD)", type number}, {"PastCash YTD", type number}, {"YTD MTM", type number},
+				        {"Futures Contract and sec ID", type text}, {"Deal_Date", type date}, {"MATURITY_Date", type date},
+				        {"Delivery Month", type text}, {"Number of Lots", type number}, {"Security ID", type text},
+				        {"CallPut", type text}, {"PutCallCCY", type text}, {"Strike Rate", Int64.Type},
+				        {"Realized PnL at maturity in USD", type number}, {"Open Lot", Int64.Type},
+				        {"FixedFloating", type text}, {"CCY1 and 2", type text}, {"contract_rate", type number},
+				        {"Fix Rate", type number}, {"FX_Factor_Maturity", type number}, {"FX_Fwd_Factor", type number},
+				        {"Discount Factor", type number}, {"Currency", type text}, {"NDF Fixing Date", type date},
+				        {"Profit/Risk Center", type text}, {"D1_ Security ID ISIN", type text},
+				        {"P1_Coupon Accrual", type number}, {"P2_Coupon Accrual", type number},
+				        {"Current Maturity Date", type date}
+				      },
+				      "en-US"
+				    ),
+				
+				  // 6) Keep only needed columns
+				  Pruned_Cols =
+				    Table.SelectColumns(
+				      Typed,
+				      {
+				        "Deal No", "SBOX", "Region", "Entity", "Instrument", "Counterparty", "BuySell",
+				        "Currency Pair", "FV1&FV2", "Deal_Date", "MATURITY_Date", "CCY1 and 2",
+				        "contract_rate", "Currency", "Profit/Risk Center", "Current Maturity Date", "Source.Name"
+				      }
+				    ),
+				
+				  // 7) Normalize contract_rate
+				  ContractRate_Normalized =
+				    Table.TransformColumns(Pruned_Cols, {{"contract_rate", each Number.Round(_, 5), type number}}),
+				  ContractRate_NoNull =
+				    Table.ReplaceValue(ContractRate_Normalized, null, 0, Replacer.ReplaceValue, {"contract_rate"}),
+				
+				  // 8) Filter for V1 companies
+				  Filter_V1_Counterparty =
+				    Table.SelectRows(
+				      ContractRate_NoNull,
+				      each [Counterparty] = "AU01 LD Australia Oils"
+				        or Text.Contains([Counterparty], "S199801")
+				        or Text.Contains([Counterparty], "S174201")
+				        or Text.Contains([Counterparty], "S275101")
+				        or Text.Contains([Counterparty], "S326101")
+				        or Text.Contains([Counterparty], "S340401")
+				    ),
+				
+				  // 9) CR-Key from contract_rate
+				  CR_Key =
+				    Table.AddColumn(
+				      Filter_V1_Counterparty,
+				      "CR-Key",
+				      each
+				        let
+				          cr      = [contract_rate],
+				          crText  = Number.ToText(cr, "F5", "en-US"),
+				          parts   = Text.Split(crText, "."),
+				          intPart = if List.Count(parts) > 0 then parts{0} else "0",
+				          decPart = if List.Count(parts) > 1 then parts{1} else "0"
+				        in
+				          intPart & "/" & decPart,
+				      type text
+				    ),
+				
+				  // 10) Merge with Quantumdealamount
+				  Merged_DealAmount =
+				    Table.NestedJoin(CR_Key, {"Deal No"}, Quantumdealamount, {"Deal No"}, "Quantumdealamount", JoinKind.LeftOuter),
+				  DealAmount_Expanded =
+				    Table.ExpandTableColumn(Merged_DealAmount, "Quantumdealamount", {"dealamount-2"}, {"dealamount-2"}),
+				
+				  // 11) Quantum Deal Amount
+				  QuantumDealAmount =
+				    Table.AddColumn(
+				      DealAmount_Expanded,
+				      "Quantum Deal Amount",
+				      each if [#"CCY1 and 2"] <> "USD" then -1 * [#"FV1&FV2"] else [#"dealamount-2"],
+				      Int64.Type
+				    ),
+				
+				  // 12) Quantum Settle Amount
+				  QuantumSettleAmount =
+				    Table.AddColumn(
+				      QuantumDealAmount,
+				      "Quantum Settle Amount",
+				      each if [#"CCY1 and 2"] = "USD" then -1 * [#"FV1&FV2"] else 0,
+				      type number
+				    ),
+				
+				  // 12b) Display Deal amount (restored)
+				  DisplayDealAmount =
+				    Table.AddColumn(
+				      QuantumSettleAmount,
+				      "Display Deal amount",
+				      each if [#"CCY1 and 2"] <> "USD" then -1 * [#"FV1&FV2"] else 0,
+				      Int64.Type
+				    ),
+				
+				  // 13) Safe maturity date and date keys
+				  Maturity_Date_Safe =
+				    Table.AddColumn(
+				      DisplayDealAmount,
+				      "Maturity Date  N",
+				      each if [MATURITY_Date] = null then #date(1999, 1, 1) else [MATURITY_Date],
+				      type date
+				    ),
+				  Maturity_DateKey =
+				    Table.AddColumn(
+				      Maturity_Date_Safe,
+				      "Maturity Datekey",
+				      each Date.Year([Maturity Date  N]) * 10000 + Date.Month([Maturity Date  N]) * 100 + Date.Day([Maturity Date  N]),
+				      Int64.Type
+				    ),
+				  Deal_DateKey =
+				    Table.AddColumn(
+				      Maturity_DateKey,
+				      "Deal Datekey",
+				      each Date.Year([Deal_Date]) * 10000 + Date.Month([Deal_Date]) * 100 + Date.Day([Deal_Date]),
+				      Int64.Type
+				    ),
+				
+				  // 14) Profit Centre Join Key
+				  ProfitCentreJoinKey =
+				    Table.AddColumn(
+				      Deal_DateKey,
+				      "Profit Centre Join Key",
+				      each
+				        let
+				          txt      = Text.Trim([Counterparty]),
+				          last10   = Text.End(txt, 10),
+				          isDigits = Text.Length(last10) = 10 and List.MatchesAll(Text.ToList(last10), each _ >= "0" and _ <= "9")
+				        in
+				          if isDigits then last10 else null,
+				      type text
+				    ),
+				
+				  // 15) Department Code
+				  DepartmentCode =
+				    Table.AddColumn(ProfitCentreJoinKey, "Department Code", each if [Counterparty] = "AU01 LD Australia Oils" then "0501"
+				        else if Text.End([Counterparty], 7) = "S326101" then "0105"
+				        else if Text.End([Counterparty], 7) = "S340401" then "0107"
+				        else if Text.End([Counterparty], 7) = "S199801" then "0101"
+				        else if Text.End([Counterparty], 7) = "S174201" then "0102"
+				        else if Text.End([Counterparty], 7) = "S275101" then "0103"
+				        else null),
+				    // 16) Rounded deal amount
+				  QDA_NoNull =
+				    Table.ReplaceValue(DepartmentCode, null, 0, Replacer.ReplaceValue, {"Quantum Deal Amount"}),
+				  RoundedDealAmount =
+				    Table.AddColumn(QDA_NoNull, "RoundedDealAmount", each Number.Round([Quantum Deal Amount]), type number),
+				
+				  // 17) Currency New logic (no Text.FromNullable)
+				CurrencyNew =
+				  let
+				    // Split the "CCY1/CCY2" pair safely
+				    addTwo =
+				      Table.AddColumn(
+				        RoundedDealAmount,
+				        "Currency Pair Parts",
+				        each
+				          let
+				            parts =
+				              if [Currency Pair]? <> null
+				              then Text.Split([Currency Pair], "/")
+				              else {}
+				          in
+				            [
+				              A = if List.Count(parts) > 0 then parts{0} else null,
+				              B = if List.Count(parts) > 1 then parts{1} else null
+				            ],
+				        type record
+				      ),
+				
+				    // Expand the two parts into columns
+				    expandTwo =
+				      Table.ExpandRecordColumn(addTwo, "Currency Pair Parts", {"A", "B"}, {"CP_A", "CP_B"}),
+				
+				    // Drop any USD side by turning it into null
+				    dropUSD =
+				      Table.TransformColumns(
+				        expandTwo,
+				        {
+				          {"CP_A", each if _ = "USD" then null else _, type text},
+				          {"CP_B", each if _ = "USD" then null else _, type text}
+				        }
+				      ),
+				
+				    // Concatenate the remaining non-null codes; if both null => null
+				    concatNoUSD =
+				      Table.AddColumn(
+				        dropUSD,
+				        "Currency New",
+				        each
+				          let items = List.RemoveNulls({[CP_A], [CP_B]})
+				          in if List.Count(items) = 0 then null else Text.Combine(items, ""),
+				        type text
+				      ),
+				
+				    // Clean up helper columns
+				    cleaned =
+				      Table.RemoveColumns(concatNoUSD, {"CP_A", "CP_B"})
+				  in
+				    cleaned,
+				
+				
+				  // 18) Currency New Rel
+				  CurrencyNewRel =
+				    Table.AddColumn(CurrencyNew, "Currency New Rel", each if [Currency New] = null then "0" else [Currency New], type text),
+				
+				  // 19) Quantum Full Key
+				  QuantumFullKey =
+				    Table.AddColumn(
+				      CurrencyNewRel,
+				      "Quantum Full Key",
+				      each
+				        Text.From([Department Code])
+				        & "/" & Text.From([#"CR-Key"])
+				        & "/" & Text.From([Maturity Datekey])
+				        & "/" & Text.From(if [Quantum Deal Amount] = null then 0 else [Quantum Deal Amount]),
+				      type text
+				    ),
+				
+				  // 20) Maturity Date Key Quantum
+				  MaturityDateKeyQuantum_Num =
+				    Table.AddColumn(
+				      QuantumFullKey,
+				      "Maturity Date Key Quantum",
+				      each if [MATURITY_Date] = null
+				           then 0
+				           else Date.Year([MATURITY_Date]) * 10000 + Date.Month([MATURITY_Date]) * 100 + Date.Day([MATURITY_Date]),
+				      Int64.Type
+				    ),
+				  MaturityDateKeyQuantum_Text =
+				    Table.TransformColumnTypes(MaturityDateKeyQuantum_Num, {{"Maturity Date Key Quantum", type text}}),
+				
+				  // 21) Maturity Year
+				  MaturityYear =
+				    Table.AddColumn(
+				      MaturityDateKeyQuantum_Text,
+				      "Maturity Year",
+				      each if [MATURITY_Date] = null then null else Date.Year([MATURITY_Date]),
+				      Int64.Type
+				    ),
+				
+				  // 22) CurrencyLabel
+				  CurrencyLabel =
+				    Table.AddColumn(
+				      MaturityYear,
+				      "CurrencyLabel",
+				      each if [Currency] <> "USD" then "Ref CCY" else "USD",
+				      type text
+				    ),
+				    #"Added Conditional Column" = Table.AddColumn(CurrencyLabel, "Company", each if [Department Code] = "0501" then "AG" else if [Department Code] = "0101" then "A3" else if [Department Code] = "0102" then "A3" else if [Department Code] = "0103" then "A3" else if [Department Code] = "0105" then "AP" else if [Department Code] = "0107" then "AD" else "XX"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Department Code", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

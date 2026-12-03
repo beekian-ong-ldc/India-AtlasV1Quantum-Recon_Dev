@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "05f256d8ef23ed5492de",
+  "displayName": "Quantum Non Deliverable Forward Records",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "pageBinding": {
+    "name": "3980ec513d439828f473",
+    "type": "Default",
+    "parameters": []
+  }
+}

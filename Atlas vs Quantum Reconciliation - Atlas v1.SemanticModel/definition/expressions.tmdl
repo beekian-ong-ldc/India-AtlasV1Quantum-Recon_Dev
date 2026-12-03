@@ -1,0 +1,337 @@
+expression Parameter1 = #"Sample File" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 0942c0f2-8329-4092-9938-3730bcfe00a3
+	queryGroup: 'Transform file\Transform File'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+
+expression 'Sample File' =
+		let
+		    Source = SharePoint.Files("https://ldcom365.sharepoint.com/sites/BI-SSEABI", [ApiVersion = 15]),
+		    #"Filtered Rows1" = Table.SelectRows(Source, each Text.Contains(Text.Upper([Name]), "QUANTUM_PNL")),
+		 Navigation1 = #"Filtered Rows1"{0}[Content]
+		in
+		    Navigation1
+	lineageTag: fd2f38f0-d54e-4cb7-99b6-ebb52bcb64bb
+	queryGroup: 'Transform file\Transform File'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform File' =
+		let
+		    Source = (Parameter1 as binary) => let
+		    Source = Excel.Workbook(Parameter1, null, true),
+		    #"ASIA-Default - PnL Pivot_Sheet" = Source{[Item="ASIA-Default - PnL Pivot",Kind="Sheet"]}[Data],
+		    #"Removed Top Rows" = Table.Skip(#"ASIA-Default - PnL Pivot_Sheet",3),
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=true]),
+		    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Single line", type text}, {"Deal No", Int64.Type}, {"SBOX", type text}, {"Region", type text}, {"Entity", type text}, {"Instrument", type text}, {"Counterparty", type text}, {"Counterparty type", type text}, {"BuySell", type text}, {"Currency Pair", type text}, {"FV1&FV2", type number}, {"Today MTM", type number}, {"D-1 MTM", type number}, {"Y-1 MTM", type number}, {"PnL", type number}, {"Y-1 PnL", type number}, {"DTD PnL (USD)", type number}, {"MTD PnL (USD)", type number}, {"YTD PnL (USD)", type number}, {"PastCash YTD", type number}, {"YTD MTM", type number}, {"Futures Contract and sec ID", type text}, {"Deal_Date", type date}, {"MATURITY_Date", type date}, {"Delivery Month", type text}, {"Number of Lots", type number}, {"Security ID", type text}, {"CallPut", type text}, {"PutCallCCY", type text}, {"Strike Rate", Int64.Type}, {"Realized PnL at maturity in USD", type number}, {"Open Lot", Int64.Type}, {"FixedFloating", type text}, {"CCY1 and 2", type text}, {"contract_rate", type number}, {"Fix Rate", type number}, {"FX_Factor_Maturity", type number}, {"FX_Fwd_Factor", type number}, {"Discount Factor", type number}, {"Currency", type text}, {"NDF Fixing Date", type date}, {"Profit/Risk Center", type text}, {"D1_ Security ID ISIN", type text}, {"P1_Coupon Accrual", type number}, {"P2_Coupon Accrual", type number}, {"Current Maturity Date", type date}})
+		in
+		    #"Changed Type1"
+		in
+		    Source
+	lineageTag: 017d17f1-a498-4677-a0c7-02e4937edd8f
+	queryGroup: 'Transform file\Transform File'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression 'Transform Sample File' =
+		let
+		    Source = Excel.Workbook(Parameter1, null, true),
+		    #"ASIA-Default - PnL Pivot_Sheet" = Source{[Item="ASIA-Default - PnL Pivot",Kind="Sheet"]}[Data],
+		    #"Removed Top Rows" = Table.Skip(#"ASIA-Default - PnL Pivot_Sheet",3),
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=true]),
+		    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Single line", type text}, {"Deal No", Int64.Type}, {"SBOX", type text}, {"Region", type text}, {"Entity", type text}, {"Instrument", type text}, {"Counterparty", type text}, {"Counterparty type", type text}, {"BuySell", type text}, {"Currency Pair", type text}, {"FV1&FV2", type number}, {"Today MTM", type number}, {"D-1 MTM", type number}, {"Y-1 MTM", type number}, {"PnL", type number}, {"Y-1 PnL", type number}, {"DTD PnL (USD)", type number}, {"MTD PnL (USD)", type number}, {"YTD PnL (USD)", type number}, {"PastCash YTD", type number}, {"YTD MTM", type number}, {"Futures Contract and sec ID", type text}, {"Deal_Date", type date}, {"MATURITY_Date", type date}, {"Delivery Month", type text}, {"Number of Lots", type number}, {"Security ID", type text}, {"CallPut", type text}, {"PutCallCCY", type text}, {"Strike Rate", Int64.Type}, {"Realized PnL at maturity in USD", type number}, {"Open Lot", Int64.Type}, {"FixedFloating", type text}, {"CCY1 and 2", type text}, {"contract_rate", type number}, {"Fix Rate", type number}, {"FX_Factor_Maturity", type number}, {"FX_Fwd_Factor", type number}, {"Discount Factor", type number}, {"Currency", type text}, {"NDF Fixing Date", type date}, {"Profit/Risk Center", type text}, {"D1_ Security ID ISIN", type text}, {"P1_Coupon Accrual", type number}, {"P2_Coupon Accrual", type number}, {"Current Maturity Date", type date}})
+		in
+		    #"Changed Type1"
+	lineageTag: ef0f7bd9-a54a-43be-ae73-1ae08f214138
+	queryGroup: 'Transform file\Transform File'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Parameter2 = #"Sample File1" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File1", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 352e6e13-e52e-4d7b-bf17-07888be704dd
+	queryGroup: 'Transform file\Transform File\Transform File1'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Binary
+
+expression 'Sample File1' =
+		let
+		    Source = SharePoint.Files("https://ldcom365.sharepoint.com/sites/BI-SSEABI", [ApiVersion = 15]),
+		    #"Filtered Rows" = Table.SelectRows(Source, each Text.Contains([Name], "Quantum Department Mapping")),
+		    Custom1 = #"Filtered Rows"{0}[Content]
+		in
+		    Custom1
+	lineageTag: 89a3f112-a4b2-4ba2-8961-c4fd8b4e39a9
+	queryGroup: 'Transform file\Transform File'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform File1' =
+		let
+		    Source = (Parameter2 as binary) => let
+		    Source = Excel.Workbook(Parameter2, null, true),
+		    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+		    #"Filtered Rows" = Table.SelectRows(#"Promoted Headers", each ([Profit Center] <> null)),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Filtered Rows",{{"Atlas Company name", type text}, {"Atlas Dept", type text}, {"Profit Center", type text}})
+		in
+		    #"Changed Type"
+		in
+		    Source
+	lineageTag: 86051065-c9d2-4a3d-bd4c-cd3fe005f8ef
+	queryGroup: 'Transform file\Transform File\Transform File1'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression 'Transform Sample File1' =
+		let
+		    Source = Excel.Workbook(Parameter2, null, true),
+		    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+		    #"Filtered Rows" = Table.SelectRows(#"Promoted Headers", each ([Profit Center] <> null)),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Filtered Rows",{{"Atlas Company name", type text}, {"Atlas Dept", type text}, {"Profit Center", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: f73df9fe-e4e0-4627-bc26-13ee12f55829
+	queryGroup: 'Transform file\Transform File\Transform File1'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Quantum Mapping' =
+		let
+		    Source = SharePoint.Files("https://ldcom365.sharepoint.com/sites/BI-SSEABI", [ApiVersion = 15]),
+		    #"Filtered Rows" = Table.SelectRows(Source, each Text.Contains([Name], "Quantum Department Mapping")),
+		    Custom1 = Table.SelectRows(#"Filtered Rows", each [Attributes]?[Hidden]? <> true),
+		    #"Invoked Custom Function" = Table.AddColumn(Custom1, "Transform File1", each #"Transform File1"([Content])),
+		    Custom2 = Table.RenameColumns(#"Invoked Custom Function", {"Name", "Source.Name"}),
+		    #"Removed Other Columns" = Table.SelectColumns(Custom2,{"Source.Name", "Transform File1"}),
+		    #"Expanded Transform File1" = Table.ExpandTableColumn(#"Removed Other Columns", "Transform File1", {"Profit Center", "Atlas Company name", "Atlas Dept"}, {"Profit Center", "Atlas Company name", "Atlas Dept"}),
+		    #"Removed Columns" = Table.RemoveColumns(#"Expanded Transform File1",{"Source.Name"}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"Profit Center", type text}, {"Atlas Company name", type text}, {"Atlas Dept", type text}}),
+		    #"Filtered Rows1" = Table.SelectRows(#"Changed Type", each ([Atlas Company name] = "A3" or [Atlas Company name] = "AD" or [Atlas Company name] = "AG" or [Atlas Company name] = "AP")),
+		    #"Duplicated Column" = Table.DuplicateColumn(#"Filtered Rows1", "Atlas Dept", "Atlas Dept - Copy"),
+		    #"Replaced Value" = Table.ReplaceValue(#"Duplicated Column","1100-1101","1100",Replacer.ReplaceText,{"Atlas Dept - Copy"})
+		in
+		    #"Replaced Value"
+	lineageTag: d50e6619-e7a4-4f58-957e-b689ec3fd888
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Quantumdealamount =
+		let
+		    Source = SharePoint.Files("https://ldcom365.sharepoint.com/sites/BI-SSEABI", [ApiVersion = 15]),
+		    #"Filtered Rows" = Table.SelectRows(Source, each Text.Contains(Text.Upper([Name]), "QUANTUM_PNL")),
+		    Custom1 = Table.SelectRows(#"Filtered Rows", each [Attributes]?[Hidden]? <> true),
+		    #"Invoked Custom Function" = Table.AddColumn(Custom1, "Transform File", each #"Transform File"([Content])),
+		    Custom2 = Table.RenameColumns(#"Invoked Custom Function", {"Name", "Source.Name"}),
+		    #"Removed Other Columns" = Table.SelectColumns(Custom2,{"Source.Name", "Transform File"}),
+		    #"Expanded Transform File" = Table.ExpandTableColumn(#"Removed Other Columns", "Transform File", {"Single line", "Deal No", "SBOX", "Region", "Entity", "Instrument", "Counterparty", "Counterparty type", "BuySell", "Currency Pair", "FV1&FV2", "Today MTM", "D-1 MTM", "Y-1 MTM", "PnL", "Y-1 PnL", "DTD PnL (USD)", "MTD PnL (USD)", "YTD PnL (USD)", "PastCash YTD", "YTD MTM", "Futures Contract and sec ID", "Deal_Date", "MATURITY_Date", "Delivery Month", "Number of Lots", "Security ID", "CallPut", "PutCallCCY", "Strike Rate", "Realized PnL at maturity in USD", "Open Lot", "FixedFloating", "CCY1 and 2", "contract_rate", "Fix Rate", "FX_Factor_Maturity", "FX_Fwd_Factor", "Discount Factor", "Currency", "NDF Fixing Date", "Profit/Risk Center", "D1_ Security ID ISIN", "P1_Coupon Accrual", "P2_Coupon Accrual", "Current Maturity Date"}, {"Single line", "Deal No", "SBOX", "Region", "Entity", "Instrument", "Counterparty", "Counterparty type", "BuySell", "Currency Pair", "FV1&FV2", "Today MTM", "D-1 MTM", "Y-1 MTM", "PnL", "Y-1 PnL", "DTD PnL (USD)", "MTD PnL (USD)", "YTD PnL (USD)", "PastCash YTD", "YTD MTM", "Futures Contract and sec ID", "Deal_Date", "MATURITY_Date", "Delivery Month", "Number of Lots", "Security ID", "CallPut", "PutCallCCY", "Strike Rate", "Realized PnL at maturity in USD", "Open Lot", "FixedFloating", "CCY1 and 2", "contract_rate", "Fix Rate", "FX_Factor_Maturity", "FX_Fwd_Factor", "Discount Factor", "Currency", "NDF Fixing Date", "Profit/Risk Center", "D1_ Security ID ISIN", "P1_Coupon Accrual", "P2_Coupon Accrual", "Current Maturity Date"}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Transform File",{{"Deal No", Int64.Type}, {"Region", type text}, {"Entity", type text}, {"Instrument", type text}, {"Counterparty", type text}, {"Counterparty type", type text}, {"BuySell", type text}, {"FV1&FV2", type number}, {"Today MTM", type number}, {"D-1 MTM", type number}, {"Y-1 MTM", type number}, {"PnL", type number}, {"Y-1 PnL", type number}, {"DTD PnL (USD)", type number}, {"MTD PnL (USD)", type number}, {"YTD PnL (USD)", type number}, {"PastCash YTD", type number}, {"YTD MTM", type number}, {"Futures Contract and sec ID", type text}, {"Deal_Date", type date}, {"MATURITY_Date", type date}, {"Delivery Month", type text}, {"Number of Lots", type number}, {"Security ID", type text}, {"CallPut", type text}, {"PutCallCCY", type text}, {"Strike Rate", Int64.Type}, {"Realized PnL at maturity in USD", type number}, {"Open Lot", Int64.Type}, {"FixedFloating", type text}, {"CCY1 and 2", type text}, {"contract_rate", type number}, {"Fix Rate", type number}, {"FX_Factor_Maturity", type number}, {"FX_Fwd_Factor", type number}, {"Discount Factor", type number}, {"Currency", type text}, {"NDF Fixing Date", type date}, {"Profit/Risk Center", type text}, {"D1_ Security ID ISIN", type text}, {"P1_Coupon Accrual", type number}, {"P2_Coupon Accrual", type number}, {"Current Maturity Date", type date}}),
+		    #"Filtered Rows1" = Table.SelectRows(#"Changed Type", each true),
+		    #"Added Custom" = Table.AddColumn(#"Filtered Rows1", "Dealamount-1", each if [CCY1 and 2] <> "USD" then -1 * [#"FV1&FV2"] else 0),
+		    #"Grouped Rows" = Table.Group(#"Added Custom", {"Deal No"}, {{"dealamount-2", each List.Sum([#"Dealamount-1"]), type number}})
+		in
+		    #"Grouped Rows"
+	lineageTag: 6a7f302c-a82f-4db7-b31f-eff252ce6ff9
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Atlas A3' =
+		let
+		    Source = Sql.Database("CSM1PATGSQL001\ATG11_DBPRD", "itas", [Query="#(lf)SELECT#(lf)    trs01_dept      AS ""Dept"",#(lf)    trs01_deal      AS ""Deal No."",#(lf)    trs01_ccy       AS ""Dealt Ccy"",#(lf)    trs01_othccy    AS ""Settle Ccy"",#(lf)    CAST(CAST(trs01_cdate AS CHAR(8)) AS DATE)    AS ""Trade Date"",#(lf)    CAST(CAST(trs01_mdate AS CHAR(8)) AS DATE)     AS ""Maturity Date"",#(lf)    #(lf)-- CASE for Dealt Amount sign#(lf)    CASE#(lf)        WHEN trs01_bs = 'S' THEN -1 * trs01_amount#(lf)        ELSE trs01_amount#(lf)    END             AS ""Dealt Amount"",#(lf)    trs01_othamt    AS ""Settle Amount"",#(lf)    trs01_roe       AS ""Traded ROE"",#(lf)    trs01_broker    AS ""Broker"",#(lf)    trs01_bs        AS ""B/S""#(lf)FROM#(lf)ITASApplication.a3_trs01 WHERE trs01_mdate >= 20250101;"]),
+		    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Trade Date", type date}, {"Maturity Date", type date}}),
+		    #"Replaced Value3" = Table.ReplaceValue(#"Changed Type",null,0,Replacer.ReplaceValue,{"Traded ROE"}),
+		    #"Rounded Off" = Table.TransformColumns(#"Replaced Value3",{{"Traded ROE", each Number.Round(_, 5), type number}}),
+		    #"Duplicated Column1" = Table.DuplicateColumn(#"Rounded Off", "Traded ROE", "TradedROE - Copy"),
+		    #"Duplicated Column6" = Table.DuplicateColumn(#"Duplicated Column1", "TradedROE - Copy", "TradedROE - Copy - Copy"),
+		    #"Rounded to 5 Decimals" = Table.TransformColumns(#"Duplicated Column6",{{"TradedROE - Copy", each Number.ToText(_, "0.00000"), type text}}),
+		    #"Split Column by Delimiter" = Table.SplitColumn(Table.TransformColumnTypes(#"Rounded to 5 Decimals", {{"TradedROE - Copy", type text}}, "en-US"), "TradedROE - Copy", Splitter.SplitTextByDelimiter(".", QuoteStyle.Csv), {"TradedROE - Copy.1", "TradedROE - Copy.2"}),
+		    #"Trimmed Text" = Table.TransformColumns(#"Split Column by Delimiter",{{"TradedROE - Copy.1", Text.Trim, type text}, {"TradedROE - Copy.2", Text.Trim, type text}}),
+		    #"Replaced Value5" = Table.ReplaceValue(#"Trimmed Text",null,"0",Replacer.ReplaceValue,{"TradedROE - Copy.2"}),
+		    #"Added Custom7" = Table.AddColumn(#"Replaced Value5", "CR-Key", each [#"TradedROE - Copy.1"] & "/" & [#"TradedROE - Copy.2"]),
+		    #"Changed Type7" = Table.TransformColumnTypes(#"Added Custom7",{{"CR-Key", type text}}),
+		    #"Removed Columns" = Table.RemoveColumns(#"Changed Type7",{"TradedROE - Copy.1", "TradedROE - Copy.2"}),
+		    #"Renamed Columns4" = Table.RenameColumns(#"Removed Columns",{{"TradedROE - Copy - Copy", "TradedROE - Copy"}}),
+		    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns4",{{"Deal No.", type text}, {"TradedROE - Copy", type text}}),
+		    #"Added Custom1" = Table.AddColumn(#"Changed Type1", "Datekey", each Date.Year([Maturity Date]) * 10000 + Date.Month([Maturity Date]) * 100 + Date.Day([Maturity Date])),
+		    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom1",{{"Datekey", Int64.Type}}),
+		    #"Replaced Value" = Table.ReplaceValue(#"Changed Type2",null,0,Replacer.ReplaceValue,{"Datekey"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Replaced Value",{{"Datekey", "Maturity Datekey"}}),
+		    #"Added Custom2" = Table.AddColumn(#"Renamed Columns", "Deal Datekey", each Date.Year([Trade Date]) * 10000 + Date.Month([Trade Date]) * 100 + Date.Day([Trade Date])),
+		    #"Changed Type3" = Table.TransformColumnTypes(#"Added Custom2",{{"Deal Datekey", Int64.Type}}),
+		    #"Replaced Value2" = Table.ReplaceValue(#"Changed Type3",null,0,Replacer.ReplaceValue,{"Dealt Amount"}),
+		    #"Duplicated Column" = Table.DuplicateColumn(#"Replaced Value2", "Dept", "DepartmentCode - Copy"),
+		    #"Renamed Columns1" = Table.RenameColumns(#"Duplicated Column",{{"DepartmentCode - Copy", "Dep Key"}}),
+		    #"Replaced Value1" = Table.ReplaceValue(#"Renamed Columns1",null,"0",Replacer.ReplaceValue,{"Dep Key"}),
+		    #"Duplicated Column3" = Table.DuplicateColumn(#"Replaced Value1", "Dealt Amount", "Atlas Deal Amount N - Copy"),
+		    #"Added Custom6" = Table.AddColumn(#"Duplicated Column3", "Atlas Deal Amount", each Number.Round([Dealt Amount])),
+		    #"Changed Type9" = Table.TransformColumnTypes(#"Added Custom6",{{"Atlas Deal Amount", Int64.Type}}),
+		    #"Replaced Value4" = Table.ReplaceValue(#"Changed Type9",null,0,Replacer.ReplaceValue,{"Atlas Deal Amount"}),
+		    #"Added Custom5" = Table.AddColumn(#"Replaced Value4", "Atlas Full Key", each Text.From([Dep Key]) & "/" & Text.From([#"CR-Key"]) & "/" & Text.From([Maturity Datekey]) & "/" & Text.From([#"Atlas Deal Amount"])),
+		    #"Duplicated Column2" = Table.DuplicateColumn(#"Added Custom5", "Maturity Datekey", "Maturity Datekey - Copy"),
+		    #"Renamed Columns3" = Table.RenameColumns(#"Duplicated Column2",{{"Maturity Datekey - Copy", "Maturity Datekey - Dup"}}),
+		    #"Changed Type4" = Table.TransformColumnTypes(#"Renamed Columns3",{{"Maturity Datekey - Dup", type text}}),
+		    #"Changed Type6" = Table.TransformColumnTypes(#"Changed Type4",{{"Atlas Full Key", type text}}),
+		    #"Renamed Columns2" = Table.RenameColumns(#"Changed Type6",{{"Dep Key", "Dep Key Rel"}}),
+		    #"Changed Type5" = Table.TransformColumnTypes(#"Renamed Columns2",{{"TradedROE - Copy", type text}}),
+		    #"Duplicated Column5" = Table.DuplicateColumn(#"Changed Type5", "Settle Amount", "SettledAmount - Copy"),
+		    #"Changed Type10" = Table.TransformColumnTypes(#"Duplicated Column5",{{"SettledAmount - Copy", type text}}),
+		    #"Added Custom3" = Table.AddColumn(#"Changed Type10", "Contract/Maturity Date", each if ([Trade Date] = null and [Maturity Date] = null) then -1
+		  else if ([Trade Date] = [Maturity Date]) then 1
+		  else 0),
+		    #"Changed Type11" = Table.TransformColumnTypes(#"Added Custom3",{{"Atlas Deal Amount N - Copy", type text}}),
+		    #"Duplicated Column7" = Table.DuplicateColumn(#"Changed Type11", "Dept", "DepartmentCode - Copy"),
+		    #"Replaced Value7" = Table.ReplaceValue(#"Duplicated Column7",null,"0",Replacer.ReplaceValue,{"DepartmentCode - Copy"}),
+		    #"Duplicated Column8" = Table.DuplicateColumn(#"Replaced Value7", "Maturity Date", "MaturityDate - Copy"),
+		    #"Extracted Year" = Table.TransformColumns(#"Duplicated Column8",{{"MaturityDate - Copy", Date.Year, Int64.Type}}),
+		    #"Renamed Columns5" = Table.RenameColumns(#"Extracted Year",{{"MaturityDate - Copy", "Maturity Year"}}),
+		    #"Added Conditional Column" = Table.AddColumn(#"Renamed Columns5", "Atlas settle amount", each if [#"B/S"] = "S" then -1*[Settle Amount] else [Settle Amount]),
+		    #"Changed Type8" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Atlas settle amount", type number}}),
+		    #"Added Custom" = Table.AddColumn(#"Changed Type8", "CompanyCode", each "A3")
+		in
+		    #"Added Custom"
+	lineageTag: f8b8dc91-8d24-4020-bc93-4fed88f13b53
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Atlas AD' =
+		let
+		    Source = Sql.Database("CSM1PATGSQL001\ATG11_DBPRD", "itas", [Query="#(lf)SELECT#(lf)    trs01_dept      AS ""Dept"",#(lf)    trs01_deal      AS ""Deal No."",#(lf)    trs01_ccy       AS ""Dealt Ccy"",#(lf)    trs01_othccy    AS ""Settle Ccy"",#(lf)    CAST(CAST(trs01_cdate AS CHAR(8)) AS DATE)    AS ""Trade Date"",#(lf)    CAST(CAST(trs01_mdate AS CHAR(8)) AS DATE)     AS ""Maturity Date"",#(lf)    #(lf)-- CASE for Dealt Amount sign#(lf)    CASE#(lf)        WHEN trs01_bs = 'S' THEN -1 * trs01_amount#(lf)        ELSE trs01_amount#(lf)    END             AS ""Dealt Amount"",#(lf)    trs01_othamt    AS ""Settle Amount"",#(lf)    trs01_roe       AS ""Traded ROE"",#(lf)    trs01_broker    AS ""Broker"",#(lf)    trs01_bs        AS ""B/S""#(lf)FROM#(lf)ITASApplication.ad_trs01 WHERE trs01_mdate >= 20250101;"]),
+		    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Trade Date", type date}, {"Maturity Date", type date}}),
+		    #"Replaced Value3" = Table.ReplaceValue(#"Changed Type",null,0,Replacer.ReplaceValue,{"Traded ROE"}),
+		    #"Rounded Off" = Table.TransformColumns(#"Replaced Value3",{{"Traded ROE", each Number.Round(_, 5), type number}}),
+		    #"Duplicated Column1" = Table.DuplicateColumn(#"Rounded Off", "Traded ROE", "TradedROE - Copy"),
+		    #"Duplicated Column6" = Table.DuplicateColumn(#"Duplicated Column1", "TradedROE - Copy", "TradedROE - Copy - Copy"),
+		     #"Rounded to 5 Decimals" = Table.TransformColumns(#"Duplicated Column6",{{"TradedROE - Copy", each Number.ToText(_, "0.00000"), type text}}),
+		    #"Split Column by Delimiter" = Table.SplitColumn(Table.TransformColumnTypes(#"Rounded to 5 Decimals", {{"TradedROE - Copy", type text}}, "en-US"), "TradedROE - Copy", Splitter.SplitTextByDelimiter(".", QuoteStyle.Csv), {"TradedROE - Copy.1", "TradedROE - Copy.2"}),
+		    #"Trimmed Text" = Table.TransformColumns(#"Split Column by Delimiter",{{"TradedROE - Copy.1", Text.Trim, type text}, {"TradedROE - Copy.2", Text.Trim, type text}}),
+		    #"Replaced Value5" = Table.ReplaceValue(#"Trimmed Text",null,"0",Replacer.ReplaceValue,{"TradedROE - Copy.2"}),
+		    #"Added Custom7" = Table.AddColumn(#"Replaced Value5", "CR-Key", each [#"TradedROE - Copy.1"] & "/" & [#"TradedROE - Copy.2"]),
+		    #"Changed Type7" = Table.TransformColumnTypes(#"Added Custom7",{{"CR-Key", type text}}),
+		    #"Removed Columns" = Table.RemoveColumns(#"Changed Type7",{"TradedROE - Copy.1", "TradedROE - Copy.2"}),
+		    #"Renamed Columns4" = Table.RenameColumns(#"Removed Columns",{{"TradedROE - Copy - Copy", "TradedROE - Copy"}}),
+		    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns4",{{"Deal No.", type text}, {"TradedROE - Copy", type text}}),
+		    #"Added Custom1" = Table.AddColumn(#"Changed Type1", "Datekey", each Date.Year([Maturity Date]) * 10000 + Date.Month([Maturity Date]) * 100 + Date.Day([Maturity Date])),
+		    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom1",{{"Datekey", Int64.Type}}),
+		    #"Replaced Value" = Table.ReplaceValue(#"Changed Type2",null,0,Replacer.ReplaceValue,{"Datekey"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Replaced Value",{{"Datekey", "Maturity Datekey"}}),
+		    #"Added Custom2" = Table.AddColumn(#"Renamed Columns", "Deal Datekey", each Date.Year([Trade Date]) * 10000 + Date.Month([Trade Date]) * 100 + Date.Day([Trade Date])),
+		    #"Changed Type3" = Table.TransformColumnTypes(#"Added Custom2",{{"Deal Datekey", Int64.Type}}),
+		    #"Replaced Value2" = Table.ReplaceValue(#"Changed Type3",null,0,Replacer.ReplaceValue,{"Dealt Amount"}),
+		    #"Duplicated Column" = Table.DuplicateColumn(#"Replaced Value2", "Dept", "DepartmentCode - Copy"),
+		    #"Renamed Columns1" = Table.RenameColumns(#"Duplicated Column",{{"DepartmentCode - Copy", "Dep Key"}}),
+		    #"Replaced Value1" = Table.ReplaceValue(#"Renamed Columns1",null,"0",Replacer.ReplaceValue,{"Dep Key"}),
+		    #"Duplicated Column3" = Table.DuplicateColumn(#"Replaced Value1", "Dealt Amount", "Atlas Deal Amount N - Copy"),
+		    #"Added Custom6" = Table.AddColumn(#"Duplicated Column3", "Atlas Deal Amount", each Number.Round([Dealt Amount])),
+		    #"Changed Type9" = Table.TransformColumnTypes(#"Added Custom6",{{"Atlas Deal Amount", Int64.Type}}),
+		    #"Replaced Value4" = Table.ReplaceValue(#"Changed Type9",null,0,Replacer.ReplaceValue,{"Atlas Deal Amount"}),
+		    #"Added Custom5" = Table.AddColumn(#"Replaced Value4", "Atlas Full Key", each Text.From([Dep Key]) & "/" & Text.From([#"CR-Key"]) & "/" & Text.From([Maturity Datekey]) & "/" & Text.From([#"Atlas Deal Amount"])),
+		    #"Duplicated Column2" = Table.DuplicateColumn(#"Added Custom5", "Maturity Datekey", "Maturity Datekey - Copy"),
+		    #"Renamed Columns3" = Table.RenameColumns(#"Duplicated Column2",{{"Maturity Datekey - Copy", "Maturity Datekey - Dup"}}),
+		    #"Changed Type4" = Table.TransformColumnTypes(#"Renamed Columns3",{{"Maturity Datekey - Dup", type text}}),
+		    #"Changed Type6" = Table.TransformColumnTypes(#"Changed Type4",{{"Atlas Full Key", type text}}),
+		    #"Renamed Columns2" = Table.RenameColumns(#"Changed Type6",{{"Dep Key", "Dep Key Rel"}}),
+		    #"Changed Type5" = Table.TransformColumnTypes(#"Renamed Columns2",{{"TradedROE - Copy", type text}}),
+		    #"Duplicated Column5" = Table.DuplicateColumn(#"Changed Type5", "Settle Amount", "SettledAmount - Copy"),
+		    #"Changed Type10" = Table.TransformColumnTypes(#"Duplicated Column5",{{"SettledAmount - Copy", type text}}),
+		    #"Added Custom3" = Table.AddColumn(#"Changed Type10", "Contract/Maturity Date", each if ([Trade Date] = null and [Maturity Date] = null) then -1
+		  else if ([Trade Date] = [Maturity Date]) then 1
+		  else 0),
+		    #"Changed Type11" = Table.TransformColumnTypes(#"Added Custom3",{{"Atlas Deal Amount N - Copy", type text}}),
+		    #"Duplicated Column7" = Table.DuplicateColumn(#"Changed Type11", "Dept", "DepartmentCode - Copy"),
+		    #"Replaced Value7" = Table.ReplaceValue(#"Duplicated Column7",null,"0",Replacer.ReplaceValue,{"DepartmentCode - Copy"}),
+		    #"Duplicated Column8" = Table.DuplicateColumn(#"Replaced Value7", "Maturity Date", "MaturityDate - Copy"),
+		    #"Extracted Year" = Table.TransformColumns(#"Duplicated Column8",{{"MaturityDate - Copy", Date.Year, Int64.Type}}),
+		    #"Renamed Columns5" = Table.RenameColumns(#"Extracted Year",{{"MaturityDate - Copy", "Maturity Year"}}),
+		    #"Added Conditional Column" = Table.AddColumn(#"Renamed Columns5", "Atlas settle amount", each if [#"B/S"] = "S" then -1*[Settle Amount] else [Settle Amount]),
+		    #"Changed Type8" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Atlas settle amount", type number}}),
+		    #"Added Custom" = Table.AddColumn(#"Changed Type8", "CompanyCode", each "AD")
+		in
+		    #"Added Custom"
+	lineageTag: 4a7d3ca4-2dfe-462b-b373-a98e0d907ed7
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Atlas AP' =
+		let
+		    Source = Sql.Database("CSM1PATGSQL001\ATG11_DBPRD", "itas", [Query="#(lf)SELECT#(lf)    trs01_dept      AS ""Dept"",#(lf)    trs01_deal      AS ""Deal No."",#(lf)    trs01_ccy       AS ""Dealt Ccy"",#(lf)    trs01_othccy    AS ""Settle Ccy"",#(lf)    CAST(CAST(trs01_cdate AS CHAR(8)) AS DATE)    AS ""Trade Date"",#(lf)    CAST(CAST(trs01_mdate AS CHAR(8)) AS DATE)     AS ""Maturity Date"",#(lf)    #(lf)-- CASE for Dealt Amount sign#(lf)    CASE#(lf)        WHEN trs01_bs = 'S' THEN -1 * trs01_amount#(lf)        ELSE trs01_amount#(lf)    END             AS ""Dealt Amount"",#(lf)    trs01_othamt    AS ""Settle Amount"",#(lf)    trs01_roe       AS ""Traded ROE"",#(lf)    trs01_broker    AS ""Broker"",#(lf)    trs01_bs        AS ""B/S""#(lf)FROM#(lf)ITASApplication.ap_trs01 WHERE trs01_mdate >= 20250101;"]),
+		    #"Added Custom" = Table.AddColumn(Source, "CompanyCode", each "AP"),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Added Custom",{{"Trade Date", type date}, {"Maturity Date", type date}}),
+		    #"Replaced Value3" = Table.ReplaceValue(#"Changed Type",null,0,Replacer.ReplaceValue,{"Traded ROE"}),
+		    #"Rounded Off" = Table.TransformColumns(#"Replaced Value3",{{"Traded ROE", each Number.Round(_, 5), type number}}),
+		    #"Duplicated Column1" = Table.DuplicateColumn(#"Rounded Off", "Traded ROE", "TradedROE - Copy"),
+		    #"Duplicated Column6" = Table.DuplicateColumn(#"Duplicated Column1", "TradedROE - Copy", "TradedROE - Copy - Copy"),
+		     #"Rounded to 5 Decimals" = Table.TransformColumns(#"Duplicated Column6",{{"TradedROE - Copy", each Number.ToText(_, "0.00000"), type text}}),
+		    #"Split Column by Delimiter" = Table.SplitColumn(Table.TransformColumnTypes(#"Rounded to 5 Decimals", {{"TradedROE - Copy", type text}}, "en-US"), "TradedROE - Copy", Splitter.SplitTextByDelimiter(".", QuoteStyle.Csv), {"TradedROE - Copy.1", "TradedROE - Copy.2"}),
+		    #"Trimmed Text" = Table.TransformColumns(#"Split Column by Delimiter",{{"TradedROE - Copy.1", Text.Trim, type text}, {"TradedROE - Copy.2", Text.Trim, type text}}),
+		    #"Replaced Value5" = Table.ReplaceValue(#"Trimmed Text",null,"0",Replacer.ReplaceValue,{"TradedROE - Copy.2"}),
+		    #"Added Custom7" = Table.AddColumn(#"Replaced Value5", "CR-Key", each [#"TradedROE - Copy.1"] & "/" & [#"TradedROE - Copy.2"]),
+		    #"Changed Type7" = Table.TransformColumnTypes(#"Added Custom7",{{"CR-Key", type text}}),
+		    #"Removed Columns" = Table.RemoveColumns(#"Changed Type7",{"TradedROE - Copy.1", "TradedROE - Copy.2"}),
+		    #"Renamed Columns4" = Table.RenameColumns(#"Removed Columns",{{"TradedROE - Copy - Copy", "TradedROE - Copy"}}),
+		    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns4",{{"Deal No.", type text}, {"TradedROE - Copy", type text}}),
+		    #"Added Custom1" = Table.AddColumn(#"Changed Type1", "Datekey", each Date.Year([Maturity Date]) * 10000 + Date.Month([Maturity Date]) * 100 + Date.Day([Maturity Date])),
+		    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom1",{{"Datekey", Int64.Type}}),
+		    #"Replaced Value" = Table.ReplaceValue(#"Changed Type2",null,0,Replacer.ReplaceValue,{"Datekey"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Replaced Value",{{"Datekey", "Maturity Datekey"}}),
+		    #"Added Custom2" = Table.AddColumn(#"Renamed Columns", "Deal Datekey", each Date.Year([Trade Date]) * 10000 + Date.Month([Trade Date]) * 100 + Date.Day([Trade Date])),
+		    #"Changed Type3" = Table.TransformColumnTypes(#"Added Custom2",{{"Deal Datekey", Int64.Type}}),
+		    #"Replaced Value2" = Table.ReplaceValue(#"Changed Type3",null,0,Replacer.ReplaceValue,{"Dealt Amount"}),
+		    #"Duplicated Column" = Table.DuplicateColumn(#"Replaced Value2", "Dept", "DepartmentCode - Copy"),
+		    #"Renamed Columns1" = Table.RenameColumns(#"Duplicated Column",{{"DepartmentCode - Copy", "Dep Key"}}),
+		    #"Replaced Value1" = Table.ReplaceValue(#"Renamed Columns1",null,"0",Replacer.ReplaceValue,{"Dep Key"}),
+		    #"Duplicated Column3" = Table.DuplicateColumn(#"Replaced Value1", "Dealt Amount", "Atlas Deal Amount N - Copy"),
+		    #"Added Custom6" = Table.AddColumn(#"Duplicated Column3", "Atlas Deal Amount", each Number.Round([Dealt Amount])),
+		    #"Changed Type9" = Table.TransformColumnTypes(#"Added Custom6",{{"Atlas Deal Amount", Int64.Type}}),
+		    #"Replaced Value4" = Table.ReplaceValue(#"Changed Type9",null,0,Replacer.ReplaceValue,{"Atlas Deal Amount"}),
+		    #"Added Custom5" = Table.AddColumn(#"Replaced Value4", "Atlas Full Key", each Text.From([Dep Key]) & "/" & Text.From([#"CR-Key"]) & "/" & Text.From([Maturity Datekey]) & "/" & Text.From([#"Atlas Deal Amount"])),
+		    #"Duplicated Column2" = Table.DuplicateColumn(#"Added Custom5", "Maturity Datekey", "Maturity Datekey - Copy"),
+		    #"Renamed Columns3" = Table.RenameColumns(#"Duplicated Column2",{{"Maturity Datekey - Copy", "Maturity Datekey - Dup"}}),
+		    #"Changed Type4" = Table.TransformColumnTypes(#"Renamed Columns3",{{"Maturity Datekey - Dup", type text}}),
+		    #"Changed Type6" = Table.TransformColumnTypes(#"Changed Type4",{{"Atlas Full Key", type text}}),
+		    #"Renamed Columns2" = Table.RenameColumns(#"Changed Type6",{{"Dep Key", "Dep Key Rel"}}),
+		    #"Changed Type5" = Table.TransformColumnTypes(#"Renamed Columns2",{{"TradedROE - Copy", type text}}),
+		    #"Duplicated Column5" = Table.DuplicateColumn(#"Changed Type5", "Settle Amount", "SettledAmount - Copy"),
+		    #"Changed Type10" = Table.TransformColumnTypes(#"Duplicated Column5",{{"SettledAmount - Copy", type text}}),
+		    #"Added Custom3" = Table.AddColumn(#"Changed Type10", "Contract/Maturity Date", each if ([Trade Date] = null and [Maturity Date] = null) then -1
+		  else if ([Trade Date] = [Maturity Date]) then 1
+		  else 0),
+		    #"Changed Type11" = Table.TransformColumnTypes(#"Added Custom3",{{"Atlas Deal Amount N - Copy", type text}}),
+		    #"Duplicated Column7" = Table.DuplicateColumn(#"Changed Type11", "Dept", "DepartmentCode - Copy"),
+		    #"Replaced Value7" = Table.ReplaceValue(#"Duplicated Column7",null,"0",Replacer.ReplaceValue,{"DepartmentCode - Copy"}),
+		    #"Duplicated Column8" = Table.DuplicateColumn(#"Replaced Value7", "Maturity Date", "MaturityDate - Copy"),
+		    #"Extracted Year" = Table.TransformColumns(#"Duplicated Column8",{{"MaturityDate - Copy", Date.Year, Int64.Type}}),
+		    #"Renamed Columns5" = Table.RenameColumns(#"Extracted Year",{{"MaturityDate - Copy", "Maturity Year"}}),
+		    #"Added Conditional Column" = Table.AddColumn(#"Renamed Columns5", "Atlas settle amount", each if [#"B/S"] = "S" then -1*[Settle Amount] else [Settle Amount]),
+		    #"Changed Type8" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Atlas settle amount", type number}})
+		in
+		    #"Changed Type8"
+	lineageTag: c0ff5f8d-fdd6-4d43-838e-a66f57774adb
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
