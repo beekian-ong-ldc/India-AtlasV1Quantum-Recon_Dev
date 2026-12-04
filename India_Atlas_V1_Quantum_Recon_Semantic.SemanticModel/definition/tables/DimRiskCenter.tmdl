@@ -1,0 +1,21 @@
+table DimRiskCenter
+	lineageTag: 7b293cc6-b4ee-41de-8317-5a4cae9cd168
+
+	column 'Risk Center'
+		lineageTag: f557049e-087d-4dec-88fb-59f76d240a06
+		isNameInferred
+		sourceColumn: [Risk Center]
+
+	partition DimRiskCenter = calculated
+		mode: import
+		source =
+				FILTER (
+				    DISTINCT (
+				        UNION (
+				            SELECTCOLUMNS ( cmy102_dept, "Risk Center", cmy102_dept[Profit/Risk Center] ),
+				            SELECTCOLUMNS ( QuantumFile, "Risk Center", QuantumFile[Profit Risk Center] )
+				        )
+				    ),
+				    NOT ISBLANK ( [Risk Center] ) && TRIM ( [Risk Center] ) <> ""
+				)
+

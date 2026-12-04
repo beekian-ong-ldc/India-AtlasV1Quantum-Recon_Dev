@@ -1,0 +1,366 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "inrAtlasExceptions",
+  "position": {
+    "x": 25,
+    "y": 700,
+    "z": 8,
+    "height": 340,
+    "width": 1550,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Property": "IsNoCandidate",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Candidate View"
+                    }
+                  }
+                }
+              },
+              "queryRef": "INR Candidate View.IsNoCandidate",
+              "nativeQueryRef": "IsNoCandidate",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Property": "IsAmbiguous",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Candidate View"
+                    }
+                  }
+                }
+              },
+              "queryRef": "INR Candidate View.IsAmbiguous",
+              "nativeQueryRef": "IsAmbiguous",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Property": "IsConvertedtoINR",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Candidate View"
+                    }
+                  }
+                }
+              },
+              "queryRef": "INR Candidate View.IsConvertedtoINR",
+              "nativeQueryRef": "IsConvertedtoINR",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Property": "Exception Detail",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Candidate View"
+                    }
+                  }
+                }
+              },
+              "queryRef": "INR Candidate View.Exception Detail",
+              "nativeQueryRef": "Exception Explanation",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Property": "Outcome",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Candidate View"
+                    }
+                  }
+                }
+              },
+              "queryRef": "INR Candidate View.Outcome",
+              "nativeQueryRef": "Outcome",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Property": "Month",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Candidate View"
+                    }
+                  }
+                }
+              },
+              "queryRef": "INR Candidate View.Month",
+              "nativeQueryRef": "Month",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Property": "Risk Center",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Candidate View"
+                    }
+                  }
+                }
+              },
+              "queryRef": "INR Candidate View.Risk Center",
+              "nativeQueryRef": "Risk Center",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Property": "Atlas Company",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Candidate View"
+                    }
+                  }
+                }
+              },
+              "queryRef": "INR Candidate View.Atlas Company",
+              "nativeQueryRef": "Atlas Company",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Property": "Atlas Department",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Candidate View"
+                    }
+                  }
+                }
+              },
+              "queryRef": "INR Candidate View.Atlas Department",
+              "nativeQueryRef": "Atlas Department",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Property": "Atlas Serial",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Candidate View"
+                    }
+                  }
+                }
+              },
+              "queryRef": "INR Candidate View.Atlas Serial",
+              "nativeQueryRef": "Atlas Serial",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Property": "Atlas Unique",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Candidate View"
+                    }
+                  }
+                }
+              },
+              "queryRef": "INR Candidate View.Atlas Unique",
+              "nativeQueryRef": "Atlas Unique",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Property": "Atlas Trade Date",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Candidate View"
+                    }
+                  }
+                }
+              },
+              "queryRef": "INR Candidate View.Atlas Trade Date",
+              "nativeQueryRef": "Atlas Trade Date",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Property": "Atlas Expiry",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Candidate View"
+                    }
+                  }
+                }
+              },
+              "queryRef": "INR Candidate View.Atlas Expiry",
+              "nativeQueryRef": "Atlas Expiry",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Property": "Atlas Sett Date Raw",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Candidate View"
+                    }
+                  }
+                }
+              },
+              "queryRef": "INR Candidate View.Atlas Sett Date Raw",
+              "nativeQueryRef": "Atlas Sett Date Raw",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Property": "Atlas INR Signed",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Candidate View"
+                    }
+                  }
+                }
+              },
+              "queryRef": "INR Candidate View.Atlas INR Signed",
+              "nativeQueryRef": "Atlas INR Signed",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Property": "Atlas Rate",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Candidate View"
+                    }
+                  }
+                }
+              },
+              "queryRef": "INR Candidate View.Atlas Rate",
+              "nativeQueryRef": "Atlas Rate",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Property": "Comparison Key",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Candidate View"
+                    }
+                  }
+                }
+              },
+              "queryRef": "INR Candidate View.Comparison Key",
+              "nativeQueryRef": "Comparison Key",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Property": "INR View Detail Rows",
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Candidate View"
+                    }
+                  }
+                }
+              },
+              "queryRef": "INR Candidate View.INR View Detail Rows",
+              "nativeQueryRef": "Rows represented",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Atlas unmatched and input exceptions'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1a8530377692d247d1ba",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "INR Candidate View"
+              }
+            },
+            "Property": "Row Type"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "i",
+              "Entity": "INR Candidate View",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "i"
+                          }
+                        },
+                        "Property": "Row Type"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Atlas exception'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

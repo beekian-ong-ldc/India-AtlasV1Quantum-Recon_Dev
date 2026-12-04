@@ -91,9 +91,11 @@
 | Confirm Quantum source of truth | Manish, Ramesh, Anamika, Arun | Written source decision and equivalence test |
 | Finalize open-only versus YTD scope | India Platform Controlling | Approved population statement |
 | Complete profit/risk-center mapping | Abhishek with Manish / Platform Controlling | Approved mapping and missing-value treatment |
+| Investigate unmatched Atlas department mappings | BI and Platform Controlling | Review 554 loaded I6/IG rows without a department lookup match and recheck after refresh; see [validation](./Guidebook_Validation.md#16-department-and-risk-center-relationships---3-december-2026) |
 | Validate added IS/J3 population after refresh | BI and Platform Controlling | IS/J3 and sugar/FFS rows loaded; J3 department/risk-center gaps reviewed; see [scope validation](./Guidebook_Validation.md#15-is-and-j3-inclusion---3-december-2026) |
 | Confirm Dept 122 | Anamika / Arun | Company, status, and activity decision |
 | Define matching and cancellation aggregation | Platform Controlling + BI | Key specification and tested examples |
+| Validate development sign-adjusted candidates | Platform Controlling + BI | Confirm sell-sign interpretation with worked trades; review trade-date differences and decide how the comparison key will feed a matching output; see [validation](./Guidebook_Validation.md#17-sign-adjusted-comparison-key---3-december-2026) |
 | Define tolerances/materiality | Finance control owner | Signed tolerance matrix |
 | Validate latest daily Quantum ingestion | Bee | Successful refresh evidence and source metadata |
 | Resolve newer model `FinalKey` error and duplicate leg keys | BI/model owner to be confirmed | Working definition and reviewed duplicate-key handling |

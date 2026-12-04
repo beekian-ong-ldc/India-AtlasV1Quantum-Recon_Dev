@@ -58,3 +58,42 @@ relationship c9bcd680-4aa2-490d-a3c3-32695fa4888e
 	fromColumn: Today.Today
 	toColumn: LocalDateTable_258ad31b-326b-4ca2-9da0-7ad478822361.Date
 
+relationship Relationship
+	fromColumn: allfut.CompanyDeptKey
+	toColumn: cmy102_dept.CompanyDeptKey
+
+relationship 'Relationship 1'
+	fromColumn: cmy102_dept.'Profit/Risk Center'
+	toColumn: DimRiskCenter.'Risk Center'
+
+relationship 'Relationship 2'
+	fromColumn: QuantumFile.'Profit Risk Center'
+	toColumn: DimRiskCenter.'Risk Center'
+
+relationship eab710b2-ff82-4111-a2e2-08822c072ee9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'INR Recon Month'.Date
+	toColumn: LocalDateTable_1d412d62-899a-4793-86c6-74d879c72d15.Date
+
+relationship eb769108-a7d8-41e6-9e55-2f6cc442f348
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'INR Converted Candidates'.'Atlas Trade Date'
+	toColumn: LocalDateTable_19018d60-b8b8-4feb-a2cb-a128ebef5e5e.Date
+
+relationship 34c28a78-b0c2-41af-8ee9-8a6efb818fe4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'INR Converted Candidates'.'Atlas Expiry'
+	toColumn: LocalDateTable_6fc90a21-765a-4018-b924-e0b690fccfcb.Date
+
+relationship 851216a4-7014-9a22-efe1-1f315b611ba0
+	fromColumn: 'INR Converted Candidates'.Month
+	toColumn: 'INR Recon Month'.Date
+
+relationship 7b2dfcfd-7237-128d-2318-6262334c8e02
+	fromColumn: 'INR Reconciliation'.Month
+	toColumn: 'INR Recon Month'.Date
+
+relationship INRViewMonth
+	fromColumn: 'INR Candidate View'.Month
+	toColumn: 'INR Recon Month'.Date
+

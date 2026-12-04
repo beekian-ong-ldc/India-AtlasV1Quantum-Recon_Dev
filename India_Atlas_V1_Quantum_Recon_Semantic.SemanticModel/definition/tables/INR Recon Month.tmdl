@@ -1,0 +1,33 @@
+/// Shared month filter for INR development reconciliation.
+table 'INR Recon Month'
+	lineageTag: 80e9c03f-ba1d-4351-8b4e-a491b2173903
+
+	/// Editable month selection; clear the page filter to review blank-month inputs.
+	column 'Maturity Month' = FORMAT('INR Recon Month'[Date], "yyyy-MM")
+		dataType: string
+		lineageTag: 11db9502-6753-42b9-b277-497f2e437d9f
+		summarizeBy: none
+		sortByColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		formatString: Short Date
+		lineageTag: fdfb46a1-1d3f-43fb-a4ad-52751655971b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: eab710b2-ff82-4111-a2e2-08822c072ee9
+			defaultHierarchy: LocalDateTable_1d412d62-899a-4793-86c6-74d879c72d15.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'INR Recon Month' = calculated
+		mode: import
+		source = DISTINCT(SELECTCOLUMNS(FILTER('INR Reconciliation', NOT ISBLANK('INR Reconciliation'[Month])), "Date", 'INR Reconciliation'[Month]))
+

@@ -51,6 +51,14 @@ ref table DateTable
 ref table LocalDateTable_dd517a75-6573-4850-8b7d-b5751ee11fad
 ref table Today
 ref table LocalDateTable_258ad31b-326b-4ca2-9da0-7ad478822361
+ref table DimRiskCenter
+ref table 'INR Reconciliation'
+ref table 'INR Converted Candidates'
+ref table 'INR Recon Month'
+ref table LocalDateTable_1d412d62-899a-4793-86c6-74d879c72d15
+ref table LocalDateTable_19018d60-b8b8-4feb-a2cb-a128ebef5e5e
+ref table LocalDateTable_6fc90a21-765a-4018-b924-e0b690fccfcb
+ref table 'INR Candidate View'
 
 ref cultureInfo en-US
 

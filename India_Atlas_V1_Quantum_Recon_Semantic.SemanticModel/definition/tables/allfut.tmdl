@@ -373,6 +373,27 @@ table allfut
 
 		annotation SummarizationSetBy = Automatic
 
+	column CompanyDeptKey = IF ( ISBLANK ( allfut[Company] ) || ISBLANK ( allfut[Dept] ) || TRIM ( allfut[Company] ) = "" || TRIM ( allfut[Dept] ) = "", BLANK (), UPPER ( TRIM ( allfut[Company] ) ) & "|" & UPPER ( TRIM ( allfut[Dept] ) ) )
+		dataType: string
+		lineageTag: 3756a7f8-caff-48dc-8136-388078ff1c63
+
+	/// Development comparison key: flips Atlas sells, retains buys; blank for missing inputs or unsupported direction. Not a validated finance match.
+	column 'Sign-adjusted Compound Key' =
+			VAR Direction = UPPER(TRIM(allfut[Buy/Sell]))
+			RETURN
+			IF(
+			    ISBLANK(allfut[Profit/Risk Center]) || TRIM(allfut[Profit/Risk Center]) = "" ||
+			    ISBLANK(allfut[Expiry Date]) || ISBLANK(allfut[ConValue]) || ISBLANK(allfut[Price]) ||
+			    NOT Direction IN {"B", "S"},
+			    BLANK(),
+			    allfut[Profit/Risk Center] & "|" &
+			    FORMAT(allfut[Expiry Date], "yyyymmdd") & "|" &
+			    FORMAT(IF(Direction = "S", -allfut[ConValue], allfut[ConValue]), "0.000") & "|" &
+			    FORMAT(allfut[Price], "0.00000")
+			)
+		dataType: string
+		lineageTag: dfeb1c21-50b7-4e17-a4e8-4f8d2caef40b
+
 	partition allfut = m
 		mode: import
 		source = ```

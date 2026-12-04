@@ -38,6 +38,8 @@ Production acceptance must explicitly state which controls are delivered. The so
 
 **Confirmed replacement development scope decision, 3 December 2026 (Bee Kian Ong, this session):** include Atlas IS and J3 alongside I6, IG, and IR; restore Quantum `IN02-SUGAR` and add `IN02-FFS`. The user supplied J3's counterparty as `IN02-FFS`; detailed department/risk-center and trade matching remain unvalidated. PG stays outside the `allfut` population. This supersedes the earlier sugar exclusion, not the unresolved production acceptance gates. See [validation](./Guidebook_Validation.md#15-is-and-j3-inclusion---3-december-2026).
 
+**Development sign decision, 3 December 2026 (Bee Kian Ong, this session):** flip Atlas sell amounts and retain buy signs for a separate comparison key; flag trade-date differences for review rather than excluding candidates. This is not finance approval of the sign convention or production matching. See [validation](./Guidebook_Validation.md#17-sign-adjusted-comparison-key---3-december-2026).
+
 # 3. Stakeholders and observed ownership
 
 | Stakeholder | Observed role | Current dependency |

@@ -1,0 +1,370 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "inrConvertedDetails",
+  "position": {
+    "x": 25.188916876574307,
+    "y": 700.25188916876573,
+    "z": 7,
+    "height": 269.52141057934506,
+    "width": 1550.3778337531485,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Month",
+              "nativeQueryRef": "Month",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Outcome"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Outcome",
+              "nativeQueryRef": "Outcome",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Risk Center"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Risk Center",
+              "nativeQueryRef": "Risk Center",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Atlas Company"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Atlas Company",
+              "nativeQueryRef": "Atlas Company",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Atlas Department"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Atlas Department",
+              "nativeQueryRef": "Atlas Department",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Atlas Serial"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Atlas Serial",
+              "nativeQueryRef": "Atlas Serial",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Atlas Unique"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Atlas Unique",
+              "nativeQueryRef": "Atlas Unique",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Atlas Trade Date Display"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Atlas Trade Date Display",
+              "nativeQueryRef": "Atlas Trade Date Display",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Atlas Expiry Display"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Atlas Expiry Display",
+              "nativeQueryRef": "Atlas Expiry Display",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Atlas Sett Date Raw Display"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Atlas Sett Date Raw Display",
+              "nativeQueryRef": "Atlas Sett Date Raw Display",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Atlas INR Signed"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Atlas INR Signed",
+              "nativeQueryRef": "Atlas INR Signed",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Atlas Rate"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Atlas Rate",
+              "nativeQueryRef": "Atlas Rate",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Quantum Deal"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Quantum Deal",
+              "nativeQueryRef": "Quantum Deal",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Quantum Trade Date Display"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Quantum Trade Date Display",
+              "nativeQueryRef": "Quantum Trade Date Display",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Quantum Maturity Display"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Quantum Maturity Display",
+              "nativeQueryRef": "Quantum Maturity Display",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Quantum USD"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Quantum USD",
+              "nativeQueryRef": "Quantum USD",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Quantum INR Recorded"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Quantum INR Recorded",
+              "nativeQueryRef": "Quantum INR Recorded",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Quantum INR Calculated"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Quantum INR Calculated",
+              "nativeQueryRef": "Quantum INR Calculated",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Calculated Minus Recorded INR"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Calculated Minus Recorded INR",
+              "nativeQueryRef": "Calculated Minus Recorded INR",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Quantum Rate"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Quantum Rate",
+              "nativeQueryRef": "Quantum Rate",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Trade Date Check"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Trade Date Check",
+              "nativeQueryRef": "Trade Date Check",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Converted Candidates"
+                    }
+                  },
+                  "Property": "Comparison Key"
+                }
+              },
+              "queryRef": "INR Converted Candidates.Comparison Key",
+              "nativeQueryRef": "Comparison Key",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Converted review candidates - already included in no-direct counts'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "isHidden": true
+}

@@ -1,0 +1,384 @@
+/// Development only: unique one-leg INR candidates and unmatched or ambiguous source rows; not an approved finance control.
+table 'INR Reconciliation'
+	lineageTag: 1084d1b0-af50-4844-8959-c2f57d7dcc6d
+
+	/// Development one-to-one candidates; not finance-approved matches.
+	measure 'Direct INR candidates' = COALESCE(CALCULATE(COUNTROWS('INR Reconciliation'), 'INR Reconciliation'[Outcome] = "Direct candidate"), 0)
+		formatString: 0
+		lineageTag: 4a3189ab-5f50-4e6e-8017-11dabbe1a295
+
+	/// Atlas records without a direct Quantum candidate; includes any conversion-review candidates.
+	measure 'No Quantum direct candidate' = COALESCE(CALCULATE(COUNTROWS('INR Reconciliation'), 'INR Reconciliation'[Outcome] = "No Quantum candidate"), 0)
+		formatString: 0
+		lineageTag: 3b8fa9b2-f1e6-419c-96eb-3b2726686812
+
+	/// Quantum INR legs without a direct Atlas candidate; not confirmed missing trades.
+	measure 'No Atlas direct candidate' = COALESCE(CALCULATE(COUNTROWS('INR Reconciliation'), 'INR Reconciliation'[Outcome] = "No Atlas candidate"), 0)
+		formatString: 0
+		lineageTag: e35b7e17-d441-4249-b549-2ef7ac215aa4
+
+	measure 'Ambiguous or missing inputs' = COALESCE(CALCULATE(COUNTROWS('INR Reconciliation'), 'INR Reconciliation'[Outcome] IN {"Atlas ambiguous key", "Quantum ambiguous key", "Atlas missing input", "Quantum missing input"}), 0)
+		formatString: 0
+		lineageTag: 69c1c6ab-e9bd-4b9e-8b50-063bd793bf06
+
+	/// Count of source-result rows represented by the displayed detail grouping.
+	measure 'Detail rows' = COUNTROWS('INR Reconciliation')
+		formatString: 0
+		lineageTag: dbf0faf2-b6be-439c-a392-84877beb708a
+
+	column Month
+		lineageTag: 9502128c-6766-431a-879a-e96cb63946e8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Outcome
+		lineageTag: ef616b6b-af15-4502-9dc5-1d20b5c287cd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Outcome]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Risk Center'
+		lineageTag: 837eb27b-ea37-4194-a304-266de1dad184
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Risk Center]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Company'
+		lineageTag: 96c374c1-1cd8-4eae-9074-413525c7d469
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Atlas Company]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Department'
+		lineageTag: 79c2d020-93dd-4413-85b3-9b3e9937ba33
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Atlas Department]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Serial'
+		lineageTag: 1ccd1e74-0268-4f22-ab87-8a2538a4c6c2
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Atlas Serial]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Unique'
+		lineageTag: 8ac32d0c-e908-4456-9f51-a62c50886175
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Atlas Unique]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Trade Date'
+		lineageTag: 880941f7-268b-492a-858a-e678e3085a46
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Atlas Trade Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Prompt Month'
+		lineageTag: 1e4fe4ff-327a-464d-978a-f38dc4a3760d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Atlas Prompt Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Expiry'
+		lineageTag: 249007e2-e6b7-410f-9c55-e4b1a63df951
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Atlas Expiry]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Sett Date Raw'
+		lineageTag: 76334679-c47a-4050-bc99-ef51637c1f03
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Atlas Sett Date Raw]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas INR Signed'
+		lineageTag: 01055662-d3eb-4049-b4f3-3b25209d35a0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Atlas INR Signed]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Rate'
+		lineageTag: 15a8bae8-e5ef-4227-b828-83b9072fc02d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Atlas Rate]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Deal'
+		lineageTag: c72e6c0b-7fca-4eca-82e0-b620cf8d9a1f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quantum Deal]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Trade Date'
+		lineageTag: 4847c605-f570-4a16-b3c6-6226f0679adf
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quantum Trade Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Maturity'
+		lineageTag: 8656661b-3260-4d2a-bc69-9ca093486b36
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quantum Maturity]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum INR'
+		lineageTag: f615a405-577b-423e-aacd-aff698c3ec37
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quantum INR]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Rate'
+		lineageTag: f7db3484-6ec9-4292-bd16-01b329d7cb80
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quantum Rate]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trade Date Check'
+		lineageTag: 47c26417-2cee-4726-8331-ca4325117db0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trade Date Check]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Comparison Key'
+		lineageTag: 52c51ff7-85d6-493b-9495-4d81f85d9f73
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Comparison Key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Trade Date Display' = 'INR Reconciliation'[Atlas Trade Date]
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 62b72aa8-6488-4591-a66b-948ac10a9200
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Expiry Display' = 'INR Reconciliation'[Atlas Expiry]
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 3089d6af-6abf-4c94-98d3-c61c1e59730e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Sett Date Raw Display' = 'INR Reconciliation'[Atlas Sett Date Raw]
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 79dc13a9-b4f5-4381-a982-40ad1ed78b8d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Trade Date Display' = 'INR Reconciliation'[Quantum Trade Date]
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 87826f18-1ce7-430d-81cb-3985e4ff7395
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Maturity Display' = 'INR Reconciliation'[Quantum Maturity]
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 63663b7e-ccda-4eee-a163-7cb11d465e64
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'INR Reconciliation' = calculated
+		mode: import
+		source = ```
+				VAR Atlas =
+				    SELECTCOLUMNS(
+				        FILTER(
+				            ALL(allfut),
+				            allfut[Instrument] IN {"NSEFX", "SWPINTPL"} &&
+				            UPPER(TRIM(allfut[Ccy])) = "INR"
+				        ),
+				        "Key",
+				            VAR Direction = UPPER(TRIM(allfut[Buy/Sell]))
+				            RETURN
+				                IF(
+				                    ISBLANK(allfut[Profit/Risk Center]) || TRIM(allfut[Profit/Risk Center]) = "" ||
+				                    ISBLANK(allfut[Prompt Month]) || ISBLANK(allfut[ConValue]) ||
+				                    ISBLANK(allfut[Price]) || NOT Direction IN {"B", "S"},
+				                    "",
+				                    allfut[Profit/Risk Center] & "|" &
+				                    FORMAT(allfut[Prompt Month], "yyyymm") & "|" &
+				                    FORMAT(IF(Direction = "S", -allfut[ConValue], allfut[ConValue]), "0.000") & "|" &
+				                    FORMAT(allfut[Price], "0.00000")
+				                ),
+				        "ACompany", allfut[Company],
+				        "ADept", allfut[Dept],
+				        "ARisk", allfut[Profit/Risk Center],
+				        "ASerial", allfut[Serial No.],
+				        "AUnique", allfut[Unique],
+				        "ATrade", allfut[Trade Date],
+				        "AMonth", allfut[Prompt Month],
+				        "AExpiry", allfut[Expiry Date],
+				        "ASett", allfut[Sett Date],
+				        "AAmount",
+				            IF(
+				                ISBLANK(allfut[ConValue]) || NOT UPPER(TRIM(allfut[Buy/Sell])) IN {"B", "S"},
+				                BLANK(),
+				                IF(UPPER(TRIM(allfut[Buy/Sell])) = "S", -allfut[ConValue], allfut[ConValue])
+				            ),
+				        "ARate", allfut[Price]
+				    )
+				VAR Quantum =
+				    SELECTCOLUMNS(
+				        FILTER(
+				            ALL(QuantumFile),
+				            QuantumFile[Currency Pair] = "USD/INR" &&
+				            UPPER(TRIM(QuantumFile[Currency])) = "INR"
+				        ),
+				        "Key",
+				            IF(
+				                ISBLANK(QuantumFile[Deal No]) ||
+				                ISBLANK(QuantumFile[Profit Risk Center]) || TRIM(QuantumFile[Profit Risk Center]) = "" ||
+				                ISBLANK(QuantumFile[MATURITY_Date]) || ISBLANK(QuantumFile[FV1&FV2]) ||
+				                ISBLANK(QuantumFile[contract_rate]),
+				                "",
+				                QuantumFile[Profit Risk Center] & "|" &
+				                FORMAT(QuantumFile[MATURITY_Date], "yyyymm") & "|" &
+				                FORMAT(QuantumFile[FV1&FV2], "0.000") & "|" &
+				                FORMAT(QuantumFile[contract_rate], "0.00000")
+				            ),
+				        "QRisk", QuantumFile[Profit Risk Center],
+				        "QDeal", IF(ISBLANK(QuantumFile[Deal No]), BLANK(), QuantumFile[Deal No] + 0),
+				        "QTrade", QuantumFile[Deal_Date],
+				        "QMaturity", QuantumFile[MATURITY_Date],
+				        "QAmount", QuantumFile[FV1&FV2],
+				        "QRate", QuantumFile[contract_rate]
+				    )
+				VAR AtlasGroups = GROUPBY(Atlas, [Key], "ACount", COUNTX(CURRENTGROUP(), 1))
+				VAR QuantumGroups = GROUPBY(Quantum, [Key], "QCount", COUNTX(CURRENTGROUP(), 1))
+				VAR CommonGroups = NATURALINNERJOIN(AtlasGroups, QuantumGroups)
+				VAR UniqueKeys =
+				    SELECTCOLUMNS(
+				        FILTER(CommonGroups, [Key] <> "" && [ACount] = 1 && [QCount] = 1),
+				        "Key", [Key]
+				    )
+				VAR Pairs = NATURALINNERJOIN(NATURALINNERJOIN(UniqueKeys, Atlas), Quantum)
+				VAR AtlasClass = NATURALLEFTOUTERJOIN(NATURALLEFTOUTERJOIN(Atlas, AtlasGroups), QuantumGroups)
+				VAR QuantumClass = NATURALLEFTOUTERJOIN(NATURALLEFTOUTERJOIN(Quantum, QuantumGroups), AtlasGroups)
+				VAR AtlasRemaining =
+				    FILTER(AtlasClass, [Key] = "" || [ACount] <> 1 || ISBLANK([QCount]) || [QCount] <> 1)
+				VAR QuantumRemaining =
+				    FILTER(QuantumClass, [Key] = "" || [QCount] <> 1 || ISBLANK([ACount]) || [ACount] <> 1)
+				RETURN
+				    UNION(
+				        SELECTCOLUMNS(
+				            Pairs,
+				            "Month", [AMonth],
+				            "Outcome", "Direct candidate",
+				            "Risk Center", [ARisk],
+				            "Atlas Company", [ACompany],
+				            "Atlas Department", [ADept],
+				            "Atlas Serial", [ASerial],
+				            "Atlas Unique", [AUnique],
+				            "Atlas Trade Date", [ATrade],
+				            "Atlas Prompt Month", [AMonth],
+				            "Atlas Expiry", [AExpiry],
+				            "Atlas Sett Date Raw", [ASett],
+				            "Atlas INR Signed", [AAmount],
+				            "Atlas Rate", [ARate],
+				            "Quantum Deal", [QDeal],
+				            "Quantum Trade Date", [QTrade],
+				            "Quantum Maturity", [QMaturity],
+				            "Quantum INR", [QAmount],
+				            "Quantum Rate", [QRate],
+				            "Trade Date Check", IF(ISBLANK([ATrade]) || ISBLANK([QTrade]), "Missing", IF([ATrade] = [QTrade], "Same", "Different")),
+				            "Comparison Key", [Key]
+				        ),
+				        SELECTCOLUMNS(
+				            AtlasRemaining,
+				            "Month", [AMonth],
+				            "Outcome", IF([Key] = "", "Atlas missing input", IF([ACount] > 1 || [QCount] > 1, "Atlas ambiguous key", "No Quantum candidate")),
+				            "Risk Center", [ARisk],
+				            "Atlas Company", [ACompany],
+				            "Atlas Department", [ADept],
+				            "Atlas Serial", [ASerial],
+				            "Atlas Unique", [AUnique],
+				            "Atlas Trade Date", [ATrade],
+				            "Atlas Prompt Month", [AMonth],
+				            "Atlas Expiry", [AExpiry],
+				            "Atlas Sett Date Raw", [ASett],
+				            "Atlas INR Signed", [AAmount],
+				            "Atlas Rate", [ARate],
+				            "Quantum Deal", BLANK(),
+				            "Quantum Trade Date", BLANK(),
+				            "Quantum Maturity", BLANK(),
+				            "Quantum INR", BLANK(),
+				            "Quantum Rate", BLANK(),
+				            "Trade Date Check", BLANK(),
+				            "Comparison Key", [Key]
+				        ),
+				        SELECTCOLUMNS(
+				            QuantumRemaining,
+				            "Month", IF(ISBLANK([QMaturity]), BLANK(), DATE(YEAR([QMaturity]), MONTH([QMaturity]), 1)),
+				            "Outcome", IF([Key] = "", "Quantum missing input", IF([QCount] > 1 || [ACount] > 1, "Quantum ambiguous key", "No Atlas candidate")),
+				            "Risk Center", [QRisk],
+				            "Atlas Company", BLANK(),
+				            "Atlas Department", BLANK(),
+				            "Atlas Serial", BLANK(),
+				            "Atlas Unique", BLANK(),
+				            "Atlas Trade Date", BLANK(),
+				            "Atlas Prompt Month", BLANK(),
+				            "Atlas Expiry", BLANK(),
+				            "Atlas Sett Date Raw", BLANK(),
+				            "Atlas INR Signed", BLANK(),
+				            "Atlas Rate", BLANK(),
+				            "Quantum Deal", [QDeal],
+				            "Quantum Trade Date", [QTrade],
+				            "Quantum Maturity", [QMaturity],
+				            "Quantum INR", [QAmount],
+				            "Quantum Rate", [QRate],
+				            "Trade Date Check", BLANK(),
+				            "Comparison Key", [Key]
+				        )
+				    )
+				
+				```
+

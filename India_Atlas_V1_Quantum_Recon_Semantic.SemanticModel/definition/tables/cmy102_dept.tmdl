@@ -73,6 +73,10 @@ table cmy102_dept
 
 		annotation SummarizationSetBy = Automatic
 
+	column CompanyDeptKey = IF ( ISBLANK ( cmy102_dept[Company] ) || ISBLANK ( cmy102_dept[cmy102_dept] ) || TRIM ( cmy102_dept[Company] ) = "" || TRIM ( cmy102_dept[cmy102_dept] ) = "", BLANK (), UPPER ( TRIM ( cmy102_dept[Company] ) ) & "|" & UPPER ( TRIM ( cmy102_dept[cmy102_dept] ) ) )
+		dataType: string
+		lineageTag: 55ae8e79-fc7a-4a3c-9e68-280a28881daf
+
 	partition cmy102_dept = m
 		mode: import
 		source = ```

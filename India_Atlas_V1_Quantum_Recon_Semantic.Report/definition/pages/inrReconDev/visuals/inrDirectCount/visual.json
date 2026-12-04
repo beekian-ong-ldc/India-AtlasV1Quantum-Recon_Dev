@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "inrDirectCount",
+  "position": {
+    "x": 25.188916876574307,
+    "y": 35.264483627204029,
+    "z": 1,
+    "height": 109.57178841309823,
+    "width": 198.99244332493703,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Reconciliation"
+                    }
+                  },
+                  "Property": "Direct INR candidates"
+                }
+              },
+              "queryRef": "INR Reconciliation.Direct INR candidates",
+              "nativeQueryRef": "Direct INR candidates"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Direct candidates - not approved matches'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

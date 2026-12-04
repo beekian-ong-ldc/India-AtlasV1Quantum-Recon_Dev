@@ -42,7 +42,7 @@ The following mapping was supplied by Arun on 16 April 2026. Confidence is **Med
 
 # 3. Current model fields
 
-**User-confirmed company/counterparty scope, 3 December 2026:** IS corresponds to `IN02-SUGAR`; the user supplied J3 as `IN02-FFS`. Both are now permitted by the source queries. This is a company-level scope mapping only, not validation of a department, risk center, trade identifier, sign or amount rule. See the [scope decision](./Guidebook_Business.md#2-scope-and-users). The loaded department lookup had no J3 rows before the expanded population was refreshed; do not assume J3 trades will have a populated risk center.
+**User-confirmed company/counterparty scope, 3 December 2026:** IS corresponds to `IN02-SUGAR`; the user supplied J3 as `IN02-FFS`. Both are now permitted by the source queries. This is a company-level scope mapping only, not validation of a department, risk center, trade identifier, sign or amount rule. See the [scope decision](./Guidebook_Business.md#2-scope-and-users). Nine J3 lookup rows were subsequently observed in the loaded model; see [validation](./Guidebook_Validation.md#16-department-and-risk-center-relationships---3-december-2026).
 
 The newer semantic model contains candidate Atlas fields including `Company`, `Trade Date`, `Buy/Sell`, `Lots`, `Instrument`, `Prompt Month`, `Dept`, `Ccy`, `Expiry Date`, and amounts. Its `QuantumFile` table contains candidate fields including `Deal No`, `SBOX`, `Entity`, `Instrument`, `BuySell`, `Currency Pair`, `Deal_Date`, `MATURITY_Date`, `Currency`, `FV1&FV2`, `contract_rate`, `Profit Risk Center`, and P&L values.
 
@@ -55,6 +55,8 @@ The newer semantic model contains candidate Atlas fields including `Company`, `T
 | Position | `Currency Pair`, `Currency`, `BuySell`, `FV1&FV2` | `Ccy`, `Buy/Sell`, `Lots`, `ConValue` | Candidate; validate grain, currency, sign and units |
 | Rate | `contract_rate` | `Price` | Candidate; validate rate basis and precision |
 | P&L | MTM, realized and YTD P&L fields | No verified equivalent | Investigative only; do not calculate differences without an agreed basis |
+
+**Development comparison key:** `allfut[Sign-adjusted Compound Key]` combines the existing risk center, exact expiry date, adjusted `ConValue` and `Price`, using three amount decimals and five rate decimals. It reverses `ConValue` for `S` and retains it for `B`; missing required inputs or unsupported directions produce a blank key for review. Compare with `QuantumFile[Compound key]` only as a candidate, not an approved trade match. The original Atlas key is unchanged. See [validation](./Guidebook_Validation.md#17-sign-adjusted-comparison-key---3-december-2026).
 
 **Confirmed workbook example, not an Atlas match:** the [internal FX workbook](../Internal%20FX%20File%2016%20OCT.%202026.xlsx), `Internal FX MYR USD` row 82, lists Quantum booking `10020413`. The [September P&L workbook](../PF%20wise%20-YTD%20PNL%20Data%20-%20SEP%2726.xlsx), `One PNL Report` rows 136-137, has MYR and USD legs for that deal, with matching trade date, maturity and contract rate. The example uses corporate risk center `3170002300`, not a confirmed in-scope India platform. It supports a candidate workbook-to-workbook booking link, not full source equivalence or an Atlas match.
 
