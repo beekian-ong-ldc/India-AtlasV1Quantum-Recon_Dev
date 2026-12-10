@@ -1,30 +1,46 @@
-/// Development only: unique one-leg INR candidates and unmatched or ambiguous source rows; not an approved finance control.
+/// Development v0.2.0: tiered Atlas V1-Quantum USD/INR trade match from maturity Jan 2026 (same centre, month, trade date, rate; 1 USD-equivalent tolerance); not an approved finance control.
 table 'INR Reconciliation'
 	lineageTag: 1084d1b0-af50-4844-8959-c2f57d7dcc6d
-
-	/// Development one-to-one candidates; not finance-approved matches.
-	measure 'Direct INR candidates' = COALESCE(CALCULATE(COUNTROWS('INR Reconciliation'), 'INR Reconciliation'[Outcome] = "Direct candidate"), 0)
-		formatString: 0
-		lineageTag: 4a3189ab-5f50-4e6e-8017-11dabbe1a295
-
-	/// Atlas records without a direct Quantum candidate; includes any conversion-review candidates.
-	measure 'No Quantum direct candidate' = COALESCE(CALCULATE(COUNTROWS('INR Reconciliation'), 'INR Reconciliation'[Outcome] = "No Quantum candidate"), 0)
-		formatString: 0
-		lineageTag: 3b8fa9b2-f1e6-419c-96eb-3b2726686812
-
-	/// Quantum INR legs without a direct Atlas candidate; not confirmed missing trades.
-	measure 'No Atlas direct candidate' = COALESCE(CALCULATE(COUNTROWS('INR Reconciliation'), 'INR Reconciliation'[Outcome] = "No Atlas candidate"), 0)
-		formatString: 0
-		lineageTag: e35b7e17-d441-4249-b549-2ef7ac215aa4
-
-	measure 'Ambiguous or missing inputs' = COALESCE(CALCULATE(COUNTROWS('INR Reconciliation'), 'INR Reconciliation'[Outcome] IN {"Atlas ambiguous key", "Quantum ambiguous key", "Atlas missing input", "Quantum missing input"}), 0)
-		formatString: 0
-		lineageTag: 69c1c6ab-e9bd-4b9e-8b50-063bd793bf06
 
 	/// Count of source-result rows represented by the displayed detail grouping.
 	measure 'Detail rows' = COUNTROWS('INR Reconciliation')
 		formatString: 0
 		lineageTag: dbf0faf2-b6be-439c-a392-84877beb708a
+
+	/// One Atlas row paired to one Quantum INR leg (tiers 1-2).
+	measure 'Matched pairs' = COALESCE(CALCULATE(COUNTROWS('INR Reconciliation'), 'INR Reconciliation'[Outcome] IN {"Matched", "Matched with comment"}), 0)
+		formatString: #,##0
+		lineageTag: c40dc59e-abb8-4429-bd63-d3952f7829ff
+
+	/// Pairs with a rounding, maturity-date or flow-type comment.
+	measure 'Matched with comment pairs' = COALESCE(CALCULATE(COUNTROWS('INR Reconciliation'), 'INR Reconciliation'[Outcome] IN {"Matched with comment"}), 0)
+		formatString: #,##0
+		lineageTag: d5ac5eb6-fbd3-43ef-a1f8-230fd2abb15c
+
+	/// Atlas and Quantum source rows whose sums agree within 1 USD equivalent at the same centre, month, trade date and rate.
+	measure 'Aggregated match rows' = COALESCE(CALCULATE(COUNTROWS('INR Reconciliation'), 'INR Reconciliation'[Outcome] IN {"Aggregated match"}), 0)
+		formatString: #,##0
+		lineageTag: 4679cf89-3796-4df4-a71b-fce7d21b7522
+
+	/// Not matched: a counterpart exists with a different trade date.
+	measure 'Trade date difference rows' = COALESCE(CALCULATE(COUNTROWS('INR Reconciliation'), 'INR Reconciliation'[Outcome] IN {"Trade date difference"}), 0)
+		formatString: #,##0
+		lineageTag: 50d11b81-11da-447a-a0d5-0fdad5d30a49
+
+	/// Unmatched Atlas sweep or month-end close-out rows; treatment awaiting SME.
+	measure 'Awaiting SME rows' = COALESCE(CALCULATE(COUNTROWS('INR Reconciliation'), 'INR Reconciliation'[Outcome] IN {"Awaiting SME"}), 0)
+		formatString: #,##0
+		lineageTag: 32f9ebc5-4d25-4d4a-85fa-5426a1919bd5
+
+	/// Atlas rows with no Quantum counterpart under the development rules.
+	measure 'Atlas only rows' = COALESCE(CALCULATE(COUNTROWS('INR Reconciliation'), 'INR Reconciliation'[Outcome] IN {"Atlas only"}), 0)
+		formatString: #,##0
+		lineageTag: 5fa55955-ab65-436c-9d14-60a2db017c2a
+
+	/// Quantum INR legs with no Atlas counterpart under the development rules.
+	measure 'Quantum only rows' = COALESCE(CALCULATE(COUNTROWS('INR Reconciliation'), 'INR Reconciliation'[Outcome] IN {"Quantum only"}), 0)
+		formatString: #,##0
+		lineageTag: 978f66ee-ebd8-4046-8762-9cada21b2baa
 
 	column Month
 		lineageTag: 9502128c-6766-431a-879a-e96cb63946e8
@@ -192,6 +208,11 @@ table 'INR Reconciliation'
 		lineageTag: 62b72aa8-6488-4591-a66b-948ac10a9200
 		summarizeBy: none
 
+		variation Variation
+			isDefault
+			relationship: 89e3fb10-5c4b-4864-8b16-88035600bff3
+			defaultHierarchy: LocalDateTable_417f529e-cf77-4d7f-9de0-ad879df4b8af.'Date Hierarchy'
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Atlas Expiry Display' = 'INR Reconciliation'[Atlas Expiry]
@@ -199,6 +220,11 @@ table 'INR Reconciliation'
 		formatString: yyyy-MM-dd
 		lineageTag: 3089d6af-6abf-4c94-98d3-c61c1e59730e
 		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: ada58522-ab6f-4954-be26-d9f466fb5117
+			defaultHierarchy: LocalDateTable_607d03d1-ee4b-4a60-8ddc-1158944fb0a4.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -208,6 +234,11 @@ table 'INR Reconciliation'
 		lineageTag: 79dc13a9-b4f5-4381-a982-40ad1ed78b8d
 		summarizeBy: none
 
+		variation Variation
+			isDefault
+			relationship: 724d6023-f8d4-473a-a608-c3116a316767
+			defaultHierarchy: LocalDateTable_25eef752-92e5-467b-aab5-5146fd0c31e5.'Date Hierarchy'
+
 		annotation SummarizationSetBy = Automatic
 
 	column 'Quantum Trade Date Display' = 'INR Reconciliation'[Quantum Trade Date]
@@ -215,6 +246,11 @@ table 'INR Reconciliation'
 		formatString: yyyy-MM-dd
 		lineageTag: 87826f18-1ce7-430d-81cb-3985e4ff7395
 		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 4195f944-bed4-441e-8a5d-74a6998cf38a
+			defaultHierarchy: LocalDateTable_6d9681a2-d0c1-4752-bbba-81b509a20356.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -224,100 +260,316 @@ table 'INR Reconciliation'
 		lineageTag: 63663b7e-ccda-4eee-a163-7cb11d465e64
 		summarizeBy: none
 
+		variation Variation
+			isDefault
+			relationship: 26a74596-0d4c-440f-a1d9-72b9a7170afe
+			defaultHierarchy: LocalDateTable_436e86cf-1bf6-48f5-9746-1aff5edf4e5b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Match Tier'
+		lineageTag: 6335862d-4ad2-4dc8-a048-04f2d1d7cc19
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Match Tier]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comment
+		lineageTag: 84225f81-2068-46d5-843a-8b84094bdc0c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Comment]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Flow Type'
+		lineageTag: df023a4b-8212-4604-8a96-25e72ef18e36
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Flow Type]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Instrument'
+		lineageTag: aa9ee838-618e-42ae-802a-2620db3e8190
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Atlas Instrument]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Memo'
+		lineageTag: 8885bf0c-d701-4570-baab-326fe78647bc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Atlas Memo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'INR Difference'
+		lineageTag: b67c2649-80b7-4f1d-abc0-952e34672158
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [INR Difference]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Development: Atlas rate truncated to 2 decimal places; original source precision is not established.
+	column 'Atlas Rate 2dp' = IF(ISBLANK('INR Reconciliation'[Atlas Rate]), BLANK(), TRUNC('INR Reconciliation'[Atlas Rate], 2))
+		dataType: double
+		formatString: 0.00
+		lineageTag: 9d30e504-4e98-411c-8a1e-c521204bf470
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Development: Atlas rate truncated to 3 decimal places; original source precision is not established.
+	column 'Atlas Rate 3dp' = IF(ISBLANK('INR Reconciliation'[Atlas Rate]), BLANK(), TRUNC('INR Reconciliation'[Atlas Rate], 3))
+		dataType: double
+		formatString: 0.000
+		lineageTag: 47f69073-68f5-4196-ac71-bd0abe98fd1a
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Development: Atlas rate truncated to 4 decimal places; original source precision is not established.
+	column 'Atlas Rate 4dp' = IF(ISBLANK('INR Reconciliation'[Atlas Rate]), BLANK(), TRUNC('INR Reconciliation'[Atlas Rate], 4))
+		dataType: double
+		formatString: 0.0000
+		lineageTag: b767f11c-175c-4c1c-922e-8b2e7d206b90
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Development: Quantum rate truncated to 2 decimal places; original source precision is not established.
+	column 'Quantum Rate 2dp' = IF(ISBLANK('INR Reconciliation'[Quantum Rate]), BLANK(), TRUNC('INR Reconciliation'[Quantum Rate], 2))
+		dataType: double
+		formatString: 0.00
+		lineageTag: 88a05665-e281-4431-bd00-c1298208a0db
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Development: Quantum rate truncated to 3 decimal places; original source precision is not established.
+	column 'Quantum Rate 3dp' = IF(ISBLANK('INR Reconciliation'[Quantum Rate]), BLANK(), TRUNC('INR Reconciliation'[Quantum Rate], 3))
+		dataType: double
+		formatString: 0.000
+		lineageTag: 97680cb1-a214-4383-af73-09f1f35257c9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Development: Quantum rate truncated to 4 decimal places; original source precision is not established.
+	column 'Quantum Rate 4dp' = IF(ISBLANK('INR Reconciliation'[Quantum Rate]), BLANK(), TRUNC('INR Reconciliation'[Quantum Rate], 4))
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 66284851-e7f0-48fe-b6a3-99724661a688
+		summarizeBy: sum
+
 		annotation SummarizationSetBy = Automatic
 
 	partition 'INR Reconciliation' = calculated
 		mode: import
 		source = ```
-				VAR Atlas =
+				VAR StartDate = DATE(2026, 1, 1)
+				VAR AtlasBase =
 				    SELECTCOLUMNS(
 				        FILTER(
 				            ALL(allfut),
 				            allfut[Instrument] IN {"NSEFX", "SWPINTPL"} &&
-				            UPPER(TRIM(allfut[Ccy])) = "INR"
+				            UPPER(TRIM(allfut[Ccy])) = "INR" &&
+				            allfut[Prompt Month] >= StartDate
 				        ),
-				        "Key",
-				            VAR Direction = UPPER(TRIM(allfut[Buy/Sell]))
-				            RETURN
-				                IF(
-				                    ISBLANK(allfut[Profit/Risk Center]) || TRIM(allfut[Profit/Risk Center]) = "" ||
-				                    ISBLANK(allfut[Prompt Month]) || ISBLANK(allfut[ConValue]) ||
-				                    ISBLANK(allfut[Price]) || NOT Direction IN {"B", "S"},
-				                    "",
-				                    allfut[Profit/Risk Center] & "|" &
-				                    FORMAT(allfut[Prompt Month], "yyyymm") & "|" &
-				                    FORMAT(IF(Direction = "S", -allfut[ConValue], allfut[ConValue]), "0.000") & "|" &
-				                    FORMAT(allfut[Price], "0.00000")
-				                ),
+				        "AId", FORMAT(allfut[Serial No.], "0") & "/" & FORMAT(allfut[Unique], "0"),
+				        "ARisk", allfut[Profit/Risk Center],
 				        "ACompany", allfut[Company],
 				        "ADept", allfut[Dept],
-				        "ARisk", allfut[Profit/Risk Center],
 				        "ASerial", allfut[Serial No.],
 				        "AUnique", allfut[Unique],
 				        "ATrade", allfut[Trade Date],
-				        "AMonth", allfut[Prompt Month],
+				        "AMonth", DATE(YEAR(allfut[Prompt Month]), MONTH(allfut[Prompt Month]), 1),
 				        "AExpiry", allfut[Expiry Date],
 				        "ASett", allfut[Sett Date],
+				        "AInstrument", allfut[Instrument],
+				        "AMemo", allfut[Memo],
 				        "AAmount",
-				            IF(
-				                ISBLANK(allfut[ConValue]) || NOT UPPER(TRIM(allfut[Buy/Sell])) IN {"B", "S"},
-				                BLANK(),
-				                IF(UPPER(TRIM(allfut[Buy/Sell])) = "S", -allfut[ConValue], allfut[ConValue])
-				            ),
+				            SWITCH(UPPER(TRIM(allfut[Buy/Sell])), "S", -allfut[ConValue], "B", allfut[ConValue], BLANK()),
 				        "ARate", allfut[Price]
 				    )
-				VAR Quantum =
+				VAR Atlas =
+				    ADDCOLUMNS(
+				        AtlasBase,
+				        "AFlow",
+				            -- Memo spellings vary (e.g. "Inter-Plateform", "cloased"), so match on normalised fragments.
+				            VAR m = LOWER(SUBSTITUTE(SUBSTITUTE([AMemo], " ", ""), "-", ""))
+				            RETURN
+				                SWITCH(
+				                    TRUE(),
+				                    CONTAINSSTRING(m, "interplat"), "Inter-platform transfer",
+				                    CONTAINSSTRING(m, "clos") || CONTAINSSTRING(m, "cloas") || CONTAINSSTRING(m, "cancel"), "Month-end close-out",
+				                    CONTAINSSTRING(m, "swe"), "Sweep",
+				                    CONTAINSSTRING(m, "roll"), "Rollover",
+				                    [AInstrument] = "SWPINTPL", "Sweep",
+				                    "Trade"
+				                ),
+				        "AK2",
+				            IF(
+				                ISBLANK([ARisk]) || TRIM([ARisk]) = "" || ISBLANK([ATrade]) || ISBLANK([ARate]) || ISBLANK([AAmount]),
+				                "",
+				                [ARisk] & "|" & FORMAT([AMonth], "yyyymm") & "|" & FORMAT([ATrade], "yyyymmdd") & "|" & FORMAT(ROUND([ARate], 4), "0.0000")
+				            )
+				    )
+				VAR QuantumBase =
 				    SELECTCOLUMNS(
 				        FILTER(
 				            ALL(QuantumFile),
 				            QuantumFile[Currency Pair] = "USD/INR" &&
-				            UPPER(TRIM(QuantumFile[Currency])) = "INR"
+				            UPPER(TRIM(QuantumFile[Currency])) = "INR" &&
+				            QuantumFile[MATURITY_Date] >= StartDate
 				        ),
-				        "Key",
-				            IF(
-				                ISBLANK(QuantumFile[Deal No]) ||
-				                ISBLANK(QuantumFile[Profit Risk Center]) || TRIM(QuantumFile[Profit Risk Center]) = "" ||
-				                ISBLANK(QuantumFile[MATURITY_Date]) || ISBLANK(QuantumFile[FV1&FV2]) ||
-				                ISBLANK(QuantumFile[contract_rate]),
-				                "",
-				                QuantumFile[Profit Risk Center] & "|" &
-				                FORMAT(QuantumFile[MATURITY_Date], "yyyymm") & "|" &
-				                FORMAT(QuantumFile[FV1&FV2], "0.000") & "|" &
-				                FORMAT(QuantumFile[contract_rate], "0.00000")
-				            ),
+				        "QId", FORMAT(QuantumFile[Deal No], "0"),
 				        "QRisk", QuantumFile[Profit Risk Center],
-				        "QDeal", IF(ISBLANK(QuantumFile[Deal No]), BLANK(), QuantumFile[Deal No] + 0),
+				        "QDeal", QuantumFile[Deal No] + 0,
 				        "QTrade", QuantumFile[Deal_Date],
 				        "QMaturity", QuantumFile[MATURITY_Date],
+				        "QMonth", DATE(YEAR(QuantumFile[MATURITY_Date]), MONTH(QuantumFile[MATURITY_Date]), 1),
 				        "QAmount", QuantumFile[FV1&FV2],
 				        "QRate", QuantumFile[contract_rate]
 				    )
-				VAR AtlasGroups = GROUPBY(Atlas, [Key], "ACount", COUNTX(CURRENTGROUP(), 1))
-				VAR QuantumGroups = GROUPBY(Quantum, [Key], "QCount", COUNTX(CURRENTGROUP(), 1))
-				VAR CommonGroups = NATURALINNERJOIN(AtlasGroups, QuantumGroups)
-				VAR UniqueKeys =
-				    SELECTCOLUMNS(
-				        FILTER(CommonGroups, [Key] <> "" && [ACount] = 1 && [QCount] = 1),
-				        "Key", [Key]
+				VAR Quantum =
+				    ADDCOLUMNS(
+				        QuantumBase,
+				        "QK2",
+				            IF(
+				                ISBLANK([QRisk]) || TRIM([QRisk]) = "" || ISBLANK([QTrade]) || ISBLANK([QRate]) || ISBLANK([QAmount]),
+				                "",
+				                [QRisk] & "|" & FORMAT([QMonth], "yyyymm") & "|" & FORMAT([QTrade], "yyyymmdd") & "|" & FORMAT(ROUND([QRate], 4), "0.0000")
+				            )
 				    )
-				VAR Pairs = NATURALINNERJOIN(NATURALINNERJOIN(UniqueKeys, Atlas), Quantum)
-				VAR AtlasClass = NATURALLEFTOUTERJOIN(NATURALLEFTOUTERJOIN(Atlas, AtlasGroups), QuantumGroups)
-				VAR QuantumClass = NATURALLEFTOUTERJOIN(NATURALLEFTOUTERJOIN(Quantum, QuantumGroups), AtlasGroups)
-				VAR AtlasRemaining =
-				    FILTER(AtlasClass, [Key] = "" || [ACount] <> 1 || ISBLANK([QCount]) || [QCount] <> 1)
-				VAR QuantumRemaining =
-				    FILTER(QuantumClass, [Key] = "" || [QCount] <> 1 || ISBLANK([ACount]) || [ACount] <> 1)
+				-- Tier 1: exact amount; duplicates paired by ordinal within the key.
+				VAR A1 =
+				    ADDCOLUMNS(
+				        FILTER(Atlas, [AK2] <> ""),
+				        "J1",
+				            VAR k = [AK2] VAR amt = ROUND([AAmount], 2) VAR thisId = [AId]
+				            RETURN k & "|" & FORMAT(amt, "0.00") & "#" &
+				                COUNTROWS(FILTER(Atlas, [AK2] = k && ROUND([AAmount], 2) = amt && [AId] <= thisId))
+				    )
+				VAR Q1 =
+				    ADDCOLUMNS(
+				        FILTER(Quantum, [QK2] <> ""),
+				        "J1",
+				            VAR k = [QK2] VAR amt = ROUND([QAmount], 2) VAR thisId = [QDeal]
+				            RETURN k & "|" & FORMAT(amt, "0.00") & "#" &
+				                COUNTROWS(FILTER(Quantum, [QK2] = k && ROUND([QAmount], 2) = amt && [QDeal] <= thisId))
+				    )
+				VAR Pairs1 = NATURALINNERJOIN(A1, Q1)
+				VAR AIds1 = SELECTCOLUMNS(Pairs1, "x", [AId])
+				VAR QIds1 = SELECTCOLUMNS(Pairs1, "x", [QId])
+				VAR ARem1 = FILTER(Atlas, NOT [AId] IN AIds1)
+				VAR QRem1 = FILTER(Quantum, NOT [QId] IN QIds1)
+				-- Tier 2: same key and sign, amount within 1 USD equivalent (the rate in INR); mutual nearest pairing.
+				VAR A2 =
+				    ADDCOLUMNS(
+				        FILTER(ARem1, [AK2] <> ""),
+				        "J2",
+				            VAR k = [AK2] VAR amt = [AAmount] VAR tol = [ARate]
+				            VAR c = FILTER(QRem1, [QK2] = k && SIGN([QAmount]) = SIGN(amt) && ABS([QAmount] - amt) <= tol)
+				            RETURN [AId] & "#" & CONCATENATEX(TOPN(1, c, ABS([QAmount] - amt), ASC, [QDeal], ASC), [QId])
+				    )
+				VAR Q2 =
+				    ADDCOLUMNS(
+				        FILTER(QRem1, [QK2] <> ""),
+				        "J2",
+				            VAR k = [QK2] VAR amt = [QAmount] VAR tol = [QRate]
+				            VAR c = FILTER(ARem1, [AK2] = k && SIGN([AAmount]) = SIGN(amt) && ABS([AAmount] - amt) <= tol)
+				            RETURN CONCATENATEX(TOPN(1, c, ABS([AAmount] - amt), ASC, [AId], ASC), [AId]) & "#" & [QId]
+				    )
+				VAR Pairs2 = NATURALINNERJOIN(SELECTCOLUMNS(A2, "J2", [J2], "PA", [AId]), SELECTCOLUMNS(Q2, "J2", [J2], "PQ", [QId]))
+				VAR AIds2 = SELECTCOLUMNS(Pairs2, "x", [PA])
+				VAR QIds2 = SELECTCOLUMNS(Pairs2, "x", [PQ])
+				VAR ARem2 = FILTER(ARem1, NOT [AId] IN AIds2)
+				VAR QRem2 = FILTER(QRem1, NOT [QId] IN QIds2)
+				-- Tier 3: sums at the same centre, month, trade date and rate agree within 1 USD equivalent.
+				VAR AGroups = GROUPBY(FILTER(ARem2, [AK2] <> ""), [AK2], "ASum", SUMX(CURRENTGROUP(), [AAmount]), "ATol", MAXX(CURRENTGROUP(), [ARate]))
+				VAR QGroups = GROUPBY(FILTER(QRem2, [QK2] <> ""), [QK2], "QSum", SUMX(CURRENTGROUP(), [QAmount]))
+				VAR AggKeys =
+				    SELECTCOLUMNS(
+				        FILTER(
+				            NATURALINNERJOIN(
+				                SELECTCOLUMNS(AGroups, "GK", [AK2], "ASum", [ASum], "ATol", [ATol]),
+				                SELECTCOLUMNS(QGroups, "GK", [QK2], "QSum", [QSum])
+				            ),
+				            ABS([ASum] - [QSum]) <= [ATol]
+				        ),
+				        "x", [GK]
+				    )
+				VAR ARem3 = FILTER(ARem2, NOT [AK2] IN AggKeys)
+				VAR QRem3 = FILTER(QRem2, NOT [QK2] IN AggKeys)
+				-- Tier 4 (not a match): same centre, month, rate and amount within 1 USD equivalent but a different trade date.
+				VAR AOut =
+				    ADDCOLUMNS(
+				        ARem2,
+				        "IsAgg", [AK2] IN AggKeys,
+				        "TDNote",
+				            IF(
+				                [AK2] IN AggKeys || [AK2] = "",
+				                BLANK(),
+				                VAR r = [ARisk] VAR mo = [AMonth] VAR rt = ROUND([ARate], 4) VAR amt = [AAmount] VAR td = [ATrade]
+				                VAR c = FILTER(QRem3, [QRisk] = r && [QMonth] = mo && ROUND([QRate], 4) = rt && ABS([QAmount] - amt) <= [QRate] && [QTrade] <> td)
+				                RETURN CONCATENATEX(TOPN(1, c, ABS([QAmount] - amt), ASC, [QDeal], ASC), "Quantum deal " & [QId] & " traded " & FORMAT([QTrade], "yyyy-mm-dd"))
+				            )
+				    )
+				VAR QOut =
+				    ADDCOLUMNS(
+				        QRem2,
+				        "IsAgg", [QK2] IN AggKeys,
+				        "TDNote",
+				            IF(
+				                [QK2] IN AggKeys || [QK2] = "",
+				                BLANK(),
+				                VAR r = [QRisk] VAR mo = [QMonth] VAR rt = ROUND([QRate], 4) VAR amt = [QAmount] VAR td = [QTrade]
+				                VAR c = FILTER(ARem3, [ARisk] = r && [AMonth] = mo && ROUND([ARate], 4) = rt && ABS([AAmount] - amt) <= [ARate] && [ATrade] <> td)
+				                RETURN CONCATENATEX(TOPN(1, c, ABS([AAmount] - amt), ASC, [AId], ASC), "Atlas " & [AId] & " traded " & FORMAT([ATrade], "yyyy-mm-dd"))
+				            )
+				    )
+				VAR AllPairs =
+				    UNION(
+				        SELECTCOLUMNS(Pairs1, "PAId", [AId], "PQId", [QId], "PTier", "1 Exact"),
+				        SELECTCOLUMNS(Pairs2, "PAId", [PA], "PQId", [PQ], "PTier", "2 Rounding")
+				    )
+				VAR PairRows =
+				    NATURALINNERJOIN(
+				        NATURALINNERJOIN(SELECTCOLUMNS(AllPairs, "AId", [PAId], "QId", [PQId], "PTier", [PTier]), Atlas),
+				        Quantum
+				    )
 				RETURN
 				    UNION(
 				        SELECTCOLUMNS(
-				            Pairs,
+				            PairRows,
 				            "Month", [AMonth],
-				            "Outcome", "Direct candidate",
+				            "Outcome",
+				                IF(
+				                    [PTier] = "1 Exact" && [AExpiry] = [QMaturity] && NOT [AFlow] IN {"Inter-platform transfer", "Sweep", "Month-end close-out"},
+				                    "Matched",
+				                    "Matched with comment"
+				                ),
+				            "Match Tier", [PTier],
+				            "Comment",
+				                VAR c =
+				                    IF([PTier] = "2 Rounding", "; INR rounding difference " & FORMAT([AAmount] - [QAmount], "0.00")) &
+				                    IF([AExpiry] <> [QMaturity], "; Maturity date difference (Atlas " & FORMAT([AExpiry], "yyyy-mm-dd") & ", Quantum " & FORMAT([QMaturity], "yyyy-mm-dd") & ")") &
+				                    IF([AFlow] IN {"Inter-platform transfer", "Sweep", "Month-end close-out"}, "; " & [AFlow])
+				                RETURN MID(c, 3, 500),
+				            "Flow Type", [AFlow],
 				            "Risk Center", [ARisk],
 				            "Atlas Company", [ACompany],
 				            "Atlas Department", [ADept],
 				            "Atlas Serial", [ASerial],
 				            "Atlas Unique", [AUnique],
+				            "Atlas Instrument", [AInstrument],
+				            "Atlas Memo", [AMemo],
 				            "Atlas Trade Date", [ATrade],
 				            "Atlas Prompt Month", [AMonth],
 				            "Atlas Expiry", [AExpiry],
@@ -329,18 +581,36 @@ table 'INR Reconciliation'
 				            "Quantum Maturity", [QMaturity],
 				            "Quantum INR", [QAmount],
 				            "Quantum Rate", [QRate],
-				            "Trade Date Check", IF(ISBLANK([ATrade]) || ISBLANK([QTrade]), "Missing", IF([ATrade] = [QTrade], "Same", "Different")),
-				            "Comparison Key", [Key]
+				            "INR Difference", [AAmount] - [QAmount],
+				            "Trade Date Check", "Same",
+				            "Comparison Key", [AK2]
 				        ),
 				        SELECTCOLUMNS(
-				            AtlasRemaining,
+				            AOut,
 				            "Month", [AMonth],
-				            "Outcome", IF([Key] = "", "Atlas missing input", IF([ACount] > 1 || [QCount] > 1, "Atlas ambiguous key", "No Quantum candidate")),
+				            "Outcome",
+				                SWITCH(
+				                    TRUE(),
+				                    [IsAgg], "Aggregated match",
+				                    NOT ISBLANK([TDNote]), "Trade date difference",
+				                    [AFlow] IN {"Sweep", "Month-end close-out"}, "Awaiting SME",
+				                    "Atlas only"
+				                ),
+				            "Match Tier", IF([IsAgg], "3 Aggregated"),
+				            "Comment",
+				                VAR c =
+				                    IF([AK2] = "", "; Missing input") &
+				                    IF(NOT ISBLANK([TDNote]), "; Trade date differs: " & [TDNote]) &
+				                    IF([AFlow] IN {"Inter-platform transfer", "Sweep", "Month-end close-out"}, "; " & [AFlow])
+				                RETURN MID(c, 3, 500),
+				            "Flow Type", [AFlow],
 				            "Risk Center", [ARisk],
 				            "Atlas Company", [ACompany],
 				            "Atlas Department", [ADept],
 				            "Atlas Serial", [ASerial],
 				            "Atlas Unique", [AUnique],
+				            "Atlas Instrument", [AInstrument],
+				            "Atlas Memo", [AMemo],
 				            "Atlas Trade Date", [ATrade],
 				            "Atlas Prompt Month", [AMonth],
 				            "Atlas Expiry", [AExpiry],
@@ -352,18 +622,34 @@ table 'INR Reconciliation'
 				            "Quantum Maturity", BLANK(),
 				            "Quantum INR", BLANK(),
 				            "Quantum Rate", BLANK(),
-				            "Trade Date Check", BLANK(),
-				            "Comparison Key", [Key]
+				            "INR Difference", BLANK(),
+				            "Trade Date Check", IF(NOT ISBLANK([TDNote]), "Different"),
+				            "Comparison Key", [AK2]
 				        ),
 				        SELECTCOLUMNS(
-				            QuantumRemaining,
-				            "Month", IF(ISBLANK([QMaturity]), BLANK(), DATE(YEAR([QMaturity]), MONTH([QMaturity]), 1)),
-				            "Outcome", IF([Key] = "", "Quantum missing input", IF([QCount] > 1 || [ACount] > 1, "Quantum ambiguous key", "No Atlas candidate")),
+				            QOut,
+				            "Month", [QMonth],
+				            "Outcome",
+				                SWITCH(
+				                    TRUE(),
+				                    [IsAgg], "Aggregated match",
+				                    NOT ISBLANK([TDNote]), "Trade date difference",
+				                    "Quantum only"
+				                ),
+				            "Match Tier", IF([IsAgg], "3 Aggregated"),
+				            "Comment",
+				                VAR c =
+				                    IF([QK2] = "", "; Missing input") &
+				                    IF(NOT ISBLANK([TDNote]), "; Trade date differs: " & [TDNote])
+				                RETURN MID(c, 3, 500),
+				            "Flow Type", "Quantum deal",
 				            "Risk Center", [QRisk],
 				            "Atlas Company", BLANK(),
 				            "Atlas Department", BLANK(),
 				            "Atlas Serial", BLANK(),
 				            "Atlas Unique", BLANK(),
+				            "Atlas Instrument", BLANK(),
+				            "Atlas Memo", BLANK(),
 				            "Atlas Trade Date", BLANK(),
 				            "Atlas Prompt Month", BLANK(),
 				            "Atlas Expiry", BLANK(),
@@ -375,8 +661,9 @@ table 'INR Reconciliation'
 				            "Quantum Maturity", [QMaturity],
 				            "Quantum INR", [QAmount],
 				            "Quantum Rate", [QRate],
-				            "Trade Date Check", BLANK(),
-				            "Comparison Key", [Key]
+				            "INR Difference", BLANK(),
+				            "Trade Date Check", IF(NOT ISBLANK([TDNote]), "Different"),
+				            "Comparison Key", [QK2]
 				        )
 				    )
 				

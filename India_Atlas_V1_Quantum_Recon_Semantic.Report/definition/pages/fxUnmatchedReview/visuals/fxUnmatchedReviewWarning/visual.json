@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "fxUnmatchedReviewWarning",
+  "position": {
+    "x": 24,
+    "y": 60,
+    "z": 1,
+    "height": 34,
+    "width": 1752,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "DEVELOPMENT ONLY | No unique eligible match. Suggestions are not matches and may cross risk centres. Quantum top / Atlas bottom; tables do not cross-filter.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#18344D"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

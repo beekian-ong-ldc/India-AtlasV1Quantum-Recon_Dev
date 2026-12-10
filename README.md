@@ -10,6 +10,8 @@
 
 Development project for the India Atlas V1-Quantum FX reconciliation. Source equivalence, matching rules and production acceptance remain unresolved.
 
+The original `FX trade reconciliation` page is retained. `FX matched comparison` groups existing paired candidates for side-by-side review; `FX unmatched review` shows Quantum above Atlas with shared filters and optional counterpart suggestions. See the [controller page design](./docs/Guidebook_Design.md#24-controller-comparison-pages---10-december-2026).
+
 # 2. Project contents
 
 - [Guidebook hub](./docs/India_Atlas_V1_Quantum_FX_Recon_Guidebook.md)
@@ -21,7 +23,7 @@ Development project for the India Atlas V1-Quantum FX reconciliation. Source equ
 | Property | Value |
 | --- | --- |
 | Model name | `India_Atlas_V1_Quantum_Recon_Semantic` |
-| Model version | `0.1.0` |
+| Model version | `0.3.0` |
 | Trace note | Use developer_note to identify the model name and version; verify the tested release before deployment. |
 
-These values match the non-loaded `developer_note` Power Query expression. Version `0.1.0` was provided by the user; it is not evidence that the report has been tested or approved.
+These values match the non-loaded `developer_note` Power Query expression. Version `0.3.0` is a development snapshot with a separate multi-currency trade-candidate view; the legacy P&L is not a validated settlement control. The user set the version; it is not production approval. See [Design](./docs/Guidebook_Design.md) and [Validation](./docs/Guidebook_Validation.md) for implemented scope and limits.

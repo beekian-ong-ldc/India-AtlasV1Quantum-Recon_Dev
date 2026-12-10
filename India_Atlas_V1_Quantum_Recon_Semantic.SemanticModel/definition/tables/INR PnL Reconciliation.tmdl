@@ -1,0 +1,128 @@
+/// Development v0.2.0: realised INR P&L by profit/risk centre and maturity month. Atlas = NSEFX INR flows; Quantum = USD/INR INR legs (SharePoint daily file, derived, no CTS exclusion). Residual is P&L only when Position Status is Closed.
+table 'INR PnL Reconciliation'
+	lineageTag: 3eb19a02-d848-474a-9ec6-95b17bab9cba
+
+	/// Sum of Atlas NSEFX INR flows.
+	measure 'Atlas P&L INR' = SUM('INR PnL Reconciliation'[Atlas Realised INR])
+		formatString: #,##0;-#,##0;0
+		lineageTag: 6ec5f94f-22f5-4361-ab6b-6fb6b1e2d943
+
+	/// Sum of Quantum USD/INR INR legs (derived from the SharePoint daily file).
+	measure 'Quantum P&L INR' = SUM('INR PnL Reconciliation'[Quantum Realised INR])
+		formatString: #,##0;-#,##0;0
+		lineageTag: cb2ee769-5d93-466c-9acf-7a04895cad0e
+
+	/// Atlas minus Quantum.
+	measure 'P&L Residual INR' = SUM('INR PnL Reconciliation'[Residual INR])
+		formatString: #,##0;-#,##0;0
+		lineageTag: 937c061d-d482-4ab0-a59d-986b9c8320bd
+
+	/// Inter-platform transfer USD x (month-end cancellation rate - transfer rate).
+	measure 'Explained Inter-platform INR' = SUM('INR PnL Reconciliation'[Inter-platform Effect INR])
+		formatString: #,##0;-#,##0;0
+		lineageTag: 52550ff7-444a-465f-96f0-2f1b0e8f1568
+
+	/// Residual after the inter-platform effect; meaningful only for Closed months.
+	measure 'Unexplained P&L INR' = SUM('INR PnL Reconciliation'[Unexplained INR])
+		formatString: #,##0;-#,##0;0
+		lineageTag: 67b7bcd0-4965-4371-a519-dc4158f30371
+
+	column Month
+		lineageTag: 34431a26-8ced-4b58-91d5-1a542758a740
+		isNameInferred
+		sourceColumn: [Month]
+
+	column 'Risk Center'
+		lineageTag: e998383e-5c4e-4995-86e8-3dd679f932d7
+		isNameInferred
+		sourceColumn: [Risk Center]
+
+	column 'Atlas Realised INR'
+		lineageTag: 2f19751a-bcbc-43b9-9a12-51a0f5200f43
+		isNameInferred
+		sourceColumn: [Atlas Realised INR]
+
+	column 'Quantum Realised INR'
+		lineageTag: 76fa9cda-6ed1-454f-9cf9-3db8027818cb
+		isNameInferred
+		sourceColumn: [Quantum Realised INR]
+
+	column 'Inter-platform Effect INR'
+		lineageTag: 563d575b-c1ce-4e61-a643-037074bbb430
+		isNameInferred
+		sourceColumn: [Inter-platform Effect INR]
+
+	column 'Atlas USD Net'
+		lineageTag: 3df9dfdd-2c59-47c3-b6ee-91c7169c1cc6
+		isNameInferred
+		sourceColumn: [Atlas USD Net]
+
+	column 'Quantum USD Net'
+		lineageTag: 762fbeb4-b414-4133-8bb7-234e36d029c1
+		isNameInferred
+		sourceColumn: [Quantum USD Net]
+
+	column 'Residual INR'
+		lineageTag: 0da50107-c12c-4b06-8cd7-aa0f356fccb2
+		isNameInferred
+		sourceColumn: [Residual INR]
+
+	column 'Unexplained INR'
+		lineageTag: 3d52d17d-1439-4c81-a606-abcf14fd7886
+		isNameInferred
+		sourceColumn: [Unexplained INR]
+
+	column 'Position Status'
+		lineageTag: e069afc4-c01a-4639-b4b4-452e86ca6827
+		isNameInferred
+		sourceColumn: [Position Status]
+
+	partition 'INR PnL Reconciliation' = calculated
+		mode: import
+		source =
+				VAR R = ALL('INR Reconciliation')
+				VAR CancelRates =
+				    GROUPBY(
+				        SELECTCOLUMNS(FILTER(R, 'INR Reconciliation'[Flow Type] = "Month-end close-out"), "CMonth", 'INR Reconciliation'[Month], "CRate", 'INR Reconciliation'[Atlas Rate]),
+				        [CMonth], "Cancel Rate", MAXX(CURRENTGROUP(), [CRate])
+				    )
+				VAR PnlCells = SUMMARIZE(FILTER(R, NOT ISBLANK('INR Reconciliation'[Month]) && 'INR Reconciliation'[Risk Center] <> ""), 'INR Reconciliation'[Month], 'INR Reconciliation'[Risk Center])
+				VAR Base =
+				    SELECTCOLUMNS(
+				        PnlCells,
+				        "Month", 'INR Reconciliation'[Month],
+				        "Risk Center", 'INR Reconciliation'[Risk Center],
+				        "Atlas Realised INR",
+				            VAR m = 'INR Reconciliation'[Month] VAR pc = 'INR Reconciliation'[Risk Center]
+				            RETURN SUMX(FILTER(R, [Month] = m && [Risk Center] = pc && [Atlas Instrument] = "NSEFX"), [Atlas INR Signed]) + 0,
+				        "Quantum Realised INR",
+				            VAR m = 'INR Reconciliation'[Month] VAR pc = 'INR Reconciliation'[Risk Center]
+				            RETURN SUMX(FILTER(R, [Month] = m && [Risk Center] = pc), [Quantum INR]) + 0,
+				        "Inter-platform Effect INR",
+				            VAR m = 'INR Reconciliation'[Month] VAR pc = 'INR Reconciliation'[Risk Center]
+				            VAR cr = MAXX(FILTER(CancelRates, [CMonth] = m), [Cancel Rate])
+				            -- Atlas books inter-platform transfers on SWPINTPL; Quantum books them as deals, so their P&L to the month-end cancellation rate is expected only in Quantum.
+				            RETURN IF(ISBLANK(cr), 0, SUMX(FILTER(R, [Month] = m && [Risk Center] = pc && [Flow Type] = "Inter-platform transfer"), [Atlas INR Signed] * (cr / [Atlas Rate] - 1)) + 0),
+				        "Atlas USD Net",
+				            VAR m = 'INR Reconciliation'[Month] VAR pc = 'INR Reconciliation'[Risk Center]
+				            RETURN -SUMX(FILTER(R, [Month] = m && [Risk Center] = pc && [Atlas Instrument] = "NSEFX" && [Atlas Rate] > 0), [Atlas INR Signed] / [Atlas Rate]) + 0,
+				        "Quantum USD Net",
+				            VAR m = 'INR Reconciliation'[Month] VAR pc = 'INR Reconciliation'[Risk Center]
+				            RETURN -SUMX(FILTER(R, [Month] = m && [Risk Center] = pc && [Quantum Rate] > 0), [Quantum INR] / [Quantum Rate]) + 0
+				    )
+				RETURN
+				    ADDCOLUMNS(
+				        Base,
+				        "Residual INR", [Atlas Realised INR] - [Quantum Realised INR],
+				        "Unexplained INR", [Atlas Realised INR] - [Quantum Realised INR] - [Inter-platform Effect INR],
+				        -- USD nets to zero once a month is fully closed out; otherwise the INR residual is not realised P&L yet.
+				        "Position Status",
+				            SWITCH(
+				                TRUE(),
+				                ABS([Atlas USD Net]) <= 1 && ABS([Quantum USD Net]) <= 1, "Closed",
+				                ABS([Atlas USD Net]) > 1 && ABS([Quantum USD Net]) > 1, "Open in both",
+				                ABS([Atlas USD Net]) > 1, "Atlas USD open",
+				                "Quantum USD open"
+				            )
+				    )
+

@@ -1,0 +1,850 @@
+/// Development only: multi-currency candidate matching from October 2026; source, precision, rollover and settlement assumptions are not finance approved.
+table 'FX Trade Reconciliation'
+	lineageTag: 7fe4332c-328a-4758-a57f-6a854e26f243
+
+	/// Returns 1 when a detail row satisfies any selected scenario; no selection shows all rows.
+	measure 'FX Scenario Visible' =
+			VAR SelectedCodes = VALUES('FX Scenario Selector'[Code])
+			RETURN
+			IF(
+			    NOT ISFILTERED('FX Scenario Selector'[Category]) && NOT ISFILTERED('FX Scenario Selector'[Scenario]),
+			    1,
+			    INT(COUNTROWS(
+			        FILTER('FX Trade Reconciliation',
+			            VAR Outcome = 'FX Trade Reconciliation'[Outcome]
+			            VAR Roll = 'FX Trade Reconciliation'[Rollover candidate] = TRUE()
+			            VAR Sweep = 'FX Trade Reconciliation'[Sweep candidate] = TRUE()
+			            VAR CloseOut = 'FX Trade Reconciliation'[Close-out candidate] = TRUE()
+			            VAR Transfer = 'FX Trade Reconciliation'[Transfer candidate] = TRUE()
+			            VAR Swp = 'FX Trade Reconciliation'[SWPINTPL indicator] = TRUE()
+			            RETURN COUNTROWS(FILTER(SelectedCodes,
+			                SWITCH('FX Scenario Selector'[Code],
+			                    "roll", Roll,
+			                    "sweep", Sweep,
+			                    "close", CloseOut,
+			                    "transfer", Transfer,
+			                    "swp", Swp,
+			                    "other-review", Outcome = "Atlas review" && NOT (Roll || Sweep || CloseOut || Transfer || Swp),
+			                    "atlas-review", Outcome = "Atlas review",
+			                    "atlas-only", Outcome = "Atlas only",
+			                    "quantum-only", Outcome = "Quantum only",
+			                    "quantum-review", Outcome = "Quantum review",
+			                    "exact", Outcome = "Exact candidate",
+			                    "flagged", Outcome = "Flagged candidate",
+			                    "no-match", Outcome IN {"Atlas only", "Atlas review", "Quantum only", "Quantum review"},
+			                    "amount", 'FX Trade Reconciliation'[Amount difference flag] = "Yes",
+			                    "rate", 'FX Trade Reconciliation'[Rate difference flag] = "Yes",
+			                    "trade-date", 'FX Trade Reconciliation'[Trade date difference flag] = "Yes",
+			                    "maturity", 'FX Trade Reconciliation'[Maturity day difference flag] = "Yes",
+			                    "counterpart", 'FX Trade Reconciliation'[Counterpart suggested] = TRUE(),
+			                    "mapping", 'FX Trade Reconciliation'[Mapping review] = TRUE(),
+			                    "precision", 'FX Trade Reconciliation'[Rate precision review] = TRUE(),
+			                    FALSE()
+			                )
+			            )) > 0
+			        )
+			    ) > 0)
+			)
+		formatString: 0
+		isHidden
+
+	column Month
+		formatString: yyyy-MM
+		lineageTag: a2efdb3c-4a3f-4f0b-a75d-f106074ca660
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		variation Variation
+			isDefault
+			relationship: 83463744-06c0-4772-96f9-324d733a0f63
+			defaultHierarchy: LocalDateTable_23aa54cf-e7e8-4bc6-a4cb-ffeb878334ec.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Outcome
+		lineageTag: 44a577bd-ded7-44e1-87c1-f185435343af
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Outcome]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comment
+		lineageTag: a9ebf90b-489c-47aa-8e3b-ef2ea67fa26d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Comment]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Risk Center'
+		lineageTag: d1af8227-865c-4e02-b241-2e5c0df3b4b8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Risk Center]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Currency Pair'
+		lineageTag: b41b85cd-03a6-42bf-a4b7-f610991f4144
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Currency Pair]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Compared Currency'
+		lineageTag: 1159f86d-a6ea-4036-9ac0-86d76ade4fc5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Compared Currency]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Company'
+		lineageTag: 96b970e5-d0bc-485e-ac3d-c6038ce7206b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Atlas Company]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Department'
+		lineageTag: 5c5e3fdf-8be8-4662-b50a-44df370a5dd4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Atlas Department]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Serial'
+		lineageTag: a955f912-64a3-4171-88e9-025b233facd5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Atlas Serial]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Unique'
+		lineageTag: a4e78b62-c378-4a3c-8ca2-4950a94fe9b9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Atlas Unique]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Instrument'
+		lineageTag: fc3ca07c-1404-416c-8c73-137ec2960021
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Atlas Instrument]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Flow'
+		lineageTag: 92008904-c962-4bef-8af0-477810ea04d8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Atlas Flow]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Memo'
+		lineageTag: 93d66afa-38c0-4cab-a815-c2b158d438e4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Atlas Memo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Trade Date'
+		isHidden
+		lineageTag: 3a5ec517-22d5-425e-bf4c-7ed534e2707d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Atlas Trade Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Maturity'
+		isHidden
+		lineageTag: 157cbdfc-4e50-4d6f-8388-bc22b0764bb0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Atlas Maturity]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Amount'
+		lineageTag: a57065ec-a87a-40ba-9a86-ae7ae4fed30c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Atlas Amount]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Lots'
+		lineageTag: e693f385-3907-4c05-928c-6290e7f761e6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Atlas Lots]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Rate'
+		lineageTag: f478ac25-227c-4abf-b1da-4695d7b64ce9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Atlas Rate]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Deal'
+		lineageTag: a4b60ddb-7831-4216-af13-b047502ed158
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quantum Deal]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Trade Date'
+		isHidden
+		lineageTag: 9cd11c2c-cf18-4799-a82c-bb1020c746f1
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quantum Trade Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Maturity'
+		isHidden
+		lineageTag: 3cd0d1f8-cac7-4f23-9e8b-8f0d9efd0c7b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quantum Maturity]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Amount'
+		lineageTag: ac4613e8-f2fe-405e-9282-f6b4af98462b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quantum Amount]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Rate'
+		lineageTag: 034fc725-1889-4764-991f-4b6166e6f65c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quantum Rate]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Number of Lots'
+		lineageTag: 3028f2f0-f013-459c-a50f-5564b0a555fe
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quantum Number of Lots]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Open Lot'
+		lineageTag: 841e216b-a409-41b2-a063-cdf9c993585b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quantum Open Lot]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Amount Difference'
+		lineageTag: 3928f5da-7348-4d4c-9082-d43ee9cd4462
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Amount Difference]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rate Difference'
+		lineageTag: 231ef26e-ec47-432b-8ac8-d0febc8a95ad
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Rate Difference]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Trade Date Display'
+		formatString: yyyy-MM-dd
+		lineageTag: 8423885b-f28d-4f2b-b8fa-01bf7bd69cfe
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Atlas Trade Date Display]
+
+		variation Variation
+			isDefault
+			relationship: fdcb6a8a-2856-47db-918e-22a1e8b3ca57
+			defaultHierarchy: LocalDateTable_63d6e53b-1d2d-43fa-b9e4-2946b5e06ceb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Maturity Display'
+		formatString: yyyy-MM-dd
+		lineageTag: 34674893-335e-46ea-a2b3-07646b020ac4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Atlas Maturity Display]
+
+		variation Variation
+			isDefault
+			relationship: 338ba9e1-70f6-453b-ae72-219f085ab5ce
+			defaultHierarchy: LocalDateTable_c92d2616-92d0-45ea-a781-d2451f078a96.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Trade Date Display'
+		formatString: yyyy-MM-dd
+		lineageTag: 3277d771-f3cf-4185-b7a5-bfaebc1d8551
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quantum Trade Date Display]
+
+		variation Variation
+			isDefault
+			relationship: 69aca12c-bcc8-4e70-8ea5-155bb6d2a3af
+			defaultHierarchy: LocalDateTable_9ae503f6-cfcb-4962-9d0e-5abfb8abfa46.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Maturity Display'
+		formatString: yyyy-MM-dd
+		lineageTag: e8702540-c0df-43f4-8d35-70958f24b83b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quantum Maturity Display]
+
+		variation Variation
+			isDefault
+			relationship: 3569c015-e4d4-4af2-af5b-f8b52bef5a56
+			defaultHierarchy: LocalDateTable_25996ce8-c7c4-4b01-8dc2-4140a9ae2d72.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Rate 2dp'
+		formatString: 0.00
+		lineageTag: c36da4db-3e54-4346-b448-07c15f092ad4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Atlas Rate 2dp]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Rate 3dp'
+		formatString: 0.000
+		lineageTag: 4ebc395c-6a07-4a86-9688-bebb94aa2a56
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Atlas Rate 3dp]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atlas Rate 4dp'
+		formatString: 0.0000
+		lineageTag: 315bb538-276f-4dde-85f5-0aebd926d0cc
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Atlas Rate 4dp]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Rate 2dp'
+		formatString: 0.00
+		lineageTag: 7637c81c-6c3a-4444-884a-65923f81bf37
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quantum Rate 2dp]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Rate 3dp'
+		formatString: 0.000
+		lineageTag: 03c6273f-e723-4938-a6d3-770a22dabe35
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quantum Rate 3dp]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Rate 4dp'
+		formatString: 0.0000
+		lineageTag: f4e44f10-fc9b-46e7-a574-91fc32b924f7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quantum Rate 4dp]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rate Precision Assumption'
+		lineageTag: 6d11eb6e-1223-4b19-8aef-83857149f5e9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Rate Precision Assumption]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Compared Rate Difference'
+		lineageTag: e41c1e9f-aa09-46eb-b497-bd1dc6fe2009
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Compared Rate Difference]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Other Currency'
+		lineageTag: dbbc246f-a235-4ecf-8b6b-9459beb3f7ed
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quantum Other Currency]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Other Amount'
+		lineageTag: e17e7351-e5f6-4698-b795-df5656593418
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quantum Other Amount]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantum Other Leg Status'
+		lineageTag: 98f515ca-9ecc-46e7-b2ee-35206f8351ab
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quantum Other Leg Status]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Possible Counterpart'
+		lineageTag: d9993cfd-f955-4054-b688-0c1c2164dc9e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Possible Counterpart]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Provisional Atlas review indicator from memo text; not a verified rollover.
+	column 'Rollover candidate' = IF('FX Trade Reconciliation'[Outcome] = "Atlas review", CONTAINSSTRING(SUBSTITUTE(SUBSTITUTE(LOWER('FX Trade Reconciliation'[Atlas Memo]), " ", ""), "-", ""), "roll"), BLANK())
+		dataType: boolean
+
+	/// Development review indicator; not an approved finance classification.
+	column 'Transfer candidate' = IF([Outcome] = "Atlas review", CONTAINSSTRING(SUBSTITUTE(SUBSTITUTE(LOWER([Atlas Memo]), " ", ""), "-", ""), "interplat"), BLANK())
+		dataType: boolean
+
+	/// Development review indicator; not an approved finance classification.
+	column 'Close-out candidate' = IF([Outcome] = "Atlas review", VAR m = SUBSTITUTE(SUBSTITUTE(LOWER([Atlas Memo]), " ", ""), "-", "") RETURN CONTAINSSTRING(m, "clos") || CONTAINSSTRING(m, "cloas") || CONTAINSSTRING(m, "cancel"), BLANK())
+		dataType: boolean
+
+	/// Development review indicator; not an approved finance classification.
+	column 'Sweep candidate' = IF([Outcome] = "Atlas review", CONTAINSSTRING(SUBSTITUTE(SUBSTITUTE(LOWER([Atlas Memo]), " ", ""), "-", ""), "swe"), BLANK())
+		dataType: boolean
+
+	/// Development review indicator; not an approved finance classification.
+	column 'SWPINTPL indicator' = IF([Outcome] = "Atlas review", [Atlas Instrument] = "SWPINTPL", BLANK())
+		dataType: boolean
+
+	/// Development review indicator; not an approved finance classification.
+	column 'Counterpart suggested' = IF([Outcome] IN {"Atlas only", "Atlas review", "Quantum only", "Quantum review"}, NOT ISBLANK([Possible Counterpart]) && LEN(TRIM([Possible Counterpart])) > 0, BLANK())
+		dataType: boolean
+
+	/// Development review indicator; not an approved finance classification.
+	column 'Mapping review' = [Currency Pair] = "USD/MYR" || CONTAINSSTRING([Comment], "mapping")
+		dataType: boolean
+
+	/// Development review indicator; not an approved finance classification.
+	column 'Rate precision review' = NOT ISBLANK([Rate Precision Assumption])
+		dataType: boolean
+
+	/// Yes or No when both values are present; otherwise Not comparable.
+	column 'Amount difference flag' = IF(ISBLANK([Atlas Amount]) || ISBLANK([Quantum Amount]), "Not comparable", IF([Atlas Amount] <> [Quantum Amount], "Yes", "No"))
+		dataType: string
+
+	/// Yes or No when both values are present; otherwise Not comparable.
+	column 'Rate difference flag' = IF(ISBLANK([Atlas Rate]) || ISBLANK([Quantum Rate]), "Not comparable", IF([Atlas Rate] <> [Quantum Rate], "Yes", "No"))
+		dataType: string
+
+	/// Yes or No when both values are present; otherwise Not comparable.
+	column 'Trade date difference flag' = IF(ISBLANK([Atlas Trade Date]) || ISBLANK([Quantum Trade Date]), "Not comparable", IF([Atlas Trade Date] <> [Quantum Trade Date], "Yes", "No"))
+		dataType: string
+
+	/// Yes or No when both values are present; otherwise Not comparable.
+	column 'Maturity day difference flag' = IF(ISBLANK([Atlas Maturity]) || ISBLANK([Quantum Maturity]), "Not comparable", IF([Atlas Maturity] <> [Quantum Maturity], "Yes", "No"))
+		dataType: string
+
+	partition 'FX Trade Reconciliation' = calculated
+		mode: import
+		source = ```
+					VAR StartDate = DATE(2026, 10, 1)
+					VAR AtlasBase =
+					    SELECTCOLUMNS(
+					        FILTER(
+					            ALL(allfut),
+					            (ISBLANK(allfut[Prompt Month]) || allfut[Prompt Month] >= StartDate) &&
+					            allfut[Instrument] IN {"NSEFX", "NSEMYR", "SWPINTPL"}
+					        ),
+					        "AId", UPPER(TRIM(allfut[Company])) & "|" & FORMAT(allfut[Serial No.], "0") & "|" & FORMAT(allfut[Unique], "0"),
+					        "ACompany", allfut[Company],
+					        "ADepartment", allfut[Dept],
+					        "ASerial", allfut[Serial No.],
+					        "AUnique", allfut[Unique],
+					        "ACenter", allfut[Profit/Risk Center],
+					        "AInstrument", allfut[Instrument],
+					        "ACurrency", UPPER(TRIM(allfut[Ccy])),
+					        "APair", SWITCH(TRUE(),
+					            allfut[Instrument] IN {"NSEFX", "SWPINTPL"} && UPPER(TRIM(allfut[Ccy])) = "INR", "USD/INR",
+					            allfut[Instrument] = "NSEMYR" && UPPER(TRIM(allfut[Ccy])) = "MYR", "USD/MYR",
+					            BLANK()
+					        ),
+					        "AMonth", IF(ISBLANK(allfut[Prompt Month]), BLANK(), DATE(YEAR(allfut[Prompt Month]), MONTH(allfut[Prompt Month]), 1)),
+					        "ATrade", allfut[Trade Date],
+					        "AMaturity", allfut[Expiry Date],
+					        "ADirection", UPPER(TRIM(allfut[Buy/Sell])),
+					        "AAmount", SWITCH(UPPER(TRIM(allfut[Buy/Sell])), "B", allfut[ConValue], "S", -allfut[ConValue], BLANK()),
+					        "ARate", allfut[Price],
+					        "ALots", allfut[Lots],
+					        "AMemo", allfut[Memo]
+					    )
+					VAR Atlas =
+					    ADDCOLUMNS(
+					        AtlasBase,
+					        "AFlow",
+					            VAR m = LOWER(SUBSTITUTE(SUBSTITUTE([AMemo], " ", ""), "-", ""))
+					            RETURN SWITCH(
+					                TRUE(),
+					                CONTAINSSTRING(m, "roll"), "Rollover candidate",
+					                CONTAINSSTRING(m, "interplat"), "Transfer candidate",
+					                CONTAINSSTRING(m, "clos") || CONTAINSSTRING(m, "cloas") || CONTAINSSTRING(m, "cancel"), "Close-out candidate",
+					                CONTAINSSTRING(m, "swe"), "Sweep candidate",
+					                [AInstrument] = "SWPINTPL", "SWPINTPL review",
+					                "Trade"
+					            )
+					    )
+					VAR QuantumBase =
+					    SELECTCOLUMNS(
+					        FILTER(
+					            ALL(QuantumFile),
+					            VAR pair = QuantumFile[Currency Pair]
+					            VAR currency = UPPER(TRIM(QuantumFile[Currency]))
+					            VAR deal = QuantumFile[Deal No]
+					            VAR center = QuantumFile[Profit Risk Center]
+					            VAR comparedCurrency = SWITCH(pair, "USD/INR", "INR", "USD/MYR", "MYR", BLANK())
+					            VAR comparedLegs = COUNTROWS(FILTER(ALL(QuantumFile),
+					                NOT ISBLANK(deal) && QuantumFile[Deal No] = deal && QuantumFile[Currency Pair] = pair &&
+					                QuantumFile[Profit Risk Center] = center &&
+					                (ISBLANK(QuantumFile[MATURITY_Date]) || QuantumFile[MATURITY_Date] >= StartDate) &&
+					                UPPER(TRIM(QuantumFile[Currency])) = comparedCurrency))
+					            RETURN (ISBLANK(QuantumFile[MATURITY_Date]) || QuantumFile[MATURITY_Date] >= StartDate) &&
+					                (ISBLANK(comparedCurrency) || currency = comparedCurrency || comparedLegs = 0)
+					        ),
+					        "QId", FORMAT(QuantumFile[Deal No], "0") & "|" & QuantumFile[Currency Pair] & "|" & UPPER(TRIM(QuantumFile[Currency])),
+					        "QDeal", QuantumFile[Deal No],
+					        "QCenter", QuantumFile[Profit Risk Center],
+					        "QPair", QuantumFile[Currency Pair],
+					        "QCurrency", UPPER(TRIM(QuantumFile[Currency])),
+					        "QMonth", IF(ISBLANK(QuantumFile[MATURITY_Date]), BLANK(), DATE(YEAR(QuantumFile[MATURITY_Date]), MONTH(QuantumFile[MATURITY_Date]), 1)),
+					        "QTrade", QuantumFile[Deal_Date],
+					        "QMaturity", QuantumFile[MATURITY_Date],
+					        "QAmount", QuantumFile[FV1&FV2],
+					        "QRate", QuantumFile[contract_rate],
+					        "QReportedLots", QuantumFile[Number of Lots],
+					        "QOpenLot", QuantumFile[Open Lot]
+					    )
+					VAR Quantum =
+					    ADDCOLUMNS(
+					        QuantumBase,
+					        "QOtherLegTotal",
+					            VAR deal = [QDeal] VAR pair = [QPair] VAR currency = [QCurrency] VAR center = [QCenter]
+					            RETURN COUNTROWS(FILTER(ALL(QuantumFile), NOT ISBLANK(deal) && QuantumFile[Deal No] = deal &&
+					                QuantumFile[Currency Pair] = pair && QuantumFile[Profit Risk Center] = center &&
+					                UPPER(TRIM(QuantumFile[Currency])) <> currency)),
+					        "QOtherLegCount",
+					            VAR deal = [QDeal] VAR pair = [QPair] VAR currency = [QCurrency] VAR center = [QCenter]
+					            VAR rate = [QRate] VAR trade = [QTrade] VAR maturity = [QMaturity]
+					            RETURN COUNTROWS(FILTER(ALL(QuantumFile), NOT ISBLANK(deal) && QuantumFile[Deal No] = deal &&
+					                QuantumFile[Currency Pair] = pair && QuantumFile[Profit Risk Center] = center &&
+					                UPPER(TRIM(QuantumFile[Currency])) <> currency &&
+					                UPPER(TRIM(QuantumFile[Currency])) = "USD" &&
+					                NOT ISBLANK(QuantumFile[FV1&FV2]) && NOT ISBLANK(QuantumFile[contract_rate]) &&
+					                QuantumFile[contract_rate] = rate &&
+					                QuantumFile[Deal_Date] = trade && QuantumFile[MATURITY_Date] = maturity))
+					    )
+					VAR EligibleAtlas =
+					    FILTER(
+					        Atlas,
+					        VAR currentId = [AId]
+					        RETURN [AFlow] = "Trade" &&
+					            NOT ISBLANK([APair]) && NOT ISBLANK([ACenter]) && TRIM([ACenter]) <> "" &&
+					            NOT ISBLANK([ASerial]) && NOT ISBLANK([AUnique]) &&
+					            NOT ISBLANK([AAmount]) && NOT ISBLANK([ARate]) && [ARate] > 0 &&
+					            NOT ISBLANK([ATrade]) && NOT ISBLANK([AMaturity]) && NOT ISBLANK([AMonth]) &&
+					            COUNTROWS(FILTER(Atlas, [AId] = currentId)) = 1
+					    )
+					VAR EligibleQuantum =
+					    FILTER(
+					        Quantum,
+					        VAR currentId = [QId]
+					        RETURN [QPair] IN {"USD/INR", "USD/MYR"} &&
+					            NOT ISBLANK([QDeal]) && NOT ISBLANK([QCenter]) && TRIM([QCenter]) <> "" &&
+					            NOT ISBLANK([QAmount]) && NOT ISBLANK([QRate]) && [QRate] > 0 &&
+					            NOT ISBLANK([QTrade]) && NOT ISBLANK([QMaturity]) && NOT ISBLANK([QMonth]) &&
+					            (([QPair] = "USD/INR" && [QCurrency] = "INR") || ([QPair] = "USD/MYR" && [QCurrency] = "MYR")) &&
+					            [QOtherLegCount] = 1 && [QOtherLegTotal] = 1 &&
+					            COUNTROWS(FILTER(Quantum, [QId] = currentId)) = 1
+					    )
+					VAR EligibleAIds = SELECTCOLUMNS(EligibleAtlas, "Id", [AId])
+					VAR EligibleQIds = SELECTCOLUMNS(EligibleQuantum, "Id", [QId])
+					VAR Candidates =
+					    FILTER(
+					        CROSSJOIN(EligibleAtlas, EligibleQuantum),
+					        [ACenter] = [QCenter] && [APair] = [QPair] && [AMonth] = [QMonth] &&
+					        SIGN([AAmount]) = SIGN([QAmount])
+					    )
+					VAR ExactCandidates =
+					    FILTER(Candidates, [AAmount] = [QAmount] && [ARate] = [QRate])
+					VAR ExactPairs =
+					    FILTER(
+					        ExactCandidates,
+					        VAR a = [AId]
+					        VAR q = [QId]
+					        RETURN COUNTROWS(FILTER(ExactCandidates, [AId] = a)) = 1 &&
+					            COUNTROWS(FILTER(ExactCandidates, [QId] = q)) = 1
+					    )
+					VAR ExactA = SELECTCOLUMNS(ExactCandidates, "Id", [AId])
+					VAR ExactQ = SELECTCOLUMNS(ExactCandidates, "Id", [QId])
+					VAR CloseCandidates =
+					    FILTER(
+					        Candidates,
+					        VAR rateDiff = ABS([ARate] - [QRate])
+					        VAR a2 = ABS([ARate] - ROUND([ARate], 2)) < 0.00000001
+					        VAR a3 = ABS([ARate] - ROUND([ARate], 3)) < 0.00000001
+					        VAR q3 = ABS([QRate] - ROUND([QRate], 3)) < 0.00000001
+					        VAR q4 = ABS([QRate] - ROUND([QRate], 4)) < 0.00000001
+					        VAR q2 = ABS([QRate] - ROUND([QRate], 2)) < 0.00000001
+					        VAR aDigits = IF(a2, 2, IF(a3, 3, 4))
+					        VAR qDigits = IF(q2, 2, IF(q3, 3, IF(q4, 4, BLANK())))
+					        VAR normalizedDiff = IF(NOT ISBLANK(qDigits),
+					            ROUND(ABS(TRUNC([ARate], MIN(aDigits, qDigits)) - TRUNC([QRate], MIN(aDigits, qDigits))), 8))
+					        RETURN NOT [AId] IN ExactA && NOT [QId] IN ExactQ &&
+					            ABS([AAmount] - [QAmount]) <= 100 &&
+					            (rateDiff = 0 ||
+					                (NOT q2 && q3 && normalizedDiff < 0.05) ||
+					                (NOT q3 && q4 && normalizedDiff < 0.005))
+					    )
+					VAR ClosePairs =
+					    FILTER(
+					        CloseCandidates,
+					        VAR a = [AId]
+					        VAR q = [QId]
+					        RETURN COUNTROWS(FILTER(CloseCandidates, [AId] = a)) = 1 &&
+					            COUNTROWS(FILTER(CloseCandidates, [QId] = q)) = 1
+					    )
+					VAR CloseA = SELECTCOLUMNS(CloseCandidates, "Id", [AId])
+					VAR CloseQ = SELECTCOLUMNS(CloseCandidates, "Id", [QId])
+					VAR Pairs =
+					    UNION(
+					        ADDCOLUMNS(ExactPairs, "Tier", "Exact"),
+					        ADDCOLUMNS(ClosePairs, "Tier", "Close")
+					    )
+					VAR MatchedA = SELECTCOLUMNS(Pairs, "Id", [AId])
+					VAR MatchedQ = SELECTCOLUMNS(Pairs, "Id", [QId])
+					VAR RemainingAtlas = FILTER(Atlas, NOT [AId] IN MatchedA)
+					VAR RemainingQuantum = FILTER(Quantum, NOT [QId] IN MatchedQ)
+					VAR Result =
+					    UNION(
+					        SELECTCOLUMNS(
+					            Pairs,
+					            "Month", [AMonth],
+					            "Outcome", IF([Tier] = "Exact" && [APair] <> "USD/MYR" && [ATrade] = [QTrade] && [AMaturity] = [QMaturity], "Exact candidate", "Flagged candidate"),
+					            "Comment",
+					                IF([APair] = "USD/MYR", "MYR mapping is a development candidate. ", "") &
+					                IF([Tier] = "Close", "Amount or rate difference; numeric rate precision assumed. ", "") &
+					                IF([ATrade] <> [QTrade], "Trade dates differ. ", "") &
+					                IF([AMaturity] <> [QMaturity], "Maturity days differ. ", ""),
+					            "Risk Center", [ACenter],
+					            "Currency Pair", [APair],
+					            "Compared Currency", [ACurrency],
+					            "Atlas Company", [ACompany],
+					            "Atlas Department", [ADepartment],
+					            "Atlas Serial", [ASerial],
+					            "Atlas Unique", [AUnique],
+					            "Atlas Instrument", [AInstrument],
+					            "Atlas Flow", [AFlow],
+					            "Atlas Memo", [AMemo],
+					            "Atlas Trade Date", [ATrade],
+					            "Atlas Maturity", [AMaturity],
+					            "Atlas Amount", [AAmount],
+					            "Atlas Lots", [ALots],
+					            "Atlas Rate", [ARate],
+					            "Quantum Deal", [QDeal],
+					            "Quantum Trade Date", [QTrade],
+					            "Quantum Maturity", [QMaturity],
+					            "Quantum Amount", [QAmount],
+					            "Quantum Rate", [QRate],
+					            "Quantum Number of Lots", [QReportedLots],
+					            "Quantum Open Lot", [QOpenLot],
+					            "Amount Difference", [AAmount] - [QAmount],
+					            "Rate Difference", [ARate] - [QRate]
+					        ),
+					        SELECTCOLUMNS(
+					            RemainingAtlas,
+					            "Month", [AMonth],
+					            "Outcome", IF(NOT [AId] IN EligibleAIds || [AId] IN ExactA || [AId] IN CloseA, "Atlas review", "Atlas only"),
+					            "Comment", IF([AFlow] <> "Trade", [AFlow] & "; classification not verified. ", "") &
+					                IF(ISBLANK([APair]), "Unsupported currency/instrument mapping. ", "") &
+					                IF(ISBLANK([ACenter]), "Missing risk center. ", "") &
+					                IF(ISBLANK([AMonth]), "Maturity month missing; scope unverified. ", "") &
+					                "No unique eligible match; investigate possible counterparts.",
+					            "Risk Center", [ACenter],
+					            "Currency Pair", [APair],
+					            "Compared Currency", [ACurrency],
+					            "Atlas Company", [ACompany],
+					            "Atlas Department", [ADepartment],
+					            "Atlas Serial", [ASerial],
+					            "Atlas Unique", [AUnique],
+					            "Atlas Instrument", [AInstrument],
+					            "Atlas Flow", [AFlow],
+					            "Atlas Memo", [AMemo],
+					            "Atlas Trade Date", [ATrade],
+					            "Atlas Maturity", [AMaturity],
+					            "Atlas Amount", [AAmount],
+					            "Atlas Lots", [ALots],
+					            "Atlas Rate", [ARate],
+					            "Quantum Deal", BLANK(),
+					            "Quantum Trade Date", BLANK(),
+					            "Quantum Maturity", BLANK(),
+					            "Quantum Amount", BLANK(),
+					            "Quantum Rate", BLANK(),
+					            "Quantum Number of Lots", BLANK(),
+					            "Quantum Open Lot", BLANK(),
+					            "Amount Difference", BLANK(),
+					            "Rate Difference", BLANK()
+					        ),
+					        SELECTCOLUMNS(
+					            RemainingQuantum,
+					            "Month", [QMonth],
+					            "Outcome", IF(NOT [QId] IN EligibleQIds || [QId] IN ExactQ || [QId] IN CloseQ, "Quantum review", "Quantum only"),
+					            "Comment", IF(NOT [QPair] IN {"USD/INR", "USD/MYR"}, "Unsupported currency-pair mapping; one row per currency leg. ", "") &
+					                IF(ISBLANK([QCenter]), "Missing risk center. ", "") &
+					                IF(ISBLANK([QMonth]), "Maturity month missing; scope unverified. ", "") &
+					                IF(([QPair] = "USD/INR" && [QCurrency] <> "INR") || ([QPair] = "USD/MYR" && [QCurrency] <> "MYR"), "Compared currency leg missing. ", "") &
+					                "No unique eligible match; investigate possible counterparts.",
+					            "Risk Center", [QCenter],
+					            "Currency Pair", [QPair],
+					            "Compared Currency", [QCurrency],
+					            "Atlas Company", BLANK(),
+					            "Atlas Department", BLANK(),
+					            "Atlas Serial", BLANK(),
+					            "Atlas Unique", BLANK(),
+					            "Atlas Instrument", BLANK(),
+					            "Atlas Flow", BLANK(),
+					            "Atlas Memo", BLANK(),
+					            "Atlas Trade Date", BLANK(),
+					            "Atlas Maturity", BLANK(),
+					            "Atlas Amount", BLANK(),
+					            "Atlas Lots", BLANK(),
+					            "Atlas Rate", BLANK(),
+					            "Quantum Deal", [QDeal],
+					            "Quantum Trade Date", [QTrade],
+					            "Quantum Maturity", [QMaturity],
+					            "Quantum Amount", [QAmount],
+					            "Quantum Rate", [QRate],
+					            "Quantum Number of Lots", [QReportedLots],
+					            "Quantum Open Lot", [QOpenLot],
+					            "Amount Difference", BLANK(),
+					            "Rate Difference", BLANK()
+					        )
+					    )
+					RETURN
+					    ADDCOLUMNS(
+					        Result,
+					        "Atlas Trade Date Display", IF(ISBLANK([Atlas Trade Date]), BLANK(), DATE(YEAR([Atlas Trade Date]), MONTH([Atlas Trade Date]), DAY([Atlas Trade Date]))),
+					        "Atlas Maturity Display", IF(ISBLANK([Atlas Maturity]), BLANK(), DATE(YEAR([Atlas Maturity]), MONTH([Atlas Maturity]), DAY([Atlas Maturity]))),
+					        "Quantum Trade Date Display", IF(ISBLANK([Quantum Trade Date]), BLANK(), DATE(YEAR([Quantum Trade Date]), MONTH([Quantum Trade Date]), DAY([Quantum Trade Date]))),
+					        "Quantum Maturity Display", IF(ISBLANK([Quantum Maturity]), BLANK(), DATE(YEAR([Quantum Maturity]), MONTH([Quantum Maturity]), DAY([Quantum Maturity]))),
+					        "Atlas Rate 2dp", IF(ISBLANK([Atlas Rate]), BLANK(), TRUNC([Atlas Rate], 2)),
+					        "Atlas Rate 3dp", IF(ISBLANK([Atlas Rate]), BLANK(), TRUNC([Atlas Rate], 3)),
+					        "Atlas Rate 4dp", IF(ISBLANK([Atlas Rate]), BLANK(), TRUNC([Atlas Rate], 4)),
+					        "Quantum Rate 2dp", IF(ISBLANK([Quantum Rate]), BLANK(), TRUNC([Quantum Rate], 2)),
+					        "Quantum Rate 3dp", IF(ISBLANK([Quantum Rate]), BLANK(), TRUNC([Quantum Rate], 3)),
+					        "Quantum Rate 4dp", IF(ISBLANK([Quantum Rate]), BLANK(), TRUNC([Quantum Rate], 4)),
+					        "Rate Precision Assumption",
+					            VAR rate = [Quantum Rate]
+					            RETURN IF(NOT ISBLANK(rate), SWITCH(TRUE(),
+					                ABS(rate - ROUND(rate, 2)) < 0.00000001, "At most 2 decimals - original precision unknown",
+					                ABS(rate - ROUND(rate, 3)) < 0.00000001, "3 decimals - numeric assumption",
+					                ABS(rate - ROUND(rate, 4)) < 0.00000001, "4 decimals - numeric assumption",
+					                "More than 4 decimals - review"
+					            )),
+					        "Compared Rate Difference",
+					            VAR aRate = [Atlas Rate] VAR qRate = [Quantum Rate]
+					            VAR aDigits = IF(ABS(aRate - ROUND(aRate, 2)) < 0.00000001, 2,
+					                IF(ABS(aRate - ROUND(aRate, 3)) < 0.00000001, 3, 4))
+					            VAR qDigits = SWITCH(TRUE(),
+					                ABS(qRate - ROUND(qRate, 2)) < 0.00000001, 2,
+					                ABS(qRate - ROUND(qRate, 3)) < 0.00000001, 3,
+					                ABS(qRate - ROUND(qRate, 4)) < 0.00000001, 4,
+					                BLANK())
+					            RETURN IF(NOT ISBLANK(aRate) && NOT ISBLANK(qRate) && NOT ISBLANK(qDigits),
+					                ROUND(TRUNC(aRate, MIN(aDigits, qDigits)) - TRUNC(qRate, MIN(aDigits, qDigits)), 8)),
+					        "Quantum Other Currency",
+					            VAR deal = [Quantum Deal] VAR pair = [Currency Pair] VAR currency = [Compared Currency] VAR center = [Risk Center]
+					            VAR otherLegs = FILTER(ALL(QuantumFile), NOT ISBLANK(deal) && QuantumFile[Deal No] = deal &&
+					                QuantumFile[Currency Pair] = pair && QuantumFile[Profit Risk Center] = center &&
+					                UPPER(TRIM(QuantumFile[Currency])) <> currency)
+					            RETURN IF(COUNTROWS(otherLegs) = 1, MAXX(otherLegs, QuantumFile[Currency])),
+					        "Quantum Other Amount",
+					            VAR deal = [Quantum Deal] VAR pair = [Currency Pair] VAR currency = [Compared Currency] VAR center = [Risk Center]
+					            VAR otherLegs = FILTER(ALL(QuantumFile), NOT ISBLANK(deal) && QuantumFile[Deal No] = deal &&
+					                QuantumFile[Currency Pair] = pair && QuantumFile[Profit Risk Center] = center &&
+					                UPPER(TRIM(QuantumFile[Currency])) <> currency)
+					            RETURN IF(COUNTROWS(otherLegs) = 1, MAXX(otherLegs, QuantumFile[FV1&FV2])),
+					        "Quantum Other Leg Status",
+					            VAR deal = [Quantum Deal] VAR pair = [Currency Pair] VAR currency = [Compared Currency] VAR center = [Risk Center]
+					            VAR rate = [Quantum Rate] VAR trade = [Quantum Trade Date] VAR maturity = [Quantum Maturity]
+					            VAR allOtherLegs = FILTER(ALL(QuantumFile), NOT ISBLANK(deal) && QuantumFile[Deal No] = deal &&
+					                QuantumFile[Currency Pair] = pair && QuantumFile[Profit Risk Center] = center &&
+					                UPPER(TRIM(QuantumFile[Currency])) <> currency)
+					            VAR otherLegs = FILTER(ALL(QuantumFile), NOT ISBLANK(deal) && QuantumFile[Deal No] = deal &&
+					                QuantumFile[Currency Pair] = pair && QuantumFile[Profit Risk Center] = center &&
+					                UPPER(TRIM(QuantumFile[Currency])) <> currency && UPPER(TRIM(QuantumFile[Currency])) = "USD" &&
+					                NOT ISBLANK(QuantumFile[FV1&FV2]) && NOT ISBLANK(QuantumFile[contract_rate]) &&
+					                QuantumFile[contract_rate] = rate &&
+					                QuantumFile[Deal_Date] = DATE(YEAR(trade), MONTH(trade), DAY(trade)) &&
+					                QuantumFile[MATURITY_Date] = DATE(YEAR(maturity), MONTH(maturity), DAY(maturity)))
+					            RETURN IF(NOT ISBLANK(deal), IF(COUNTROWS(allOtherLegs) = 1 && COUNTROWS(otherLegs) = 1, "One other leg", "Missing or ambiguous other leg")),
+					        "Possible Counterpart",
+					            VAR month = [Month] VAR pair = [Currency Pair] VAR center = [Risk Center]
+					            VAR aAmount = [Atlas Amount] VAR aRate = [Atlas Rate]
+					            VAR qAmount = [Quantum Amount] VAR qRate = [Quantum Rate]
+					            VAR qCandidates = FILTER(RemainingQuantum, [QPair] = pair && [QMonth] = month &&
+					                NOT ISBLANK([QAmount]) && NOT ISBLANK([QRate]) && SIGN([QAmount]) = SIGN(aAmount))
+					            VAR aCandidates = FILTER(RemainingAtlas, [APair] = pair && [AMonth] = month &&
+					                [AFlow] IN {"Trade", "Rollover candidate"} && NOT ISBLANK([AAmount]) &&
+					                NOT ISBLANK([ARate]) && SIGN([AAmount]) = SIGN(qAmount))
+					            VAR bestQ = TOPN(1, qCandidates, IF([QCenter] = center, 0, 1), ASC, ABS([QAmount] - aAmount), ASC, ABS([QRate] - aRate), ASC, [QId], ASC)
+					            VAR bestA = TOPN(1, aCandidates, IF([ACenter] = center, 0, 1), ASC, ABS([AAmount] - qAmount), ASC, ABS([ARate] - qRate), ASC, [AId], ASC)
+					            RETURN SWITCH(TRUE(),
+					                ([Outcome] = "Atlas only" || ([Outcome] = "Atlas review" && [Atlas Flow] IN {"Trade", "Rollover candidate"})) &&
+					                    NOT ISBLANK(pair) && NOT ISBLANK(aAmount) && NOT ISBLANK(aRate),
+					                    CONCATENATEX(bestQ, "Quantum " & FORMAT([QDeal], "0") & "; centre " & [QCenter] &
+					                        "; amount difference " & FORMAT(aAmount - [QAmount], "0.########") &
+					                        "; rate difference " & FORMAT(aRate - [QRate], "0.########"), " | "),
+					                [Outcome] IN {"Quantum only", "Quantum review"} &&
+					                    NOT ISBLANK(pair) && NOT ISBLANK(qAmount) && NOT ISBLANK(qRate),
+					                    CONCATENATEX(bestA, "Atlas " & [AId] & "; centre " & [ACenter] &
+					                        "; amount difference " & FORMAT([AAmount] - qAmount, "0.########") &
+					                        "; rate difference " & FORMAT([ARate] - qRate, "0.########"), " | "),
+					                BLANK()
+					            )
+					    )
+				```
+

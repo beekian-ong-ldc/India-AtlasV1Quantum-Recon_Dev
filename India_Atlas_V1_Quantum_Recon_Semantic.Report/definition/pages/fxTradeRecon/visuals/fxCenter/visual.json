@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "fxCenter",
+  "position": {
+    "x": 1210,
+    "y": 20,
+    "z": 3,
+    "height": 135,
+    "width": 365,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Risk Center"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Risk Center",
+              "nativeQueryRef": "Risk Center",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

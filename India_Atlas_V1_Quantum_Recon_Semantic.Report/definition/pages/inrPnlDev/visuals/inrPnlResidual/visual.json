@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "inrPnlResidual",
+  "position": {
+    "x": 300,
+    "y": 35,
+    "z": 3,
+    "height": 110,
+    "width": 250,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR PnL Reconciliation"
+                    }
+                  },
+                  "Property": "P&L Residual INR"
+                }
+              },
+              "queryRef": "INR PnL Reconciliation.P&L Residual INR",
+              "nativeQueryRef": "P&L Residual INR"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'LEGACY - INR residual; settlement unverified'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

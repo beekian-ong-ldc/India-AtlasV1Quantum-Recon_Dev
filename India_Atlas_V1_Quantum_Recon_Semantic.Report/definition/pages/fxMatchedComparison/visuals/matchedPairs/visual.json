@@ -1,0 +1,1342 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "matchedPairs",
+  "position": {
+    "x": 24,
+    "y": 232,
+    "z": 11,
+    "height": 840,
+    "width": 1752,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Month",
+              "nativeQueryRef": "Month",
+              "active": true,
+              "displayName": "Month"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Risk Center"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Risk Center",
+              "nativeQueryRef": "Risk Center",
+              "active": true,
+              "displayName": "Risk Center"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Currency Pair"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Currency Pair",
+              "nativeQueryRef": "Currency Pair",
+              "active": true,
+              "displayName": "Currency Pair"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Compared Currency"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Compared Currency",
+              "nativeQueryRef": "Ccy",
+              "active": true,
+              "displayName": "Ccy"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Outcome"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Outcome",
+              "nativeQueryRef": "Outcome",
+              "active": true,
+              "displayName": "Outcome"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Quantum Deal"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Quantum Deal",
+              "nativeQueryRef": "Quantum deal",
+              "active": true,
+              "displayName": "Quantum deal"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Atlas Company"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Atlas Company",
+              "nativeQueryRef": "Atlas co.",
+              "active": true,
+              "displayName": "Atlas co."
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Atlas Serial"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Atlas Serial",
+              "nativeQueryRef": "Atlas serial",
+              "active": false,
+              "displayName": "Atlas serial"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Atlas Unique"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Atlas Unique",
+              "nativeQueryRef": "Atlas unique",
+              "active": false,
+              "displayName": "Atlas unique"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Quantum Amount"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FX Trade Reconciliation.Quantum Amount)",
+              "nativeQueryRef": "Quantum amount",
+              "displayName": "Quantum amount"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Atlas Amount"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FX Trade Reconciliation.Atlas Amount)",
+              "nativeQueryRef": "Atlas amount",
+              "displayName": "Atlas amount"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Amount Difference"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FX Trade Reconciliation.Amount Difference)",
+              "nativeQueryRef": "Amount diff.",
+              "displayName": "Amount diff."
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Quantum Rate"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FX Trade Reconciliation.Quantum Rate)",
+              "nativeQueryRef": "Quantum rate",
+              "displayName": "Quantum rate"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Atlas Rate"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FX Trade Reconciliation.Atlas Rate)",
+              "nativeQueryRef": "Atlas rate",
+              "displayName": "Atlas rate"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Rate Difference"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FX Trade Reconciliation.Rate Difference)",
+              "nativeQueryRef": "Rate diff.",
+              "displayName": "Rate diff."
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Compared Rate Difference"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FX Trade Reconciliation.Compared Rate Difference)",
+              "nativeQueryRef": "Truncated rate diff.",
+              "displayName": "Truncated rate diff."
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Quantum Trade Date Display"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(FX Trade Reconciliation.Quantum Trade Date Display)",
+              "nativeQueryRef": "Quantum trade date",
+              "displayName": "Quantum trade date"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Atlas Trade Date Display"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(FX Trade Reconciliation.Atlas Trade Date Display)",
+              "nativeQueryRef": "Atlas trade date",
+              "displayName": "Atlas trade date"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Quantum Maturity Display"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(FX Trade Reconciliation.Quantum Maturity Display)",
+              "nativeQueryRef": "Quantum maturity",
+              "displayName": "Quantum maturity"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Atlas Maturity Display"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(FX Trade Reconciliation.Atlas Maturity Display)",
+              "nativeQueryRef": "Atlas maturity",
+              "displayName": "Atlas maturity"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Comment"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(FX Trade Reconciliation.Comment)",
+              "nativeQueryRef": "Comment",
+              "displayName": "Comment"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Rate Precision Assumption"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(FX Trade Reconciliation.Rate Precision Assumption)",
+              "nativeQueryRef": "Rate Precision Assumption",
+              "displayName": "Rate Precision Assumption"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Quantum Other Currency"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(FX Trade Reconciliation.Quantum Other Currency)",
+              "nativeQueryRef": "Other ccy",
+              "displayName": "Other ccy"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Quantum Other Amount"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FX Trade Reconciliation.Quantum Other Amount)",
+              "nativeQueryRef": "Quantum other leg",
+              "displayName": "Quantum other leg"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Atlas Lots"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FX Trade Reconciliation.Atlas Lots)",
+              "nativeQueryRef": "Atlas lots",
+              "displayName": "Atlas lots"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Quantum Rate 2dp"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FX Trade Reconciliation.Quantum Rate 2dp)",
+              "nativeQueryRef": "Quantum rate 2dp",
+              "displayName": "Quantum rate 2dp"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Atlas Rate 2dp"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FX Trade Reconciliation.Atlas Rate 2dp)",
+              "nativeQueryRef": "Atlas rate 2dp",
+              "displayName": "Atlas rate 2dp"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Quantum Rate 3dp"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FX Trade Reconciliation.Quantum Rate 3dp)",
+              "nativeQueryRef": "Quantum rate 3dp",
+              "displayName": "Quantum rate 3dp"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Atlas Rate 3dp"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FX Trade Reconciliation.Atlas Rate 3dp)",
+              "nativeQueryRef": "Atlas rate 3dp",
+              "displayName": "Atlas rate 3dp"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Quantum Rate 4dp"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FX Trade Reconciliation.Quantum Rate 4dp)",
+              "nativeQueryRef": "Quantum rate 4dp",
+              "displayName": "Quantum rate 4dp"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FX Trade Reconciliation"
+                        }
+                      },
+                      "Property": "Atlas Rate 4dp"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FX Trade Reconciliation.Atlas Rate 4dp)",
+              "nativeQueryRef": "Atlas rate 4dp",
+              "displayName": "Atlas rate 4dp"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FX Trade Reconciliation"
+                  }
+                },
+                "Property": "Month"
+              }
+            },
+            "direction": "Ascending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FX Trade Reconciliation"
+                  }
+                },
+                "Property": "Risk Center"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "FX Trade Reconciliation.Month"
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "FX Trade Reconciliation.Currency Pair"
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "FX Trade Reconciliation.Compared Currency"
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "FX Trade Reconciliation.Atlas Company"
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "FX Trade Reconciliation.Risk Center"
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "FX Trade Reconciliation.Outcome"
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "FX Trade Reconciliation.Quantum Deal"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "FX Trade Reconciliation.Atlas Serial"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "FX Trade Reconciliation.Atlas Unique"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "FX Trade Reconciliation.Comment"
+            ],
+            "isCollapsed": true
+          }
+        ],
+        "root": {}
+      }
+    ],
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#18344D'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Not": {
+                              "Expression": {
+                                "Comparison": {
+                                  "ComparisonKind": 0,
+                                  "Left": {
+                                    "Aggregation": {
+                                      "Expression": {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Entity": "FX Trade Reconciliation"
+                                            }
+                                          },
+                                          "Property": "Amount Difference"
+                                        }
+                                      },
+                                      "Function": 0
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "0.0D"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#FFF0CC'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Sum(FX Trade Reconciliation.Amount Difference)"
+          }
+        },
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Not": {
+                              "Expression": {
+                                "Comparison": {
+                                  "ComparisonKind": 0,
+                                  "Left": {
+                                    "Aggregation": {
+                                      "Expression": {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Entity": "FX Trade Reconciliation"
+                                            }
+                                          },
+                                          "Property": "Rate Difference"
+                                        }
+                                      },
+                                      "Function": 0
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "0.0D"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#FFF0CC'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Sum(FX Trade Reconciliation.Rate Difference)"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 3,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "FX Trade Reconciliation"
+                                        }
+                                      },
+                                      "Property": "Amount Difference"
+                                    }
+                                  },
+                                  "Function": 0
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "0.0D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#C00000'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 1,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "FX Trade Reconciliation"
+                                        }
+                                      },
+                                      "Property": "Amount Difference"
+                                    }
+                                  },
+                                  "Function": 0
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "0.0D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#1F4E79'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Sum(FX Trade Reconciliation.Amount Difference)"
+          }
+        },
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "FX Trade Reconciliation"
+                                        }
+                                      },
+                                      "Property": "Trade date difference flag"
+                                    }
+                                  },
+                                  "Function": 3
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'Yes'"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#FFF0CC'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Min(FX Trade Reconciliation.Atlas Trade Date Display)"
+          }
+        },
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "FX Trade Reconciliation"
+                                        }
+                                      },
+                                      "Property": "Maturity day difference flag"
+                                    }
+                                  },
+                                  "Function": 3
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'Yes'"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#FFF0CC'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Min(FX Trade Reconciliation.Atlas Maturity Display)"
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {}
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(FX Trade Reconciliation.Quantum Amount)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(FX Trade Reconciliation.Atlas Amount)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(FX Trade Reconciliation.Amount Difference)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(FX Trade Reconciliation.Quantum Rate)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(FX Trade Reconciliation.Atlas Rate)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(FX Trade Reconciliation.Rate Difference)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(FX Trade Reconciliation.Compared Rate Difference)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(FX Trade Reconciliation.Quantum Other Amount)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(FX Trade Reconciliation.Quantum Rate 2dp)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(FX Trade Reconciliation.Atlas Rate 2dp)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(FX Trade Reconciliation.Quantum Rate 3dp)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(FX Trade Reconciliation.Atlas Rate 3dp)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(FX Trade Reconciliation.Quantum Rate 4dp)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(FX Trade Reconciliation.Atlas Rate 4dp)"
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "layout": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabular'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'PAIRED CANDIDATES | Quantum / Atlas side by side | Scroll right for dates, comments and precision detail'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#18344D'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a1b2c3d4e5f607182930",
+        "ordinal": 0,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FX Trade Reconciliation"
+              }
+            },
+            "Property": "FX Scenario Visible"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "FX Trade Reconciliation",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 0,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "f"
+                        }
+                      },
+                      "Property": "FX Scenario Visible"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "1L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

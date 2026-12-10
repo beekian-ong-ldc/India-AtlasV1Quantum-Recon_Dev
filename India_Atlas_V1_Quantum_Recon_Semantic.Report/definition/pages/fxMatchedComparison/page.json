@@ -1,0 +1,114 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "fxMatchedComparison",
+  "displayName": "FX matched comparison",
+  "displayOption": "FitToPage",
+  "height": 1100,
+  "width": 1800,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fxMatchedComparisonScope",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FX Trade Reconciliation"
+              }
+            },
+            "Property": "Outcome"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "FX Trade Reconciliation",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "f"
+                          }
+                        },
+                        "Property": "Outcome"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Exact candidate'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Flagged candidate'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F6FA'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "matchedPairs",
+      "target": "fxMatchedComparisonMonth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "matchedPairs",
+      "target": "fxMatchedComparisonCenter",
+      "type": "NoFilter"
+    },
+    {
+      "source": "matchedPairs",
+      "target": "fxMatchedComparisonPair",
+      "type": "NoFilter"
+    },
+    {
+      "source": "matchedPairs",
+      "target": "matchedCategory",
+      "type": "NoFilter"
+    }
+  ]
+}

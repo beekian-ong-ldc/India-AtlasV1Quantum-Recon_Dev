@@ -1,0 +1,143 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "inrPnlMatrix",
+  "position": {
+    "x": 25,
+    "y": 175,
+    "z": 0,
+    "height": 420,
+    "width": 1550,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR PnL Reconciliation"
+                    }
+                  },
+                  "Property": "Risk Center"
+                }
+              },
+              "queryRef": "INR PnL Reconciliation.Risk Center",
+              "nativeQueryRef": "Risk Center",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR Recon Month"
+                    }
+                  },
+                  "Property": "Maturity Month"
+                }
+              },
+              "queryRef": "INR Recon Month.Maturity Month",
+              "nativeQueryRef": "Maturity Month",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR PnL Reconciliation"
+                    }
+                  },
+                  "Property": "Atlas P&L INR"
+                }
+              },
+              "queryRef": "INR PnL Reconciliation.Atlas P&L INR",
+              "nativeQueryRef": "Atlas P&L INR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR PnL Reconciliation"
+                    }
+                  },
+                  "Property": "Quantum P&L INR"
+                }
+              },
+              "queryRef": "INR PnL Reconciliation.Quantum P&L INR",
+              "nativeQueryRef": "Quantum P&L INR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR PnL Reconciliation"
+                    }
+                  },
+                  "Property": "P&L Residual INR"
+                }
+              },
+              "queryRef": "INR PnL Reconciliation.P&L Residual INR",
+              "nativeQueryRef": "P&L Residual INR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR PnL Reconciliation"
+                    }
+                  },
+                  "Property": "Explained Inter-platform INR"
+                }
+              },
+              "queryRef": "INR PnL Reconciliation.Explained Inter-platform INR",
+              "nativeQueryRef": "Explained Inter-platform INR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "INR PnL Reconciliation"
+                    }
+                  },
+                  "Property": "Unexplained P&L INR"
+                }
+              },
+              "queryRef": "INR PnL Reconciliation.Unexplained P&L INR",
+              "nativeQueryRef": "Unexplained P&L INR"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'LEGACY DEVELOPMENT - settlement unverified; INR P&L by profit centre and maturity month'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

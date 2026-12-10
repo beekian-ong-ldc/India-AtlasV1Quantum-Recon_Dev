@@ -1,0 +1,41 @@
+/// Disconnected selectable scenarios; OR semantics are implemented by the detail visual filter measure.
+table 'FX Scenario Selector'
+
+	column Category
+		isNameInferred
+		sourceColumn: [Category]
+
+	column Scenario
+		isNameInferred
+		sourceColumn: [Scenario]
+
+	column Code
+		isNameInferred
+		sourceColumn: [Code]
+
+	partition 'FX Scenario Selector' = calculated
+		mode: import
+		source =
+				DATATABLE("Category", STRING, "Scenario", STRING, "Code", STRING, {
+				 {"Atlas review", BLANK(), "atlas-review"},
+				 {"Atlas review: Rollover candidate", "Rollover candidate", "roll"},
+				 {"Atlas review: Sweep candidate", "Sweep candidate", "sweep"},
+				 {"Atlas review: Close-out candidate", "Close-out candidate", "close"},
+				 {"Atlas review: Transfer candidate", "Transfer candidate", "transfer"},
+				 {"Atlas review: SWPINTPL indicator", "SWPINTPL indicator", "swp"},
+				 {"Atlas review: Other", "Other Atlas review", "other-review"},
+				 {"Atlas only", BLANK(), "atlas-only"},
+				 {"Quantum only", BLANK(), "quantum-only"},
+				 {"Quantum review", BLANK(), "quantum-review"},
+				 {"Exact candidate", BLANK(), "exact"},
+				 {"Flagged candidate", BLANK(), "flagged"},
+				 {"No unique eligible match", BLANK(), "no-match"},
+				 {"Amount differs", BLANK(), "amount"},
+				 {"Rate differs", BLANK(), "rate"},
+				 {"Trade date differs", BLANK(), "trade-date"},
+				 {"Maturity day differs", BLANK(), "maturity"},
+				 {"Counterpart suggested", BLANK(), "counterpart"},
+				 {"Mapping review", BLANK(), "mapping"},
+				 {"Rate precision review", BLANK(), "precision"}
+				})
+

@@ -1,0 +1,602 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "unmatchedAtlas",
+  "position": {
+    "x": 24,
+    "y": 658,
+    "z": 12,
+    "height": 414,
+    "width": 1752,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Month",
+              "nativeQueryRef": "Month",
+              "displayName": "Month"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Risk Center"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Risk Center",
+              "nativeQueryRef": "Risk Center",
+              "displayName": "Risk Center"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Currency Pair"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Currency Pair",
+              "nativeQueryRef": "Currency Pair",
+              "displayName": "Currency Pair"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Compared Currency"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Compared Currency",
+              "nativeQueryRef": "Ccy",
+              "displayName": "Ccy"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Atlas Company"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Atlas Company",
+              "nativeQueryRef": "Co.",
+              "displayName": "Co."
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Atlas Serial"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Atlas Serial",
+              "nativeQueryRef": "Serial",
+              "displayName": "Serial"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Atlas Unique"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Atlas Unique",
+              "nativeQueryRef": "Unique",
+              "displayName": "Unique"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Atlas Amount"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Atlas Amount",
+              "nativeQueryRef": "Atlas amount",
+              "displayName": "Atlas amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Atlas Rate"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Atlas Rate",
+              "nativeQueryRef": "Atlas rate",
+              "displayName": "Atlas rate"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Atlas Trade Date Display"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Atlas Trade Date Display",
+              "nativeQueryRef": "Trade date",
+              "displayName": "Trade date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Atlas Maturity Display"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Atlas Maturity Display",
+              "nativeQueryRef": "Maturity",
+              "displayName": "Maturity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Possible Counterpart"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Possible Counterpart",
+              "nativeQueryRef": "Suggested Quantum counterpart (not matched)",
+              "displayName": "Suggested Quantum counterpart (not matched)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Outcome"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Outcome",
+              "nativeQueryRef": "Outcome",
+              "displayName": "Outcome"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Atlas Flow"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Atlas Flow",
+              "nativeQueryRef": "Flow (provisional)",
+              "displayName": "Flow (provisional)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Atlas Department"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Atlas Department",
+              "nativeQueryRef": "Dept",
+              "displayName": "Dept"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Atlas Instrument"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Atlas Instrument",
+              "nativeQueryRef": "Instrument",
+              "displayName": "Instrument"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Atlas Lots"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Atlas Lots",
+              "nativeQueryRef": "Lots",
+              "displayName": "Lots"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Atlas Memo"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Atlas Memo",
+              "nativeQueryRef": "Memo",
+              "displayName": "Memo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Trade Reconciliation"
+                    }
+                  },
+                  "Property": "Comment"
+                }
+              },
+              "queryRef": "FX Trade Reconciliation.Comment",
+              "nativeQueryRef": "Comment",
+              "displayName": "Comment"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FX Trade Reconciliation"
+                  }
+                },
+                "Property": "Month"
+              }
+            },
+            "direction": "Ascending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FX Trade Reconciliation"
+                  }
+                },
+                "Property": "Risk Center"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#18344D'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "FX Trade Reconciliation.Atlas Amount"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "FX Trade Reconciliation.Atlas Rate"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ATLAS | Unpaired records including rollover, sweep and close-out review'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#18344D'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a1b2c3d4e5f607182930",
+        "ordinal": 0,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FX Trade Reconciliation"
+              }
+            },
+            "Property": "FX Scenario Visible"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "FX Trade Reconciliation",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 0,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "f"
+                        }
+                      },
+                      "Property": "FX Scenario Visible"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "1L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "unmatchedAtlasScope",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FX Trade Reconciliation"
+              }
+            },
+            "Property": "Outcome"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "FX Trade Reconciliation",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "f"
+                          }
+                        },
+                        "Property": "Outcome"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Atlas only'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Atlas review'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

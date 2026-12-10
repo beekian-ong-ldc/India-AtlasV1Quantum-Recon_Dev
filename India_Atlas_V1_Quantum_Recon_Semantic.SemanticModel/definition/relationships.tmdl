@@ -75,25 +75,61 @@ relationship eab710b2-ff82-4111-a2e2-08822c072ee9
 	fromColumn: 'INR Recon Month'.Date
 	toColumn: LocalDateTable_1d412d62-899a-4793-86c6-74d879c72d15.Date
 
-relationship eb769108-a7d8-41e6-9e55-2f6cc442f348
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'INR Converted Candidates'.'Atlas Trade Date'
-	toColumn: LocalDateTable_19018d60-b8b8-4feb-a2cb-a128ebef5e5e.Date
-
-relationship 34c28a78-b0c2-41af-8ee9-8a6efb818fe4
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'INR Converted Candidates'.'Atlas Expiry'
-	toColumn: LocalDateTable_6fc90a21-765a-4018-b924-e0b690fccfcb.Date
-
-relationship 851216a4-7014-9a22-efe1-1f315b611ba0
-	fromColumn: 'INR Converted Candidates'.Month
-	toColumn: 'INR Recon Month'.Date
-
 relationship 7b2dfcfd-7237-128d-2318-6262334c8e02
 	fromColumn: 'INR Reconciliation'.Month
 	toColumn: 'INR Recon Month'.Date
 
-relationship INRViewMonth
-	fromColumn: 'INR Candidate View'.Month
+relationship INRPnlMonth
+	fromColumn: 'INR PnL Reconciliation'.Month
 	toColumn: 'INR Recon Month'.Date
+
+relationship 89e3fb10-5c4b-4864-8b16-88035600bff3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'INR Reconciliation'.'Atlas Trade Date Display'
+	toColumn: LocalDateTable_417f529e-cf77-4d7f-9de0-ad879df4b8af.Date
+
+relationship ada58522-ab6f-4954-be26-d9f466fb5117
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'INR Reconciliation'.'Atlas Expiry Display'
+	toColumn: LocalDateTable_607d03d1-ee4b-4a60-8ddc-1158944fb0a4.Date
+
+relationship 724d6023-f8d4-473a-a608-c3116a316767
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'INR Reconciliation'.'Atlas Sett Date Raw Display'
+	toColumn: LocalDateTable_25eef752-92e5-467b-aab5-5146fd0c31e5.Date
+
+relationship 4195f944-bed4-441e-8a5d-74a6998cf38a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'INR Reconciliation'.'Quantum Trade Date Display'
+	toColumn: LocalDateTable_6d9681a2-d0c1-4752-bbba-81b509a20356.Date
+
+relationship 26a74596-0d4c-440f-a1d9-72b9a7170afe
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'INR Reconciliation'.'Quantum Maturity Display'
+	toColumn: LocalDateTable_436e86cf-1bf6-48f5-9746-1aff5edf4e5b.Date
+
+relationship 83463744-06c0-4772-96f9-324d733a0f63
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'FX Trade Reconciliation'.Month
+	toColumn: LocalDateTable_23aa54cf-e7e8-4bc6-a4cb-ffeb878334ec.Date
+
+relationship fdcb6a8a-2856-47db-918e-22a1e8b3ca57
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'FX Trade Reconciliation'.'Atlas Trade Date Display'
+	toColumn: LocalDateTable_63d6e53b-1d2d-43fa-b9e4-2946b5e06ceb.Date
+
+relationship 338ba9e1-70f6-453b-ae72-219f085ab5ce
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'FX Trade Reconciliation'.'Atlas Maturity Display'
+	toColumn: LocalDateTable_c92d2616-92d0-45ea-a781-d2451f078a96.Date
+
+relationship 69aca12c-bcc8-4e70-8ea5-155bb6d2a3af
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'FX Trade Reconciliation'.'Quantum Trade Date Display'
+	toColumn: LocalDateTable_9ae503f6-cfcb-4962-9d0e-5abfb8abfa46.Date
+
+relationship 3569c015-e4d4-4af2-af5b-f8b52bef5a56
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'FX Trade Reconciliation'.'Quantum Maturity Display'
+	toColumn: LocalDateTable_25996ce8-c7c4-4b01-8dc2-4140a9ae2d72.Date
 

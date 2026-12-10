@@ -25,13 +25,6 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table DateTableTemplate_e32524c4-9c7d-4888-93f9-1b1c0964467d
-ref table DealNumber
-ref table 'Maturity Date Table'
-ref table 'Deal Date Table'
-ref table 'Measure table'
-ref table FinalKey
-ref table 'Report Date Table v1'
-ref table Company
 ref table allfut
 ref table LocalDateTable_8f5b3961-1009-40f4-8c0f-28c3d9273137
 ref table LocalDateTable_74c0019a-6257-4a11-a1f9-3f49c068d02d
@@ -53,12 +46,21 @@ ref table Today
 ref table LocalDateTable_258ad31b-326b-4ca2-9da0-7ad478822361
 ref table DimRiskCenter
 ref table 'INR Reconciliation'
-ref table 'INR Converted Candidates'
 ref table 'INR Recon Month'
 ref table LocalDateTable_1d412d62-899a-4793-86c6-74d879c72d15
-ref table LocalDateTable_19018d60-b8b8-4feb-a2cb-a128ebef5e5e
-ref table LocalDateTable_6fc90a21-765a-4018-b924-e0b690fccfcb
-ref table 'INR Candidate View'
+ref table 'INR PnL Reconciliation'
+ref table 'FX Trade Reconciliation'
+ref table LocalDateTable_417f529e-cf77-4d7f-9de0-ad879df4b8af
+ref table LocalDateTable_607d03d1-ee4b-4a60-8ddc-1158944fb0a4
+ref table LocalDateTable_25eef752-92e5-467b-aab5-5146fd0c31e5
+ref table LocalDateTable_6d9681a2-d0c1-4752-bbba-81b509a20356
+ref table LocalDateTable_436e86cf-1bf6-48f5-9746-1aff5edf4e5b
+ref table LocalDateTable_23aa54cf-e7e8-4bc6-a4cb-ffeb878334ec
+ref table LocalDateTable_63d6e53b-1d2d-43fa-b9e4-2946b5e06ceb
+ref table LocalDateTable_c92d2616-92d0-45ea-a781-d2451f078a96
+ref table LocalDateTable_9ae503f6-cfcb-4962-9d0e-5abfb8abfa46
+ref table LocalDateTable_25996ce8-c7c4-4b01-8dc2-4140a9ae2d72
+ref table 'FX Scenario Selector'
 
 ref cultureInfo en-US
 

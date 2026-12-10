@@ -1,0 +1,168 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "fxUnmatchedReview",
+  "displayName": "FX unmatched review",
+  "displayOption": "FitToPage",
+  "height": 1100,
+  "width": 1800,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fxUnmatchedReviewScope",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FX Trade Reconciliation"
+              }
+            },
+            "Property": "Outcome"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "FX Trade Reconciliation",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "f"
+                          }
+                        },
+                        "Property": "Outcome"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Atlas only'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Atlas review'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Quantum only'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Quantum review'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F6FA'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "unmatchedQuantum",
+      "target": "unmatchedAtlas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "unmatchedQuantum",
+      "target": "fxUnmatchedReviewMonth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "unmatchedQuantum",
+      "target": "fxUnmatchedReviewCenter",
+      "type": "NoFilter"
+    },
+    {
+      "source": "unmatchedQuantum",
+      "target": "fxUnmatchedReviewPair",
+      "type": "NoFilter"
+    },
+    {
+      "source": "unmatchedQuantum",
+      "target": "unmatchedSuggested",
+      "type": "NoFilter"
+    },
+    {
+      "source": "unmatchedQuantum",
+      "target": "unmatchedOutcome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "unmatchedAtlas",
+      "target": "unmatchedQuantum",
+      "type": "NoFilter"
+    },
+    {
+      "source": "unmatchedAtlas",
+      "target": "fxUnmatchedReviewMonth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "unmatchedAtlas",
+      "target": "fxUnmatchedReviewCenter",
+      "type": "NoFilter"
+    },
+    {
+      "source": "unmatchedAtlas",
+      "target": "fxUnmatchedReviewPair",
+      "type": "NoFilter"
+    },
+    {
+      "source": "unmatchedAtlas",
+      "target": "unmatchedSuggested",
+      "type": "NoFilter"
+    },
+    {
+      "source": "unmatchedAtlas",
+      "target": "unmatchedOutcome",
+      "type": "NoFilter"
+    }
+  ]
+}

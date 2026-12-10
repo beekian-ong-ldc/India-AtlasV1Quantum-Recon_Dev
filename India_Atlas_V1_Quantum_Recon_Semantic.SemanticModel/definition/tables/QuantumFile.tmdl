@@ -370,6 +370,18 @@ table QuantumFile
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Number of Lots'
+		dataType: double
+		lineageTag: b66a0f97-ffc1-4776-806e-52c6610933d8
+		summarizeBy: none
+		sourceColumn: Number of Lots
+
+	column 'Open Lot'
+		dataType: double
+		lineageTag: 82afaff1-cb90-4374-b4db-bcfc5f1a3bc5
+		summarizeBy: none
+		sourceColumn: Open Lot
+
 	partition QuantumFile = m
 		mode: import
 		source =
@@ -539,7 +551,7 @@ table QuantumFile
 				            SheetsOnly{0}[Data],
 				  #"Removed top rows" = Table.Skip(SelectedSheet, 3),
 				  #"Promoted headers" = Table.PromoteHeaders(#"Removed top rows", [PromoteAllScalars = true]),
-				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Single line", type text}, {"Deal No", Int64.Type}, {"SBOX", type text}, {"Region", type text}, {"Entity", type text}, {"Instrument", type text}, {"Counterparty", type text}, {"Counterparty type", type text}, {"BuySell", type text}, {"Currency Pair", type text}, {"FV1&FV2", type number}, {"Today MTM", type number}, {"D-1 MTM", type number}, {"Y-1 MTM", Int64.Type}, {"PnL", type number}, {"Y-1 PnL", Int64.Type}, {"DTD PnL (USD)", type number}, {"MTD PnL (USD)", type number}, {"YTD PnL (USD)", type number}, {"PastCash YTD", type number}, {"YTD MTM", type number}, {"Futures Contract and sec ID", type text}, {"Deal_Date", type date}, {"MATURITY_Date", type date}, {"Number of Lots", Int64.Type}, {"Security ID", type text}, {"CallPut", type text}, {"PutCallCCY", type text}, {"Strike Rate", Int64.Type}, {"Realized PnL at maturity in USD", type number}, {"Open Lot", Int64.Type}, {"FixedFloating", type text}, {"CCY1 and 2", type text}, {"contract_rate", type number}, {"Fix Rate", type number}, {"FX_Factor_Maturity", type number}, {"FX_Fwd_Factor", type number}, {"Discount Factor", type number}, {"Currency", type text}, {"NDF Fixing Date", type date}, {"Profit/Risk Center", type text}, {"D1_ Security ID ISIN", type text}, {"P1_Coupon Accrual", Int64.Type}, {"P2_Coupon Accrual", Int64.Type}, {"Current Maturity Date", type date}, {"UNWIND", type text}}, "en-US"),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Single line", type text}, {"Deal No", Int64.Type}, {"SBOX", type text}, {"Region", type text}, {"Entity", type text}, {"Instrument", type text}, {"Counterparty", type text}, {"Counterparty type", type text}, {"BuySell", type text}, {"Currency Pair", type text}, {"FV1&FV2", type number}, {"Today MTM", type number}, {"D-1 MTM", type number}, {"Y-1 MTM", Int64.Type}, {"PnL", type number}, {"Y-1 PnL", Int64.Type}, {"DTD PnL (USD)", type number}, {"MTD PnL (USD)", type number}, {"YTD PnL (USD)", type number}, {"PastCash YTD", type number}, {"YTD MTM", type number}, {"Futures Contract and sec ID", type text}, {"Deal_Date", type date}, {"MATURITY_Date", type date}, {"Number of Lots", type number}, {"Security ID", type text}, {"CallPut", type text}, {"PutCallCCY", type text}, {"Strike Rate", Int64.Type}, {"Realized PnL at maturity in USD", type number}, {"Open Lot", type number}, {"FixedFloating", type text}, {"CCY1 and 2", type text}, {"contract_rate", type number}, {"Fix Rate", type number}, {"FX_Factor_Maturity", type number}, {"FX_Fwd_Factor", type number}, {"Discount Factor", type number}, {"Currency", type text}, {"NDF Fixing Date", type date}, {"Profit/Risk Center", type text}, {"D1_ Security ID ISIN", type text}, {"P1_Coupon Accrual", Int64.Type}, {"P2_Coupon Accrual", Int64.Type}, {"Current Maturity Date", type date}, {"UNWIND", type text}}, "en-US"),
 				    // ---------------------------------------------------------
 				    // Split and classify the Counterparty value
 				    //
@@ -775,7 +787,7 @@ table QuantumFile
 				    #"Merged columns" = Table.CombineColumns(#"Filtered rows 1", {"Profit/Risk Center", "Atlas_profitRisk_center"}, Combiner.CombineTextByDelimiter("", QuoteStyle.None), "Profit Risk Center"),
 				    //remove rows without profit center code
 				    #"Filtered rows" = Table.SelectRows(#"Merged columns", each ([Profit Risk Center] <> "")),
-				  #"Removed columns" = Table.RemoveColumns(#"Filtered rows", {"Futures Contract and sec ID", "Delivery Month", "Security ID", "CallPut", "PutCallCCY", "FixedFloating", "D1_ Security ID ISIN", "UNWIND", "P2_Coupon Accrual", "P1_Coupon Accrual", "Number of Lots", "Strike Rate", "Open Lot"}),
+				  #"Removed columns" = Table.RemoveColumns(#"Filtered rows", {"Futures Contract and sec ID", "Delivery Month", "Security ID", "CallPut", "PutCallCCY", "FixedFloating", "D1_ Security ID ISIN", "UNWIND", "P2_Coupon Accrual", "P1_Coupon Accrual", "Strike Rate"}),
 				  #"Added custom" = Table.TransformColumnTypes(Table.AddColumn(#"Removed columns", "Compound key", each Text.Combine({Text.From([Profit Risk Center]), Date.ToText([MATURITY_Date], "yyyyMMdd"), Number.ToText([#"FV1&FV2"], "0.000"), Number.ToText([contract_rate], "0.00000")}, "|")), {{"Compound key", type text}})
 				in
 				    #"Added custom"
