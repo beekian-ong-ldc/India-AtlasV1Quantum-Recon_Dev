@@ -8,6 +8,8 @@
   - [2.2 Multi-currency development view v0.3.0 - 10 December 2026](#22-multi-currency-development-view-v030---10-december-2026)
   - [2.3 Independent FX scenarios - 10 December 2026](#23-independent-fx-scenarios---10-december-2026)
   - [2.4 Controller comparison pages - 10 December 2026](#24-controller-comparison-pages---10-december-2026)
+  - [2.5 USD notional comparison - 14 December 2026](#25-usd-notional-comparison---14-december-2026)
+  - [2.6 USD P&L page - 14 December 2026](#26-usd-pl-page---14-december-2026)
 - [3. Recommended design](#3-recommended-design)
 - [4. Minimum Power BI outputs](#4-minimum-power-bi-outputs)
 
@@ -142,6 +144,31 @@ The detail table's hidden `FX Scenario Visible` measure applies **OR** across se
 - The visible precision warning is deliberate: `Rate precision review` indicates an assumption, not necessarily a differing rate, and can apply to exact candidates. Scenario counts overlap and must not be added together. Suggested counterparts may be at other centers and are not matched pairs; align shared filters manually without interpreting row position as a pairing.
 
 See [validation 1.18](./Guidebook_Validation.md#118-controller-comparison-pages---10-december-2026) for the loaded snapshot and checks. Source completeness, comparable rollover lots and production acceptance remain outside this report-layout change.
+
+## 2.5 USD notional comparison - 14 December 2026
+
+Implements the [14 December development decision](./Guidebook_Business.md#23-usd-notional-review-decision---14-december-2026). The former `P&L` tab (`inrPnlDev`) is renamed **USD notional comparison** and explicitly states **NOT realised P&L**. The old INR model tables and measures remain; only their page visuals are replaced.
+
+- **Population:** 2026 maturity months, January through the current December month, USD/INR only. The shared `FX Trade Reconciliation` calculated partition starts at January 2026; all three earlier FX pages have an explicit October-onward page filter, retaining missing-month review rows. Source queries, candidate rules and the report/model dependency version `0.3.0` are unchanged.
+- **Amounts:** signed Atlas USD lots versus the unique consistent Quantum USD leg; see [canonical lineage](./Guidebook_Data_Mapping.md#35-usd-notional-review---14-december-2026). All review flows and one-sided records remain in aggregate positions. No FX-rate conversion is used.
+- **Trade check:** only existing exact/flagged candidate pairs receive `Within USD 1` or `Above USD 1`, based on the unrounded absolute signed USD difference. Missing paired inputs receive `Review - missing USD`; other records are `Not paired`. This is a supplemental USD check, not a new pairing algorithm or rollover-lot approval.
+- **Group presentation:** risk-center/maturity-month positions are classified using the complete loaded source population, not selected paired trades. `Net-flat - settlement unverified` requires both signed USD positions to round to zero at cents precision, with both sources present and valid. This is not a USD 1 aggregate tolerance. Nonzero positions are `Open / review`; absent sources or missing direction/amount/group inputs are explicit review groups. None is labelled settled.
+- **Layout:** 1800 x 1100, matching the controller pages' navy/white/pale-background style. Three dropdowns filter all visuals, bound to the same `Month`, `Risk Center` and `Currency Pair` fields as the other FX pages (the category selector is intentionally omitted). Four cards show paired checks within/above USD 1, unpaired records and USD-input review rows. Separate tables show net-flat groups, open/source-review groups and paired-trade detail. Aggregate differences have no pass/fail status or conditional tolerance. Detail differences above USD 1 have an amber background.
+- **Interaction:** table selections do not cross-filter other tables, cards or slicers; use the slicers for a consistent page population. Source completeness/cutoff warnings remain visible.
+
+This design intentionally does not implement native realised USD P&L, INR cash-flow conversion, transfer-P&L explanations, the proposed one-sided-deal P&L slicer, new matching rules or production acceptance.
+
+**Superseded on the page, 14 December 2026:** the notional visuals were removed by [2.6](#26-usd-pl-page---14-december-2026). The `FX Trade Reconciliation` USD columns and measures remain in the model, and [validate_usd_notional.dax](../query/validate_usd_notional.dax) still applies.
+
+## 2.6 USD P&L page - 14 December 2026
+
+Implements [Business 2.4](./Guidebook_Business.md#24-usd-pl-page-decision---14-december-2026). Page `inrPnlDev`, display name **P&L (USD)**.
+
+- **Source:** existing `INR PnL Reconciliation` (risk center x maturity month) plus `QuantumFile`. No relationships added; measures filter `QuantumFile` by month and `Profit Risk Center`.
+- **Measures (folder `USD P&L`):** `Quantum P&L USD`, `Atlas P&L USD`, `P&L Difference USD` (Atlas - Quantum), `Quantum YTD P&L USD` (reference), `P&L Basis`. Lineage in [Data Mapping 3.6](./Guidebook_Data_Mapping.md#36-usd-pl-measures---14-december-2026).
+- **Basis label:** `MTM` when Quantum's discount factor is below 1; `Review - open after maturity` when a matured cell's existing `Position Status` is not `Closed`; `Review - no unique rate` when a month lacks a single Quantum rate (Atlas is then blank); otherwise `Realised`. Mixed totals show the review label first.
+- **Layout:** the theme is unchanged. Month and Risk Center dropdowns; four cards (Quantum, Atlas, Difference, Quantum YTD reference); a Month → Risk Center matrix with subtotals. Review basis cells are amber; differences are red when negative and blue when positive. There is no aggregate pass/fail tolerance.
+- **Scope:** page filter on `INR PnL Reconciliation[Month]` for 2026. Open months maturing in 2027 are outside the page. The `Month` column now displays `mmm yyyy`.
 
 # 3. Recommended design
 

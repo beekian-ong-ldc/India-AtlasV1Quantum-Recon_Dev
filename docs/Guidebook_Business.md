@@ -6,6 +6,8 @@
 - [2. Scope and users](#2-scope-and-users)
   - [2.1 9 December 2026 clarification](#21-9-december-2026-clarification)
   - [2.2 10 December 2026 questionnaire direction](#22-10-december-2026-questionnaire-direction)
+  - [2.3 USD notional review decision - 14 December 2026](#23-usd-notional-review-decision---14-december-2026)
+  - [2.4 USD P&L page decision - 14 December 2026](#24-usd-pl-page-decision---14-december-2026)
 - [3. Stakeholders and observed ownership](#3-stakeholders-and-observed-ownership)
 - [4. Confirmed operating guidance](#4-confirmed-operating-guidance)
 - [5. Decisions blocking production](#5-decisions-blocking-production)
@@ -103,6 +105,30 @@ The [mapping guidebook](./Guidebook_Data_Mapping.md#4-mapping-controls-and-gaps)
 **Later clarification, 10 December 2026 (Bee Kian Ong, this session):** require an exact lot match for rollover matching only, rather than for every trade. Keep the existing five in-scope counterparties and include their relevant currency pairs. Show Atlas and Quantum rates truncated to two, three and four decimal places; original source precision remains uncertain and must be flagged for review. Rollover candidates remain review-only until identification and grouping rules are established. These directions supersede conflicting lot and currency-scope statements above for development, not production finance approval.
 
 **Additional development choices, 10 December 2026 (Bee Kian Ong, this session):** use signed Atlas `NSEMYR` `ConValue` against the Quantum USD/MYR MYR leg as a flagged candidate mapping; use minimum numeric decimal places as a flagged development assumption when original rate precision is unavailable. Keep the legacy P&L page visible with an explicit settlement-unverified warning. These are not evidence of finance approval or validated settlement; the exploratory MYR check and its limitations are in [validation 1.14](./Guidebook_Validation.md#114-quantum-lot-fields---10-december-2026).
+
+## 2.3 USD notional review decision - 14 December 2026
+
+**Approved for development:** Bee Kian Ong, this session, 14 December 2026. After investigation distinguished USD notionals from actual P&L, the user explicitly chose **USD notional comparison**, signed Atlas lots against Quantum's USD leg, and requested 2026 YTD. This changes the former P&L page's purpose; it does not approve or implement a realised-P&L control.
+
+- Use the `FX matched comparison` theme and Month, Risk Center and Currency Pair slicers; omit Comparison Categories.
+- Follow USD/INR logic. Do not extend the notional calculation to USD/MYR.
+- Accept absolute USD differences **up to and including 1** on existing paired candidates only. The user explained that Atlas lots do not retain decimals. Do not apply a pass/fail tolerance to aggregate differences or change the existing candidate-pairing rules.
+- Separate open/source-review groups from net-flat groups and state that settlement is unverified.
+- Source/cutoff acceptance, finance sign-off and actual settled P&L remain unresolved. The other FX pages keep their October-onward scope.
+
+Implementation and field lineage are canonical in [Design 2.5](./Guidebook_Design.md#25-usd-notional-comparison---14-december-2026) and [Data Mapping 3.5](./Guidebook_Data_Mapping.md#35-usd-notional-review---14-december-2026).
+
+## 2.4 USD P&L page decision - 14 December 2026
+
+**Approved for development:** Bee Kian Ong, this session, 14 December 2026. Supersedes the notional page in [2.3](#23-usd-notional-review-decision---14-december-2026); the user asked for month-to-month USD P&L totals with separate Quantum and Atlas columns.
+
+- Remove the notional comparison from the page.
+- Value Atlas with Quantum's monthly `FX_Fwd_Factor` and `Discount Factor`: `(Atlas USD net + Atlas INR / FX_Fwd_Factor) x Discount Factor`. Not finance-approved.
+- Show unmatured months at MTM. The user was unsure which Quantum basis applies, so show realised/MTM as the comparison and Quantum `YTD PnL (USD)` as a reference only.
+- Rebind Month and Risk Center slicers to the P&L table; drop Currency Pair (USD/INR only). Rows expand from month to risk center.
+- Unresolved: whether finance accepts Quantum rates for Atlas valuation, and which Quantum basis is authoritative.
+
+Implementation is in [Design 2.6](./Guidebook_Design.md#26-usd-pl-page---14-december-2026).
 
 # 3. Stakeholders and observed ownership
 

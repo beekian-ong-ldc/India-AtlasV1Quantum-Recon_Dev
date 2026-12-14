@@ -9,6 +9,8 @@
   - [3.2 INR reconciliation fields v0.2.0 - 8 December 2026](#32-inr-reconciliation-fields-v020---8-december-2026)
   - [3.3 Dept 122 loaded-model observation - 10 December 2026](#33-dept-122-loaded-model-observation---10-december-2026)
   - [3.4 Multi-currency development fields v0.3.0 - 10 December 2026](#34-multi-currency-development-fields-v030---10-december-2026)
+  - [3.5 USD notional review - 14 December 2026](#35-usd-notional-review---14-december-2026)
+  - [3.6 USD P&L measures - 14 December 2026](#36-usd-pl-measures---14-december-2026)
 - [4. Mapping controls and gaps](#4-mapping-controls-and-gaps)
 
 **Working baseline:** [Guidebook index](./India_Atlas_V1_Quantum_FX_Recon_Guidebook.md). Mappings below are observed or proposed unless explicitly marked confirmed.
@@ -133,6 +135,37 @@ These are development mappings, not finance-approved lineage. The [review table]
 | Review labels | `Memo` and `Instrument`, heuristically classified | Pair, currency, identifiers and leg consistency |
 
 USD/MYR sign and `ConValue` meaning remain an explicitly flagged development candidate. Unsupported Quantum pairs are displayed by currency leg for review, not matched. Missing compared legs and missing months are retained for review. Original source precision, lot equivalence and pair coverage are not established.
+
+## 3.5 USD notional review - 14 December 2026
+
+**Confirmed in the loaded Desktop model and local definitions; development use approved by Bee Kian Ong on 14 December 2026.** Applies only to USD/INR; not P&L, settlement proof, a currency conversion, or approval of comparable rollover lots.
+
+| Review field | Lineage and treatment |
+| --- | --- |
+| `Atlas Lots` | Direct `allfut[Lots]`, an unsigned USD principal in the checked population. It is not a number of standard contract lots and is not P&L. |
+| `Atlas USD Signed` | Source `Buy/Sell`: Buy = negative lots (USD paid), Sell = positive lots (USD received). Use direction directly, including zero-INR-value trades; do not infer direction from INR amount. Preserve raw lots separately. |
+| `Quantum Other Amount` | `QuantumFile[FV1&FV2]` from the unique other-currency row with the same deal, pair and risk center. The existing other-leg status also verifies currency USD, rate, trade date and maturity consistency. |
+| `Quantum USD Signed` | The other amount only when currency is USD and other-leg status is `One other leg`; retain a standalone selected USD row's own amount when the compared INR leg is absent. Missing/ambiguous inputs remain blank and are counted for review, not replaced with zero. |
+| `USD Pair Difference` | Signed Atlas USD minus signed Quantum USD, only for existing paired candidates with both inputs. |
+| `USD Pair Check` | Inclusive absolute USD 1 check on existing paired candidates; explicit missing-input and not-paired labels. No aggregate pass/fail tolerance. |
+| `USD Maturity Month` | `FX Trade Reconciliation[Month]`, displayed as `yyyy-MM`; inherited Atlas prompt month or Quantum maturity month. |
+| `USD Position Group` | Complete source USD positions by risk center and maturity month, including `NSEFX` and `SWPINTPL` INR Atlas rows and USD/INR Quantum USD legs. Both nonempty sources must net to USD 0.00 at cents precision to be net-flat. Missing inputs/sources are review groups; nonzero positions are open/review. |
+
+**Observed valuation distinction:** Quantum `Realized PnL at maturity in USD` contains converted cash flows on both legs. October and November INR-leg values reconcile to `FV1&FV2 / FX_Factor_Maturity`, using respectively 94.9496 and 92.3253 in this snapshot. Those rates are not used in the approved notional page. A USD leg alone can net to zero while both converted legs have nonzero realised USD.
+
+## 3.6 USD P&L measures - 14 December 2026
+
+**Observed for Quantum; Atlas rule approved for development only (Bee Kian Ong, 14 December 2026).** USD/INR, by `INR PnL Reconciliation` risk center and maturity month.
+
+| Measure | Lineage and treatment |
+| --- | --- |
+| `Quantum P&L USD` | Σ `QuantumFile` USD/INR rows: USD leg `FV1&FV2` + INR leg `FV1&FV2 / FX_Fwd_Factor`, × `Discount Factor`. Reproduces `Realized PnL at maturity in USD` for matured months and `Today MTM` for open months. |
+| `Atlas P&L USD` | `(Atlas USD Net + Atlas Realised INR / F) × DF`, where F and DF are Quantum's single `FX_Fwd_Factor` and `Discount Factor` for that month's INR legs. Atlas inputs are the existing NSEFX values. Blank if the month has no single rate. |
+| `P&L Difference USD` | Atlas − Quantum. |
+| `Quantum YTD P&L USD` | Σ `QuantumFile[YTD PnL (USD)]`; this counts only the 2026 portion of P&L, so there is no Atlas equivalent. |
+| `P&L Basis` | Realised / MTM / review label; see [Design 2.6](./Guidebook_Design.md#26-usd-pl-page---14-december-2026). |
+
+**Limit:** because Atlas uses Quantum's rates, the comparison detects position and cash-flow differences but not rate-source differences. Quantum's valuation date is not recorded in the file.
 
 # 4. Mapping controls and gaps
 

@@ -27,7 +27,87 @@ table 'INR PnL Reconciliation'
 		formatString: #,##0;-#,##0;0
 		lineageTag: 67b7bcd0-4965-4371-a519-dc4158f30371
 
+	/// Quantum USD/INR realised (matured) or MTM (open) USD P&L: (USD leg + INR leg / FX_Fwd_Factor) x Discount Factor. Reproduces Quantum Realized PnL at maturity and Today MTM.
+	measure 'Quantum P&L USD' =
+			SUMX(
+				SUMMARIZE('INR PnL Reconciliation', 'INR PnL Reconciliation'[Month], 'INR PnL Reconciliation'[Risk Center]),
+				VAR m = 'INR PnL Reconciliation'[Month]
+				VAR pc = 'INR PnL Reconciliation'[Risk Center]
+				RETURN SUMX(
+					FILTER(ALL(QuantumFile),
+					    QuantumFile[Currency Pair] = "USD/INR" && QuantumFile[Profit Risk Center] = pc &&
+					    QuantumFile[MATURITY_Date] >= m && QuantumFile[MATURITY_Date] < EDATE(m, 1)),
+					IF(QuantumFile[Currency] = "USD", QuantumFile[FV1&FV2], DIVIDE(QuantumFile[FV1&FV2], QuantumFile[FX_Fwd_Factor])) * QuantumFile[Discount Factor]))
+		formatString: #,##0.00;-#,##0.00;0.00
+		displayFolder: USD P&L
+		lineageTag: de52d775-dd9c-488a-bccc-4bc5190f4846
+
+	/// Development rule approved 14 Dec 2026: (Atlas USD net + Atlas NSEFX INR / Quantum FX_Fwd_Factor) x Quantum Discount Factor for the maturity month. Blank when the month has no single Quantum rate. Not finance-approved.
+	measure 'Atlas P&L USD' =
+			SUMX(
+				SUMMARIZE('INR PnL Reconciliation', 'INR PnL Reconciliation'[Month], 'INR PnL Reconciliation'[Risk Center]),
+				VAR m = 'INR PnL Reconciliation'[Month]
+				VAR Q = FILTER(ALL(QuantumFile), QuantumFile[Currency Pair] = "USD/INR" && QuantumFile[Currency] = "INR" &&
+					QuantumFile[MATURITY_Date] >= m && QuantumFile[MATURITY_Date] < EDATE(m, 1))
+				VAR F = IF(COUNTROWS(DISTINCT(SELECTCOLUMNS(Q, "f", QuantumFile[FX_Fwd_Factor]))) = 1, MAXX(Q, QuantumFile[FX_Fwd_Factor]))
+				VAR DF = IF(COUNTROWS(DISTINCT(SELECTCOLUMNS(Q, "d", QuantumFile[Discount Factor]))) = 1, MAXX(Q, QuantumFile[Discount Factor]))
+				VAR INR = CALCULATE(SUM('INR PnL Reconciliation'[Atlas Realised INR]))
+				VAR USD = CALCULATE(SUM('INR PnL Reconciliation'[Atlas USD Net]))
+				RETURN IF(NOT ISBLANK(F) && NOT ISBLANK(DF), (USD + DIVIDE(INR, F)) * DF))
+		formatString: #,##0.00;-#,##0.00;0.00
+		displayFolder: USD P&L
+		lineageTag: 4b379502-331f-4478-bca0-4af8eeffcf76
+
+	/// Atlas minus Quantum USD P&L. No pass/fail tolerance at aggregate level.
+	measure 'P&L Difference USD' =
+			VAR A = [Atlas P&L USD]
+			VAR Q = [Quantum P&L USD]
+			RETURN IF(NOT ISBLANK(A) || NOT ISBLANK(Q), A - Q)
+		formatString: #,##0.00;-#,##0.00;0.00
+		displayFolder: USD P&L
+		lineageTag: f2d05d35-a8ee-46cc-9789-0360a756d778
+
+	/// Reference only: Quantum YTD PnL (USD), the 2026 portion of P&L. No Atlas equivalent.
+	measure 'Quantum YTD P&L USD' =
+			SUMX(
+				SUMMARIZE('INR PnL Reconciliation', 'INR PnL Reconciliation'[Month], 'INR PnL Reconciliation'[Risk Center]),
+				VAR m = 'INR PnL Reconciliation'[Month]
+				VAR pc = 'INR PnL Reconciliation'[Risk Center]
+				RETURN SUMX(
+					FILTER(ALL(QuantumFile),
+					    QuantumFile[Currency Pair] = "USD/INR" && QuantumFile[Profit Risk Center] = pc &&
+					    QuantumFile[MATURITY_Date] >= m && QuantumFile[MATURITY_Date] < EDATE(m, 1)),
+					QuantumFile[YTD PnL (USD)]))
+		formatString: #,##0.00;-#,##0.00;0.00
+		displayFolder: USD P&L
+		lineageTag: 0abb231c-7f98-4275-99d2-3956539a21e8
+
+	/// Realised when matured and closed; MTM when Quantum discount factor < 1; review when a matured month is still open or has no single Quantum rate.
+	measure 'P&L Basis' =
+			VAR Grid = SUMMARIZE('INR PnL Reconciliation', 'INR PnL Reconciliation'[Month], 'INR PnL Reconciliation'[Risk Center], 'INR PnL Reconciliation'[Position Status])
+			VAR Tagged = ADDCOLUMNS(Grid, "B",
+				VAR m = 'INR PnL Reconciliation'[Month]
+				VAR Q = FILTER(ALL(QuantumFile), QuantumFile[Currency Pair] = "USD/INR" && QuantumFile[Currency] = "INR" &&
+					QuantumFile[MATURITY_Date] >= m && QuantumFile[MATURITY_Date] < EDATE(m, 1))
+				VAR nF = COUNTROWS(DISTINCT(SELECTCOLUMNS(Q, "f", QuantumFile[FX_Fwd_Factor])))
+				VAR nD = COUNTROWS(DISTINCT(SELECTCOLUMNS(Q, "d", QuantumFile[Discount Factor])))
+				RETURN SWITCH(TRUE(),
+					nF <> 1 || nD <> 1, "Review - no unique rate",
+					MAXX(Q, QuantumFile[Discount Factor]) < 1, "MTM",
+					'INR PnL Reconciliation'[Position Status] <> "Closed", "Review - open after maturity",
+					"Realised"))
+			VAR B = DISTINCT(SELECTCOLUMNS(Tagged, "B", [B]))
+			RETURN SWITCH(TRUE(),
+				COUNTROWS(B) = 0, BLANK(),
+				COUNTROWS(B) = 1, MAXX(B, [B]),
+				CONTAINSROW(B, "Review - no unique rate"), "Review - no unique rate",
+				CONTAINSROW(B, "Review - open after maturity"), "Review - open after maturity",
+				"Mixed")
+		displayFolder: USD P&L
+		lineageTag: 094ebffe-2a4d-4f67-b6d9-36ded8e9b647
+
 	column Month
+		formatString: mmm yyyy
 		lineageTag: 34431a26-8ced-4b58-91d5-1a542758a740
 		isNameInferred
 		sourceColumn: [Month]

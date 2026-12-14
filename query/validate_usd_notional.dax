@@ -1,0 +1,84 @@
+// Expected result: no rows. Run on the explicitly selected India Desktop model.
+EVALUATE
+VAR A =
+    FILTER(
+        ALL(allfut),
+        [Prompt Month] >= DATE(2026, 1, 1) &&
+        [Prompt Month] < DATE(2027, 1, 1) &&
+        [Ccy] = "INR" &&
+        [Instrument] IN {"NSEFX", "SWPINTPL"}
+    )
+VAR Q =
+    FILTER(
+        ALL(QuantumFile),
+        [MATURITY_Date] >= DATE(2026, 1, 1) &&
+        [MATURITY_Date] < DATE(2027, 1, 1) &&
+        [Currency Pair] = "USD/INR" &&
+        [Currency] = "USD"
+    )
+VAR X =
+    FILTER(
+        ALL('FX Trade Reconciliation'),
+        [Month] >= DATE(2026, 1, 1) &&
+        [Month] < DATE(2027, 1, 1) &&
+        [Currency Pair] = "USD/INR"
+    )
+VAR Paired =
+    FILTER(X, [Outcome] IN {"Exact candidate", "Flagged candidate"})
+VAR Checks =
+    UNION(
+        ROW(
+            "Check", "Both source populations are present",
+            "Failures", INT(COUNTROWS(A) = 0 || COUNTROWS(Q) = 0)
+        ),
+        ROW(
+            "Check", "Atlas source-row conservation",
+            "Failures", ABS(COUNTROWS(A) - COUNTROWS(FILTER(X, NOT ISBLANK([Atlas Serial]))))
+        ),
+        ROW(
+            "Check", "Quantum USD-leg conservation",
+            "Failures", ABS(COUNTROWS(Q) - COUNTROWS(FILTER(X, NOT ISBLANK([Quantum Deal]))))
+        ),
+        ROW(
+            "Check", "Atlas signed USD source sum",
+            "Failures", INT(ABS(
+                SUMX(X, [Atlas USD Signed]) -
+                SUMX(A, SWITCH([Buy/Sell], "B", -[Lots], "S", [Lots]))
+            ) >= 0.001)
+        ),
+        ROW(
+            "Check", "Quantum signed USD source sum",
+            "Failures", INT(ABS(SUMX(X, [Quantum USD Signed]) - SUMX(Q, [FV1&FV2])) >= 0.001)
+        ),
+        ROW(
+            "Check", "Missing or ambiguous USD inputs",
+            "Failures", COUNTROWS(FILTER(X,
+                (NOT ISBLANK([Atlas Serial]) && ISBLANK([Atlas USD Signed])) ||
+                (NOT ISBLANK([Quantum Deal]) && ISBLANK([Quantum USD Signed]))
+            )) + 0
+        ),
+        ROW(
+            "Check", "Inclusive USD 1 paired-trade classification",
+            "Failures", COUNTROWS(FILTER(Paired,
+                IF(
+                    ISBLANK([USD Pair Difference]),
+                    [USD Pair Check] <> "Review - missing USD",
+                    IF(
+                        ABS([USD Pair Difference]) <= 1,
+                        [USD Pair Check] <> "Within USD 1",
+                        [USD Pair Check] <> "Above USD 1"
+                    )
+                )
+            )) + 0
+        ),
+        ROW(
+            "Check", "Unpaired rows have no trade-tolerance result",
+            "Failures", COUNTROWS(FILTER(
+                X,
+                NOT [Outcome] IN {"Exact candidate", "Flagged candidate"} &&
+                ([USD Pair Check] <> "Not paired" || NOT ISBLANK([USD Pair Difference]))
+            )) + 0
+        )
+    )
+RETURN
+    FILTER(Checks, [Failures] <> 0)

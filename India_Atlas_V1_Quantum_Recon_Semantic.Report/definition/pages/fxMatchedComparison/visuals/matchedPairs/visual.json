@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "matchedPairs",
   "position": {
-    "x": 24,
-    "y": 232,
+    "x": 0,
+    "y": 226.08695652173913,
     "z": 11,
     "height": 840,
     "width": 1752,

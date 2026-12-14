@@ -414,6 +414,22 @@
             "metadata": "FX Trade Reconciliation.Quantum Other Amount"
           }
         }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "403.2173886582739D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "FX Trade Reconciliation.Comment"
+          }
+        }
       ]
     },
     "visualContainerObjects": {

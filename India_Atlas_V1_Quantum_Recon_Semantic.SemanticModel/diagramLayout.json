@@ -5,7 +5,7 @@
       "ordinal": 0,
       "scrollPosition": {
         "x": 0,
-        "y": 485.5263157894737
+        "y": 485.26314183285359
       },
       "nodes": [
         {
@@ -160,6 +160,15 @@
           "nodeLineageTag": "3eb19a02-d848-474a-9ec6-95b17bab9cba",
           "size": {
             "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "FX Scenario Selector",
+          "size": {
+            "height": 152,
             "width": 234
           },
           "zIndex": 0

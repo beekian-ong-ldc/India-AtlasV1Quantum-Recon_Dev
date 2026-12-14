@@ -1,135 +1,103 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "inrPnlDev",
-  "displayName": "DEV - INR P&L by profit centre",
+  "displayName": "P&L (USD)",
   "displayOption": "FitToPage",
-  "height": 1000,
-  "width": 1600,
+  "height": 1100,
+  "width": 1800,
   "filterConfig": {
     "filters": [
       {
-        "name": "initialMaturityMonths",
+        "name": "pnl2026Maturity",
         "field": {
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "INR Recon Month"
+                "Entity": "INR PnL Reconciliation"
               }
             },
-            "Property": "Maturity Month"
+            "Property": "Month"
           }
         },
-        "type": "Categorical",
+        "type": "Advanced",
         "filter": {
           "Version": 2,
           "From": [
             {
-              "Name": "i",
-              "Entity": "INR Recon Month",
+              "Name": "f",
+              "Entity": "INR PnL Reconciliation",
               "Type": 0
             }
           ],
           "Where": [
             {
               "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "i"
-                          }
-                        },
-                        "Property": "Maturity Month"
+                "And": {
+                  "Left": {
+                    "Comparison": {
+                      "ComparisonKind": 2,
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "f"
+                            }
+                          },
+                          "Property": "Month"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "datetime'2026-01-01T00:00:00'"
+                        }
                       }
                     }
-                  ],
-                  "Values": [
-                    [
-                      {
+                  },
+                  "Right": {
+                    "Comparison": {
+                      "ComparisonKind": 3,
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "f"
+                            }
+                          },
+                          "Property": "Month"
+                        }
+                      },
+                      "Right": {
                         "Literal": {
-                          "Value": "'2026-01'"
+                          "Value": "datetime'2027-01-01T00:00:00'"
                         }
                       }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'2026-02'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'2026-03'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'2026-04'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'2026-05'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'2026-06'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'2026-07'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'2026-08'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'2026-09'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'2026-10'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'2026-11'"
-                        }
-                      }
-                    ]
-                  ]
+                    }
+                  }
                 }
               }
             }
           ]
         },
         "howCreated": "User"
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F6FA'"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     ]
   }

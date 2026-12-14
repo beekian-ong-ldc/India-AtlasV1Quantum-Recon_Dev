@@ -1,15 +1,19 @@
 /// Disconnected selectable scenarios; OR semantics are implemented by the detail visual filter measure.
 table 'FX Scenario Selector'
+	lineageTag: f641540e-c002-4b55-b0a0-db6a00824053
 
 	column Category
+		lineageTag: fb7dbac4-cbdf-4079-ac51-031493b578b8
 		isNameInferred
 		sourceColumn: [Category]
 
 	column Scenario
+		lineageTag: 04c0e399-3dff-4b5e-8001-9e5c34b14dc3
 		isNameInferred
 		sourceColumn: [Scenario]
 
 	column Code
+		lineageTag: 65f0757b-159b-4fd0-9608-82a255fbfa6a
 		isNameInferred
 		sourceColumn: [Code]
 

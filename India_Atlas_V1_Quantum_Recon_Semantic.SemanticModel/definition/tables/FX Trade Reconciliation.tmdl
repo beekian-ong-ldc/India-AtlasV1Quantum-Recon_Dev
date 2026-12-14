@@ -1,4 +1,4 @@
-/// Development only: multi-currency candidate matching from October 2026; source, precision, rollover and settlement assumptions are not finance approved.
+/// Development only: candidate data from January 2026 for USD notional review; existing FX pages retain October-onward scope. Not a settled P&L control.
 table 'FX Trade Reconciliation'
 	lineageTag: 7fe4332c-328a-4758-a57f-6a854e26f243
 
@@ -47,6 +47,49 @@ table 'FX Trade Reconciliation'
 			)
 		formatString: 0
 		isHidden
+		lineageTag: 1c325491-1ad9-4686-a155-02652d95d6fb
+
+	measure 'Atlas Net USD' = SUM('FX Trade Reconciliation'[Atlas USD Signed])
+		formatString: #,##0.00;-#,##0.00;0.00
+		displayFolder: USD notional comparison
+		lineageTag: 299e6748-6003-4d31-b868-0dd5df89564a
+
+	measure 'Quantum Net USD' = SUM('FX Trade Reconciliation'[Quantum USD Signed])
+		formatString: #,##0.00;-#,##0.00;0.00
+		displayFolder: USD notional comparison
+		lineageTag: 5d6fed90-6f2e-47d3-b70d-581a2d227d0b
+
+	/// Aggregate difference only; the paired-trade tolerance does not apply.
+	measure 'Net USD Difference' =
+			VAR A = [Atlas Net USD]
+			VAR Q = [Quantum Net USD]
+			RETURN IF(NOT ISBLANK(A) || NOT ISBLANK(Q), A - Q)
+		formatString: #,##0.00;-#,##0.00;0.00
+		displayFolder: USD notional comparison
+		lineageTag: 2734f47a-facc-4d04-ab12-bd170c417a2c
+
+	measure 'USD Pairs Within Tolerance' = COALESCE(CALCULATE(COUNTROWS('FX Trade Reconciliation'), 'FX Trade Reconciliation'[USD Pair Check] = "Within USD 1"), 0)
+		formatString: #,##0
+		displayFolder: USD notional comparison
+		lineageTag: 7c03dbab-45ff-48f4-bf34-04cb49e65d7e
+
+	measure 'USD Pairs Above Tolerance' = COALESCE(CALCULATE(COUNTROWS('FX Trade Reconciliation'), 'FX Trade Reconciliation'[USD Pair Check] = "Above USD 1"), 0)
+		formatString: #,##0
+		displayFolder: USD notional comparison
+		lineageTag: 4714b10d-dbec-46f7-aaf7-cb140829c892
+
+	measure 'USD Unpaired Rows' = COALESCE(CALCULATE(COUNTROWS('FX Trade Reconciliation'), 'FX Trade Reconciliation'[USD Pair Check] = "Not paired"), 0)
+		formatString: #,##0
+		displayFolder: USD notional comparison
+		lineageTag: f90f28b6-e6c6-4c9e-b2ad-0ad1113dbf4e
+
+	measure 'USD Input Review Rows' =
+			COALESCE(COUNTROWS(FILTER('FX Trade Reconciliation',
+			    (NOT ISBLANK([Atlas Serial]) && ISBLANK([Atlas USD Signed])) ||
+			    (NOT ISBLANK([Quantum Deal]) && ISBLANK([Quantum USD Signed])))), 0)
+		formatString: #,##0
+		displayFolder: USD notional comparison
+		lineageTag: c8d9cc94-e1e2-4678-a95b-e0150c554fc5
 
 	column Month
 		formatString: yyyy-MM
@@ -435,55 +478,135 @@ table 'FX Trade Reconciliation'
 	/// Provisional Atlas review indicator from memo text; not a verified rollover.
 	column 'Rollover candidate' = IF('FX Trade Reconciliation'[Outcome] = "Atlas review", CONTAINSSTRING(SUBSTITUTE(SUBSTITUTE(LOWER('FX Trade Reconciliation'[Atlas Memo]), " ", ""), "-", ""), "roll"), BLANK())
 		dataType: boolean
+		lineageTag: 5ea0e5f0-5dea-444d-8a78-3a2e25aad996
 
 	/// Development review indicator; not an approved finance classification.
 	column 'Transfer candidate' = IF([Outcome] = "Atlas review", CONTAINSSTRING(SUBSTITUTE(SUBSTITUTE(LOWER([Atlas Memo]), " ", ""), "-", ""), "interplat"), BLANK())
 		dataType: boolean
+		lineageTag: ff87fd2a-7fbc-4c3a-8b1d-bec82025a848
 
 	/// Development review indicator; not an approved finance classification.
 	column 'Close-out candidate' = IF([Outcome] = "Atlas review", VAR m = SUBSTITUTE(SUBSTITUTE(LOWER([Atlas Memo]), " ", ""), "-", "") RETURN CONTAINSSTRING(m, "clos") || CONTAINSSTRING(m, "cloas") || CONTAINSSTRING(m, "cancel"), BLANK())
 		dataType: boolean
+		lineageTag: ee9b8ed1-124c-4c60-ad3a-20ff5829daf1
 
 	/// Development review indicator; not an approved finance classification.
 	column 'Sweep candidate' = IF([Outcome] = "Atlas review", CONTAINSSTRING(SUBSTITUTE(SUBSTITUTE(LOWER([Atlas Memo]), " ", ""), "-", ""), "swe"), BLANK())
 		dataType: boolean
+		lineageTag: f018843c-ea9a-4b86-a393-f3303e225971
 
 	/// Development review indicator; not an approved finance classification.
 	column 'SWPINTPL indicator' = IF([Outcome] = "Atlas review", [Atlas Instrument] = "SWPINTPL", BLANK())
 		dataType: boolean
+		lineageTag: 0afec184-6846-439d-b39e-93391afa5fd2
 
 	/// Development review indicator; not an approved finance classification.
 	column 'Counterpart suggested' = IF([Outcome] IN {"Atlas only", "Atlas review", "Quantum only", "Quantum review"}, NOT ISBLANK([Possible Counterpart]) && LEN(TRIM([Possible Counterpart])) > 0, BLANK())
 		dataType: boolean
+		lineageTag: f2fd6a38-eaa0-47c2-866e-d80dc535a79c
 
 	/// Development review indicator; not an approved finance classification.
 	column 'Mapping review' = [Currency Pair] = "USD/MYR" || CONTAINSSTRING([Comment], "mapping")
 		dataType: boolean
+		lineageTag: 62734ef3-a22c-41f0-83bf-a7cd2b36f222
 
 	/// Development review indicator; not an approved finance classification.
 	column 'Rate precision review' = NOT ISBLANK([Rate Precision Assumption])
 		dataType: boolean
+		lineageTag: dd1f6efd-97fb-4136-96e3-10902b8d0789
 
 	/// Yes or No when both values are present; otherwise Not comparable.
 	column 'Amount difference flag' = IF(ISBLANK([Atlas Amount]) || ISBLANK([Quantum Amount]), "Not comparable", IF([Atlas Amount] <> [Quantum Amount], "Yes", "No"))
 		dataType: string
+		lineageTag: a0fbf68e-f63b-4a59-993e-b662d39acea2
 
 	/// Yes or No when both values are present; otherwise Not comparable.
 	column 'Rate difference flag' = IF(ISBLANK([Atlas Rate]) || ISBLANK([Quantum Rate]), "Not comparable", IF([Atlas Rate] <> [Quantum Rate], "Yes", "No"))
 		dataType: string
+		lineageTag: c8cbb653-106e-4404-9cca-dadca7772a26
 
 	/// Yes or No when both values are present; otherwise Not comparable.
 	column 'Trade date difference flag' = IF(ISBLANK([Atlas Trade Date]) || ISBLANK([Quantum Trade Date]), "Not comparable", IF([Atlas Trade Date] <> [Quantum Trade Date], "Yes", "No"))
 		dataType: string
+		lineageTag: 19b3c4c3-fdf1-48e2-98bc-85db6d52662c
 
 	/// Yes or No when both values are present; otherwise Not comparable.
 	column 'Maturity day difference flag' = IF(ISBLANK([Atlas Maturity]) || ISBLANK([Quantum Maturity]), "Not comparable", IF([Atlas Maturity] <> [Quantum Maturity], "Yes", "No"))
 		dataType: string
+		lineageTag: d49651e4-6608-45f8-a749-4d78fd7b4fab
+
+	column 'USD Maturity Month' = IF(NOT ISBLANK([Month]), FORMAT([Month], "yyyy-MM"))
+		dataType: string
+		lineageTag: ba6b054d-8826-47e0-8aea-04a4de83b4d3
+		summarizeBy: none
+
+	column 'Quantum USD Signed' =
+			IF([Currency Pair] = "USD/INR",
+			    IF([Compared Currency] = "USD",
+			        [Quantum Amount],
+			        IF([Quantum Other Currency] = "USD" && [Quantum Other Leg Status] = "One other leg", [Quantum Other Amount])))
+		dataType: double
+		formatString: #,##0.00;-#,##0.00;0.00
+		lineageTag: bc96b559-d4d2-49c7-8347-6248455ad056
+		summarizeBy: sum
+
+	column 'USD Pair Difference' =
+			IF([Outcome] IN {"Exact candidate", "Flagged candidate"} &&
+			    NOT ISBLANK([Atlas USD Signed]) && NOT ISBLANK([Quantum USD Signed]),
+			    [Atlas USD Signed] - [Quantum USD Signed])
+		dataType: double
+		formatString: #,##0.00;-#,##0.00;0.00
+		lineageTag: 71df3170-c9bc-423d-8191-23e668f4abbd
+		summarizeBy: none
+
+	column 'USD Pair Check' =
+			SWITCH(TRUE(),
+			    NOT [Outcome] IN {"Exact candidate", "Flagged candidate"}, "Not paired",
+			    ISBLANK([USD Pair Difference]), "Review - missing USD",
+			    ABS([USD Pair Difference]) <= 1, "Within USD 1",
+			    "Above USD 1")
+		dataType: string
+		lineageTag: 79d5c70d-8ca8-4e73-9df4-a13a4b1d6fab
+		summarizeBy: none
+
+	/// Group classification uses full source positions, not the current trade selection or a USD 1 aggregate tolerance.
+	column 'USD Position Group' =
+			VAR M = [Month]
+			VAR PC = [Risk Center]
+			VAR A = FILTER(ALL(allfut),
+			    allfut[Profit/Risk Center] = PC && allfut[Ccy] = "INR" &&
+			    allfut[Instrument] IN {"NSEFX", "SWPINTPL"} &&
+			    allfut[Prompt Month] >= M && allfut[Prompt Month] < EDATE(M, 1))
+			VAR Q = FILTER(ALL(QuantumFile),
+			    QuantumFile[Profit Risk Center] = PC && QuantumFile[Currency Pair] = "USD/INR" &&
+			    QuantumFile[Currency] = "USD" &&
+			    QuantumFile[MATURITY_Date] >= M && QuantumFile[MATURITY_Date] < EDATE(M, 1))
+			VAR InvalidA = COUNTROWS(FILTER(A, ISBLANK(allfut[Lots]) || NOT allfut[Buy/Sell] IN {"B", "S"}))
+			VAR InvalidQ = COUNTROWS(FILTER(Q, ISBLANK(QuantumFile[FV1&FV2])))
+			VAR ANet = SUMX(A, SWITCH(allfut[Buy/Sell], "B", -allfut[Lots], "S", allfut[Lots]))
+			VAR QNet = SUMX(Q, QuantumFile[FV1&FV2])
+			RETURN SWITCH(TRUE(),
+			    [Currency Pair] <> "USD/INR" || ISBLANK(M) || ISBLANK(PC) || TRIM(PC) = "", "Review - missing group",
+			    COUNTROWS(A) = 0 || COUNTROWS(Q) = 0 || InvalidA > 0 || InvalidQ > 0, "Review - source inputs",
+			    ROUND(ANet, 2) = 0 && ROUND(QNet, 2) = 0, "Net-flat - settlement unverified",
+			    "Open / review")
+		dataType: string
+		lineageTag: 8cd025e2-1bf9-40b8-b5bb-b7a04a594892
+		summarizeBy: none
+
+	/// Sign comes from source Buy/Sell, including trades with a zero INR amount.
+	column 'Atlas USD Signed'
+		dataType: double
+		formatString: #,##0.00;-#,##0.00;0.00
+		lineageTag: 2586b89f-f0c2-4103-a25c-e1cbf764d8bd
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Atlas USD Signed]
 
 	partition 'FX Trade Reconciliation' = calculated
 		mode: import
 		source = ```
-					VAR StartDate = DATE(2026, 10, 1)
+					VAR StartDate = DATE(2026, 1, 1)
 					VAR AtlasBase =
 					    SELECTCOLUMNS(
 					        FILTER(
@@ -683,6 +806,7 @@ table 'FX Trade Reconciliation'
 					            "Atlas Maturity", [AMaturity],
 					            "Atlas Amount", [AAmount],
 					            "Atlas Lots", [ALots],
+					            "Atlas USD Signed", IF([APair] = "USD/INR" && NOT ISBLANK([ALots]), SWITCH([ADirection], "B", -[ALots], "S", [ALots])),
 					            "Atlas Rate", [ARate],
 					            "Quantum Deal", [QDeal],
 					            "Quantum Trade Date", [QTrade],
@@ -717,6 +841,7 @@ table 'FX Trade Reconciliation'
 					            "Atlas Maturity", [AMaturity],
 					            "Atlas Amount", [AAmount],
 					            "Atlas Lots", [ALots],
+					            "Atlas USD Signed", IF([APair] = "USD/INR" && NOT ISBLANK([ALots]), SWITCH([ADirection], "B", -[ALots], "S", [ALots])),
 					            "Atlas Rate", [ARate],
 					            "Quantum Deal", BLANK(),
 					            "Quantum Trade Date", BLANK(),
@@ -751,6 +876,7 @@ table 'FX Trade Reconciliation'
 					            "Atlas Maturity", BLANK(),
 					            "Atlas Amount", BLANK(),
 					            "Atlas Lots", BLANK(),
+					            "Atlas USD Signed", BLANK(),
 					            "Atlas Rate", BLANK(),
 					            "Quantum Deal", [QDeal],
 					            "Quantum Trade Date", [QTrade],

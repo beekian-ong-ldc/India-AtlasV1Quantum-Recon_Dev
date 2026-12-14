@@ -20,6 +20,10 @@
 
 **Development v0.3.0:** the new trade view is partial; settled P&L, its one-sided-deal slicer, rollover grouping, unsupported currency mappings and source/cutoff acceptance remain open. The visible legacy P&L is settlement-unverified. See [design 2.2](./Guidebook_Design.md#22-multi-currency-development-view-v030---10-december-2026) and [validation 1.15](./Guidebook_Validation.md#115-multi-currency-development-v030---10-december-2026).
 
+**14 December update:** the user replaced the legacy P&L page with a 2026 YTD **USD notional comparison**, not an implementation of the outstanding settled-P&L control. USD 1 applies only to paired-trade checks; aggregate differences have no pass/fail tolerance. See [design 2.5](./Guidebook_Design.md#25-usd-notional-comparison---14-december-2026).
+
+**14 December, later:** the notional page was replaced by **P&L (USD)**, with monthly Quantum and Atlas USD P&L (realised or MTM). Open items: finance acceptance of the Quantum-rate Atlas valuation; which Quantum basis is authoritative (realised/MTM or YTD); and the Atlas open positions after maturity in November (2210008700, USD 19.2M) and April. See [design 2.6](./Guidebook_Design.md#26-usd-pl-page---14-december-2026) and [validation 1.21](./Guidebook_Validation.md#121-usd-pl-page---14-december-2026).
+
 # 1. Daily and weekly runbook
 
 ## 1.1 Before refresh
@@ -39,6 +43,7 @@
 ## 1.3 Review
 
 - Use `FX matched comparison` for existing exact/flagged pairs and `FX unmatched review` for all unpaired records, with Quantum above Atlas. `Counterpart suggested = True` narrows the latter; clear it to retain records without suggestions. Categories overlap, rate precision is assumed, and suggested counterparts are not matches. See the [controller page design](./Guidebook_Design.md#24-controller-comparison-pages---10-december-2026).
+- Use `P&L (USD)` for monthly 2026 USD/INR P&L: Quantum and Atlas realised (matured) or MTM (open). Investigate amber `Review` rows first; expand a month to find the risk center. Quantum YTD P&L is reference only.
 - Review Atlas and Quantum counts.
 - Review matched, Atlas-only, Quantum-only, duplicate, mapping, and residual counts.
 - Review exceptions by company, department, Sbox, instrument, currency pair, and maturity month.

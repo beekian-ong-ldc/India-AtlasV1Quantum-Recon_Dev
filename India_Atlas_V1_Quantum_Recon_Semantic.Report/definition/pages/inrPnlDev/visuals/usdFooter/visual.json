@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "usdFooter",
+  "position": {
+    "x": 24,
+    "y": 1073,
+    "width": 1752,
+    "height": 23,
+    "z": 12,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "2026 maturity months, USD/INR | P&L USD = (USD leg + INR leg / FX_Fwd_Factor) x Discount Factor | Difference = Atlas - Quantum, no aggregate pass/fail | Quantum YTD P&L is reference only.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#52677C"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

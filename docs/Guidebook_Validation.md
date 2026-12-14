@@ -22,6 +22,8 @@
   - [1.17 Independent FX scenarios - 10 December 2026](#117-independent-fx-scenarios---10-december-2026)
   - [1.18 Controller comparison pages - 10 December 2026](#118-controller-comparison-pages---10-december-2026)
   - [1.19 Matched-page matrix revision - 10 December 2026](#119-matched-page-matrix-revision---10-december-2026)
+  - [1.20 USD notional comparison - 14 December 2026](#120-usd-notional-comparison---14-december-2026)
+  - [1.21 USD P&L page - 14 December 2026](#121-usd-pl-page---14-december-2026)
 - [2. Outstanding validation](#2-outstanding-validation)
 
 **Working baseline:** [Guidebook index](./India_Atlas_V1_Quantum_FX_Recon_Guidebook.md). Results describe the inspected snapshots, not an approved finance control.
@@ -462,6 +464,49 @@ Source filename, common cutoff, complete populations, production matching approv
 **Confirmed live differences (paired rows):** 73 nonzero amount differences, 42 negative and 31 positive. By size, 35 are 1 or less, 20 are above 1 up to 10, and 18 are above 10 (largest 92.78). None are below 0.005. Rate and truncated-rate differences are zero for all 163 pairs. No tolerance is approved, so any nonzero difference is highlighted.
 
 **Applied and checked:** rows reordered to Month > Risk Center > Currency Pair > Ccy > Outcome > Quantum deal > Atlas co. > Atlas serial > Atlas unique; Comment moved to values as `Min`. Row and column subtotals are off. Amount difference has red font below zero and blue above zero. The Atlas trade date and maturity have an amber background when their flags are `Yes`. An assert-based script confirmed the row order and that all 19 format selectors resolve to matrix fields; `pbi report validate --full` returned no errors or warnings. Desktop rendering of the highlights, especially rules based on flag fields that are not in the visual, has not been checked.
+
+## 1.20 USD notional comparison - 14 December 2026
+
+**Decision and environment:** Bee Kian Ong approved replacing the former P&L page with a clearly labelled USD notional comparison, 2026 YTD, USD/INR only, using signed Atlas lots and Quantum's USD leg. The inclusive USD 1 tolerance applies only to existing paired candidates, not aggregate differences. Inspected both the saved project and the open Desktop model through named `pbi` connection `IndiaRecon-PnL-20261214` at `localhost:52972`; identify the intended instance again before repeating. The brief's evidence cutoff remains 23 November 2026.
+
+**Method:** exported live TMDL backups, applied a working live export whose only changed table was `FX Trade Reconciliation`, and ran a Calculate-only refresh of that table. Updated the corresponding local table and PBIR definitions. No source refresh, remote SQL query or publication was performed. Before import, a second live export was byte-identical to the first. A final CLI TMDL diff confirmed no other changed tables, model properties, relationships or existing measures/columns. Existing unrelated worktree changes were retained. README and the non-loaded `developer_note` retain identical dependency values, version `0.3.0`.
+
+**Confirmed checks:**
+
+| Check | Result and limit |
+| --- | --- |
+| Loaded source counts | 44,805 Atlas rows and 2,242 Quantum currency legs, unchanged. These are retained rows, not source-completeness evidence. |
+| 2026 USD/INR population | 2,104 Atlas records and 900 Quantum USD legs are each represented once: 636 paired candidates plus 1,732 unpaired source records. |
+| Signed USD conservation | Atlas signed totals match the native Buy/Sell-signed lots exactly; Quantum differs from its native USD-leg sum by less than USD 0.000001, a floating-point summation effect. The numeric test precision is not a business tolerance. No missing USD inputs were found in this snapshot. |
+| Zero-INR edge case | IG serial `26383` is a sell with USD 1 lot and INR 0 `ConValue`. The original INR-sign shortcut failed conservation by USD 1. Signing directly from source Buy/Sell fixes it; no INR sign is used to infer USD direction. |
+| Paired check | All 636 existing USD/INR paired candidates are within inclusive USD 1; none is above. This does not confirm the candidate matches or approve aggregate differences. |
+| Boundary fixtures | Seven cases passed using the actual saved `USD Pair Check` expression: +1, -1, 0.9999, +1.0001, -1.0001, missing paired amount, and an unpaired row. No rounding is applied before the USD 1 comparison. |
+| Earlier FX pages | October-onward outcomes remain 86 exact, 77 flagged, 18 Atlas-only, 79 Atlas-review and 73 Quantum-only. All earlier-page visual definitions match the pre-change backup; explicit page filters preserve October onward, including missing-month review rows. |
+| Report definition | `pbi report validate --full` returned zero errors and warnings. Assertions checked all 13 new visuals, resolved model bindings, three slicers, in-canvas positions, absence of the category selector and removal of legacy INR P&L bindings. |
+| Position presentation | Net-flat and open/source-review groups are separate. Assertions checked 24 month/classification buckets and confirmed both net-flat sums are zero at cents precision. No USD 1 aggregate pass/fail is applied. |
+| Desktop rendering | Applied native external changes. Cards, group tables and paired detail rendered. The initial paired-table conditional-format expression produced an invalid implicit projection; using `Min(USD Pair Check)` in the formatting condition resolved the visual data error. |
+
+**Reproduction:** [validate_usd_notional.dax](../query/validate_usd_notional.dax) is a read-only regression query. With the verified named connection, run `pbi -c <connection> --json dax execute --file .\query\validate_usd_notional.dax`; the expected result is **zero failed-check rows**. It checks row/amount conservation, missing inputs, paired classification and the absence of tolerance results on unpaired records.
+
+**Interpretation and limits:** USD lots and the other leg are principals, not realised P&L. Source realised USD includes both converted currency legs; October's native USD legs net to approximately zero while both realised legs total USD 1,997,211.91. The investigated maturity FX factors are not used in the approved notional page. Settlement, source filename/common cutoff, completeness and production finance approval remain unverified. Naturally occurring above-USD-1 paired rows were absent, so the amber exception color was not observed on a real exception. Slicer multi-select/reset and table-selection independence were checked through definitions and filtered DAX, not completed end-to-end in Desktop. The outstanding settled-P&L control is not delivered by this page.
+
+**Follow-up, 14 December 2026:** the month slicer was rebound from the text `USD Maturity Month` column to `FX Trade Reconciliation[Month]`, the field used by the month slicers on the other three FX pages. `pbi report validate --full` returned zero errors/warnings, and `validate_usd_notional.dax` returned zero failed checks on `localhost:52972`. Live recheck: 636 paired checks within USD 1 (one at exactly 1.00), none above, no sign mismatches; groups were 2,199 net-flat, 138 open/review and 31 source-input review rows.
+
+## 1.21 USD P&L page - 14 December 2026
+
+**Environment:** open Desktop model through named `pbi` connection `IndiaSemantic52972` at `localhost:52972`, window `India_Atlas_V1_Quantum_Recon_Semantic`. All checks are read-only DAX except the five measures created live; the same definitions are in local TMDL.
+
+| Check | Result and limit |
+| --- | --- |
+| Single rate per month | Each maturity month from January 2026 to February 2027 has one maturity date, one `FX_Fwd_Factor` and one `Discount Factor`. Discount factor is 1 up to November 2026; December is 0.99757. |
+| Quantum formula | `(USD leg + INR leg / FX_Fwd_Factor) × DF` equals `Realized PnL at maturity in USD` for every month from January to November and `Today MTM` from December 2026 to February 2027, within USD 0.01. 2026 total −1,698,444.64 equals native realised + MTM within USD 0.001. The risk-center split loses no Quantum rows. |
+| Atlas cross-check | January Atlas − Quantum = −216,245.45, consistent with the existing INR residual ÷ 91.9875. |
+| 2026 page totals | Quantum −1,698,444.64; Atlas −2,749,474.99; difference −1,051,030.35; Quantum YTD reference −2,187,833.19. |
+| Review exceptions | April: risk centers 1610002100 / 1640002300 hold offsetting Atlas USD ∓337,209 (differences ±1,419). June: 2010006800 Atlas USD −1.00008, a rounding-level open. November: 2210008700 still holds **Atlas USD −19,205,133** while Quantum is flat (difference −554,944), and 1610002100 holds −120,171. |
+| Slicer | Filtering risk center 2210008700 returns that center only (difference −905,931.67 for 2026). |
+| Report | `pbi report validate --full`: zero errors and warnings. |
+
+**Limits:** the Atlas valuation uses Quantum rates (development rule, not finance-approved). Desktop rendering was not checked, because the report was changed in files while Desktop was open. Open-after-maturity uses the existing USD 1 `Position Status` threshold, so June's USD 1.00008 is flagged.
 
 # 2. Outstanding validation
 
